@@ -20,7 +20,7 @@
 
 - `site.js` 沿用 Typing Studio 的 GoatCounter 站台 `taione.goatcounter.com`，只在正式 HTTPS 網站且瀏覽器回報連線時載入。固定統計路徑 `/webTimer/` 與標題 `webTimer`，停用事件綁定，避免把倒數時間送入標題。請勿把統計腳本寫入離線快取。
 - `index.html` 的 Google 驗證標籤已換成使用者提供的 webTimer 專用值。`tests/site.test.cjs` 核對標籤數量和內容。語系網址、`hreflang`、`sitemap.xml` 和 `locales.js` 需保持一致。
-- `v001` 已發布，當時使用 Typing Studio 的驗證標籤。下次發布後需核對正式首頁的新標籤。Google 擁有權驗證、[網站地圖](https://peterkuo.github.io/webTimer/sitemap.xml) 提交及 GoatCounter 後台收件尚未確認。
+- `v001` 使用 Typing Studio 的驗證標籤，`v002` 起改用 webTimer 專用標籤。發布時應核對正式首頁的 `<head>` 只有一個 Google 驗證標籤且內容與本機一致。Google 擁有權驗證、[網站地圖](https://peterkuo.github.io/webTimer/sitemap.xml) 提交及 GoatCounter 後台收件尚未確認。
 
 ## 驗證
 
