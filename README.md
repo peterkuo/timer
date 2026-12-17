@@ -1,5 +1,7 @@
 # 薄荷計時器 · webTimer
 
+**[開啟薄荷計時器](https://peterkuo.github.io/webTimer/)**
+
 專為 iPhone 設計的靜態網頁計時器。兩排數字鍵搭配七段液晶顯示，可直向或橫向使用。沒有後端、廣告、追蹤或外部套件。
 
 ## 操作
@@ -12,7 +14,7 @@
 
 ## 加入 iPhone 主畫面
 
-1. 用 Safari 開啟部署後的 HTTPS 網址。
+1. 用 iPhone 的 Safari 開啟 [薄荷計時器](https://peterkuo.github.io/webTimer/)。
 2. 按「分享」→「加入主畫面」，若有「打開為網頁 App」請開啟，然後按「加入」。參見 [Apple 使用手冊](https://support.apple.com/zh-tw/guide/iphone/iphea86e5236/ios)。
 3. 從主畫面連網開啟一次，讓離線快取完成。快取被清除後需要重新連網。
 
@@ -33,6 +35,8 @@ node --test
 ```
 
 ## 部署與維護
+
+[GitHub 儲存庫](https://github.com/peterkuo/webTimer) 的 `main` 分支根目錄是 GitHub Pages 的發布來源。`.nojekyll` 讓 Pages 直接提供靜態檔案。推送後可從 [Actions](https://github.com/peterkuo/webTimer/actions) 查看部署進度。
 
 網站檔案為 `index.html`、`style.css`、`timer.js`、`app.js`、`manifest.webmanifest`、`sw.js` 與 `icons/`。保留相對路徑即可部署至 HTTPS 靜態主機或 GitHub Pages 專案子目錄。
 

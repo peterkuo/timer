@@ -33,4 +33,4 @@
 4. **推送**　以 `origin` 和 `main` 為例，執行 `git push -u origin main`。依實際遠端與分支調整。若遠端有分歧，先檢查差異，保留雙方修改，禁止強制推送覆蓋遠端。
 5. **核對與回報**　比較 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main` 的提交雜湊，確認一致後回報提交編號、GitHub 連結、分支與驗證結果。若推送失敗或無法核對，明確區分本機存檔與遠端狀態，說明原因和待辦。
 
-此處的「發布」指推送程式碼至 GitHub。建立 GitHub Release、開啟 GitHub Pages、部署網站或變更儲存庫可見性，依使用者另行指示辦理。
+使用者已確認發布至公開的 [peterkuo/webTimer](https://github.com/peterkuo/webTimer) 並啟用 GitHub Pages。推送 `main` 後，等待對應提交的 Pages 部署完成，再檢查 [計時器網站](https://peterkuo.github.io/webTimer/) 能否開啟。回報時附上可供 iPhone 使用的網站網址。若網站尚未更新，明確區分 GitHub 推送與網站部署狀態。建立 GitHub Release 或變更儲存庫可見性，依使用者另行指示辦理。

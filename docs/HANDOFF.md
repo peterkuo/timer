@@ -6,7 +6,7 @@
 
 使用者希望將實體倒數計時器做成 iPhone 可加入主畫面的靜態網站。參考照片的薄荷色機身、上方液晶、兩排數字鍵（1 至 5、6 至 0）、清除和開始／停止鍵。網站使用自製 mint 標誌與圖示。照片未收錄在專案。
 
-第一版已可本機操作。尚未設定 GitHub 遠端、推送或啟用 GitHub Pages。使用者下達「存檔並發布」時依 [發布流程](../AGENTS.md#存檔並發布) 執行。推送原始碼與啟用網站是兩個步驟。若使用者要求上線，請核對 Pages 設定及實際網址，不能以儲存庫首頁代替網站網址。
+使用者已確認公開 [peterkuo/webTimer](https://github.com/peterkuo/webTimer) 並使用 [GitHub Pages](https://peterkuo.github.io/webTimer/) 供 iPhone 開啟。`origin` 指向該儲存庫，發布來源為 `main` 根目錄，保留 `.nojekyll`。使用者下達「存檔並發布」時依 [發布流程](../AGENTS.md#存檔並發布) 執行，核對遠端提交、該版 Pages 部署狀態和實際網站。
 
 ## 程式結構與決策
 
