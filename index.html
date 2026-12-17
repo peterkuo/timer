@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eeefe9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="薄荷計時器">
+  <title>薄荷計時器</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/mint-192.png">
+  <link rel="apple-touch-icon" href="./icons/mint-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./timer.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <article class="timer" aria-label="薄荷計時器">
+      <div class="upper">
+        <header>
+          <div class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h1 aria-label="薄荷計時器"><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M14 28C2 28 1 19 1 10c9 0 15 4 14 14L6 15zM17 21C15 8 21 4 31 2c1 14-4 22-13 23l8-16z"/>
+          </svg>mint</h1>
+          <button id="sound" aria-label="提示音" aria-pressed="true" title="提示音">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 4 5 9H2v6h3l6 5z"/>
+              <path class="waves" d="M15 9a4.5 4.5 0 0 1 0 6m3-9a8.3 8.3 0 0 1 0 12"/>
+              <path class="mute" d="m16 10 5 5m0-5-5 5"/>
+            </svg>
+          </button>
+        </header>
+        <div class="bezel">
+          <div class="screen">
+            <div class="indicators">
+              <span id="mode" role="status">倒數計時</span>
+              <span id="notice"></span>
+            </div>
+            <div id="time" role="timer" aria-label="0 分 0 秒">
+              <div class="pair" aria-hidden="true"></div><span>分</span>
+              <div class="pair" aria-hidden="true"></div><span>秒</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <div id="keys" role="group" aria-label="輸入分秒">
+          <button><span>1</span></button><button><span>2</span></button><button><span>3</span></button><button><span>4</span></button><button><span>5</span></button>
+          <button><span>6</span></button><button><span>7</span></button><button><span>8</span></button><button><span>9</span></button><button><span>0</span></button>
+        </div>
+        <div class="actions">
+          <button id="clear">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 .8 6"/></svg><span>清除</span>
+          </button>
+          <button id="start">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" d="M6 4 20 12 6 20Z"/></svg>
+            <span>開始</span>
+          </button>
+        </div>
+      </div>
+    </article>
+    <button id="help" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.4C12.5 12 12 12.5 12 14m0 3h.01"/></svg>
+      使用說明
+    </button>
+  </main>
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide">薄荷計時器</h2>
+      <button aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </form>
+    <h3>倒數與正計時</h3>
+    <p>依序按 1、3、0，再按「開始」就會倒數 1 分 30 秒。秒數滿 60 會在開始時進位，最長 99 分 59 秒。</p>
+    <p>從零開始即為正計時。計時中可暫停、繼續或清除。倒數結束按「停止」會保留原設定，方便再計一次。</p>
+    <h3>提示音與螢幕</h3>
+    <p>按喇叭可切換提示音，開啟時會試播。計時時會嘗試保持螢幕常亮。請保持網頁在前景並確認音量，iPhone 鎖定或切換 App 後可能無法準時響鈴。</p>
+    <h3>加入 iPhone 主畫面</h3>
+    <p>在 Safari 按「分享」→「加入主畫面」，若有「打開為網頁 App」請開啟，再按「加入」。</p>
+  </dialog>
+</body>
+</html>
