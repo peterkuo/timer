@@ -43,7 +43,9 @@ test('no analytics on preview, file, fork, sibling projects or offline launch', 
 
 test('Search Console tag, language links, canonicals and sitemap match the supported locales', () => {
   const head = read('index.html').split('</head>')[0];
-  assert.match(head, /<meta name="google-site-verification" content="[\w-]+">/);
+  const tags = head.match(/<meta\b[^>]*\bname="google-site-verification"[^>]*>/gi) || [];
+  assert.equal(tags.length, 1);
+  assert.match(tags[0], /content="HnzafYSLquc9zjhIVdD4MhdyAKtm12UkWncQDFKzTZM"/);
   const alternate = [...head.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
   const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.deepEqual(urls, [root, ...Object.keys(messages).map(code => root + '?lang=' + code)]);
