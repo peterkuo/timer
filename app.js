@@ -204,8 +204,10 @@ function showNotice() {
   find('#notice').textContent = state.phase === 'idle' && Number(state.entry) > 9959 ? t.limit : '';
   const blocked = needsAudio();
   const warning = find('#warning');
-  const message = !sound ? t.muted : blocked ? t.blocked : t.warning;
-  if (warning.lastElementChild.textContent !== message) warning.lastElementChild.textContent = message;
+  const active = !sound ? 'muted' : blocked ? 'blocked' : 'warning';
+  for (const message of warning.querySelectorAll('[data-text]')) {
+    message.setAttribute('aria-hidden', String(message.dataset.text !== active));
+  }
   warning.classList.toggle('alert', !sound || blocked);
   if (find('#feedback').textContent) find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
 }

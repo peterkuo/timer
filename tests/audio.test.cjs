@@ -28,13 +28,18 @@ function page(blocked = false) {
   const nodes = new Map();
   function find(key) {
     if (!nodes.has(key)) nodes.set(key, {
-      textContent: '', lastElementChild: {}, options: [], classList: { toggle() {} },
+      textContent: '', options: [], classList: { toggle() {} },
       add(item) { this.options.push(item); }, setAttribute() {}, close() {}
     });
     return nodes.get(key);
   }
+  const notices = ['warning', 'muted', 'blocked'].map(text => ({
+    dataset: { text }, setAttribute(name, value) { this[name] = value; }
+  }));
+  find('#warning').querySelectorAll = () => notices;
   const context = vm.createContext({
-    document: { documentElement: {}, querySelector: find, querySelectorAll: () => [], addEventListener() {} },
+    document: { documentElement: {}, querySelector: find, addEventListener() {},
+      querySelectorAll: selector => selector === '[data-text]' ? notices : [] },
     window: { AudioContext: blocked ? undefined : AudioContext, addEventListener() {} },
     location: { search: '', protocol: 'file:' }, navigator: { languages: ['en'] }, URLSearchParams,
     Option: class {}, Date: { now: () => now }, setInterval() {}, clearInterval() {}, setTimeout() {}, clearTimeout() {}
@@ -42,7 +47,12 @@ function page(blocked = false) {
   for (const file of ['version.js', 'timer.js', 'locales.js', 'app.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context);
   }
-  return { find, bursts, act(action, time) {
+  const notice = () => {
+    const visible = notices.filter(node => node['aria-hidden'] === 'false');
+    assert.equal(visible.length, 1);
+    return visible[0].textContent;
+  };
+  return { find, bursts, notice, act(action, time) {
     now = time;
     if (action.startsWith('#')) find(action).onclick();
     else context.dispatch(action);
@@ -68,22 +78,24 @@ test('audio deadline survives late UI ticks and pause cancels the old alarm', ()
 });
 
 test('unavailable audio keeps counting, warns the user and still shows completion', () => {
-  const { act, find } = page(true);
+  const { act, find, notice } = page(true);
   act('1', 0);
   act('#start', 0);
-  assert.match(find('#warning').lastElementChild.textContent, /unavailable/);
+  assert.match(notice(), /unavailable/);
   act('tick', 1500);
   assert.equal(find('#mode').textContent, 'Time’s up');
-  assert.match(find('#warning').lastElementChild.textContent, /retry/);
+  assert.match(notice(), /retry/);
 });
 
 test('muting cancels queued audio and shows a visible warning', () => {
-  const { act, bursts, find } = page();
+  const { act, bursts, notice } = page();
   act('2', 0);
   act('#start', 0);
   act('#sound', 300);
-  assert.match(find('#warning').lastElementChild.textContent, /muted/);
+  assert.match(notice(), /muted/);
   assert.equal(bursts[0].stopAt, .3);
   act('tick', 2200);
   assert.equal(bursts.length, 3);
+  act('#sound', 2300);
+  assert.match(notice(), /Locking/);
 });
