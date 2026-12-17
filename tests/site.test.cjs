@@ -45,7 +45,7 @@ test('Search Console tag, language links, canonicals and sitemap match the suppo
   const head = read('index.html').split('</head>')[0];
   const tags = head.match(/<meta\b[^>]*\bname="google-site-verification"[^>]*>/gi) || [];
   assert.equal(tags.length, 1);
-  assert.match(tags[0], /content="HnzafYSLquc9zjhIVdD4MhdyAKtm12UkWncQDFKzTZM"/);
+  assert.match(tags[0], /content="sS6SFQzbdphaP0U0rp6P0CCp102t5rl9diOV5Gc1uXQ"/);
   const alternate = [...head.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
   const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.deepEqual(urls, [root, ...Object.keys(messages).map(code => root + '?lang=' + code)]);
