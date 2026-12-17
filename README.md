@@ -58,6 +58,6 @@ See [AGENTS.md](AGENTS.md) and the [handoff notes](docs/HANDOFF.md) for the proj
 
 ## Author and license
 
-Made by **TaiOne**. TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
+I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
 
 Copyright © 2026 TaiOne. Distributed under the [MIT License](LICENSE). Keep the license and copyright notice with copies and substantial portions of the software. See the [source and licensing notes](docs/RIGHTS.md).

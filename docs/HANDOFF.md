@@ -13,7 +13,7 @@
 
 - [新專案 AGENTS.md 範本](starter/AGENTS.md) 供其他 GitHub Pages 靜態網頁專案複製到根目錄，內含可貼給 AI 的開工指示與交接骨架。此檔不參與網站執行，webTimer 仍依根目錄的協作規則開發和發布。
 - 長期偏好在當次開發同步更新根目錄及通用版 AGENTS.md。這次已同步單檔下載、MIT、TaiOne 署名與臺灣寄語、權利檢查和持續維護規則。個別專案的其他副本不會自動更新。
-- [來源與授權清單](RIGHTS.md) 記錄同名商標線索與圖示來源限制。使用者指定以 TaiOne 署名，採用 MIT，本次只存本機。後續公開前需查核署名與軟體相關商標的使用情境，不能宣稱保證無侵權。
+- 使用者確認 TaiOne 僅作個人筆名，以純文字署名，不作為品牌。已同步根目錄與通用版 AGENTS.md，產品名稱維持 webTimer。MIT 署名和臺灣寄語保留。發布前依[來源與授權清單](RIGHTS.md)核對同名商標線索與圖示來源限制。
 
 - `index.html`、`style.css` 管理雙排按鍵與直橫版。網頁原文英文，`locales.js` 收錄 [Typing Studio](https://github.com/peterkuo/typing-studio/tree/main/lang) 的 17 種語系與孟加拉文，共 18 種。支援中文地區與字體標記，阿拉伯文保留時間和鍵盤的由左至右順序。
 - 語言優先順序為有效的網址指定（如 `?lang=zh-TW`）、已儲存的手動選擇、自動偵測。自動模式只看瀏覽器回報的首選語言 `navigator.languages[0]`，清單缺少首項時才讀 `navigator.language`。依使用者要求，首選不支援或無法取得時直接使用英文，不往後尋找其他語言。

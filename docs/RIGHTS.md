@@ -1,12 +1,12 @@
 # webTimer 來源與授權查核
 
-2026-12-18 本機盤點。依使用者指示，以 **TaiOne** 為作者代號，自有程式與文件採用 [MIT License](../LICENSE)。此紀錄供維護者辨識來源、保留聲明與追蹤未解問題。未經律師審查。
+2026-12-18 本機盤點。依使用者指示，TaiOne 僅作個人筆名，以純文字署名，不作為品牌。自有程式與文件採用 [MIT License](../LICENSE)。此紀錄供維護者辨識來源、保留聲明與追蹤未解問題。未經律師審查。
 
 ## 名稱與署名
 
 - TaiOne 諧音「臺灣」，只用於純文字作者署名、寄語和授權。產品名稱仍為 webTimer。未採用他人的設計字、商標圖樣或背書說法。
 - 初查有同名 [TaiOne 應用程式](https://apps.apple.com/us/app/taione/id6809188935)。臺灣商標公開資料彙整可見「TaiOne 設計字」[02553111](https://www.findcompany.com.tw/trademark/02553111_114053136)（第 9 類含軟體及可下載應用程式）及 [02520391](https://www.taiwansee.com/trademarks/02520391)（第 42 類）。另有同名的 [webtimer 開源專案](https://github.com/gvtulder/webtimer)。本專案未以這些項目為素材來源。
-- 上述名稱相同或相似是待查線索，不能直接判斷侵權或安全。發布前應至[智慧局商標檢索系統](https://cloud.tipo.gov.tw/S282/S282WV1/)核對現況、圖樣、指定商品與使用情境，依[商標法第 68 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070001&flno=68)評估。跨國推出另查目標市場，可從 [WIPO](https://www.wipo.int/en/web/global-brand-database) 開始。未查清前避免將 TaiOne 擴為產品品牌或標誌，必要時請商標專業人士確認。
+- 上述名稱相同或相似是待查線索，不能直接判斷侵權或安全。發布前應至[智慧局商標檢索系統](https://cloud.tipo.gov.tw/S282/S282WV1/)核對現況、圖樣、指定商品與使用情境，依[商標法第 68 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070001&flno=68)評估。跨國推出另查目標市場，可從 [WIPO](https://www.wipo.int/en/web/global-brand-database) 開始，必要時請商標專業人士確認。
 
 ## 內容與散布
 
