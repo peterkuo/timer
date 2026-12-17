@@ -1,0 +1,40 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { messages, detectLanguage, matchLanguage } = require('../locales.js');
+const { update, initial, display } = require('../timer.js');
+
+test('Typing Studio locales and Bengali have complete UI and help text', () => {
+  const supported = 'en zh-TW zh-CN hi th pt es id ja ko vi de fr it tr ru ar bn'.split(' ');
+  assert.deepEqual(Object.keys(messages).sort(), supported.sort());
+  for (const code of supported) {
+    assert.equal(matchLanguage(code), code);
+    assert.deepEqual(Object.keys(messages[code]), Object.keys(messages.en));
+    assert.ok(Object.values(messages[code]).every(value => value.trim().length));
+    for (const key of ['warning', 'muted', 'blocked', 'heard', 'how', 'details', 'install']) {
+      if (code !== 'en') assert.notEqual(messages[code][key], messages.en[key]);
+    }
+  }
+});
+
+test('match first supported preference or fall back to English', () => {
+  assert.equal(detectLanguage(['pl-PL', 'pt-BR', 'es']), 'pt');
+  assert.equal(detectLanguage(['es-419', 'en-GB']), 'es');
+  assert.equal(detectLanguage(['ar-EG']), 'ar');
+  assert.equal(detectLanguage(['bn-IN']), 'bn');
+  assert.equal(detectLanguage(['und', 'pl-PL']), 'en');
+  assert.equal(detectLanguage([]), 'en');
+});
+
+test('script wins over Chinese region', () => {
+  for (const tag of ['zh-TW', 'zh_hk', 'zh-MO', 'zh-Hant-CN']) assert.equal(matchLanguage(tag), 'zh-TW');
+  for (const tag of ['zh-CN', 'zh-SG', 'zh-Hans-HK', 'zh']) assert.equal(matchLanguage(tag), 'zh-CN');
+});
+
+test('backspace corrects entry but never changes a running timer', () => {
+  let state = initial();
+  for (const key of ['1','3','4','erase','0']) state = update(state, key, 0);
+  assert.equal(display(state, 0), '0130');
+  state = update(state, 'start', 0);
+  assert.equal(update(state, 'erase', 30500), state);
+  assert.equal(display(state, 30500), '0100');
+});

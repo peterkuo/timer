@@ -1,12 +1,16 @@
+importScripts('./version.js');
 const prefix = 'mint-timer:' + self.registration.scope + ':';
-const version = prefix + '2';
+const version = prefix + RELEASE;
 const files = [
   './', './index.html', './style.css', './timer.js', './app.js', './manifest.webmanifest',
+  './version.js', './locales.js',
   './icons/mint-180.png', './icons/mint-192.png', './icons/mint-512.png'
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(files)));
+  event.waitUntil(caches.open(version).then(cache =>
+    cache.addAll(files.map(url => new Request(url, { cache: 'reload' })))
+  ).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {

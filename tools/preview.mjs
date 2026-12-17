@@ -13,7 +13,7 @@ const port = Number(process.argv[2] || 4173);
 createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   const file = path === '/' ? 'index.html' : path.slice(1);
-  if (/^(index\.html|style\.css|app\.js|timer\.js|sw\.js|manifest\.webmanifest|icons\/mint-\d+\.png)$/.test(file)) {
+  if (/^(index\.html|style\.css|app\.js|timer\.js|version\.js|locales\.js|sw\.js|manifest\.webmanifest|icons\/mint-\d+\.png)$/.test(file)) {
     try {
       const data = await readFile(new URL('../' + file, import.meta.url));
       res.writeHead(200, { 'Content-Type': types[extname(file)], 'Cache-Control': 'no-cache' });

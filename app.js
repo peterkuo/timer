@@ -3,9 +3,15 @@
 const find = selector => document.querySelector(selector);
 const keys = [...document.querySelectorAll('#keys button')];
 const storageKey = 'mint-timer-v1';
+const languageKey = 'webTimer.language';
+const language = find('#language');
+const dialog = find('dialog');
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+let t;
 let state = initial();
 let sound = true;
 try {
+  choice ||= matchLanguage(localStorage.getItem(languageKey));
   const saved = JSON.parse(localStorage.getItem(storageKey));
   state = restore(saved?.timer);
   sound = saved?.sound !== false;
@@ -16,6 +22,43 @@ function save() {
     localStorage.setItem(storageKey, JSON.stringify({ timer: state, sound }));
   } catch { /* Continue in memory. */ }
 }
+
+find('#version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, dict] of Object.entries(messages)) language.add(new Option(dict.name, code));
+language.value = choice || 'auto';
+
+function translate() {
+  const code = choice || detectLanguage([...(navigator.languages || []), navigator.language]);
+  t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.querySelector('[name="apple-mobile-web-app-title"]').content = t.timer;
+  language.options[0].textContent = t.auto;
+  for (const name of ['language', 'help', 'sound', 'close', 'erase']) {
+    const node = find('#' + name);
+    node.setAttribute('aria-label', t[name]);
+    node.title = t[name];
+  }
+  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  for (const node of [find('.timer'), find('#keys')]) node.setAttribute('aria-label', t.timer);
+  previous = null;
+  render();
+  showTime(Date.now());
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem(languageKey, choice);
+    else localStorage.removeItem(languageKey);
+  } catch { /* The selection still works for this session. */ }
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');
+  if (location.protocol !== 'file:') history.replaceState(null, '', url);
+  translate();
+};
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
 
 // Seven segments ordered clockwise from the top, then the middle bar.
 const segments = [
@@ -38,8 +81,8 @@ function showTime(now) {
   digits.forEach((svg, i) => {
     [...svg.children].forEach((bar, j) => bar.classList.toggle('lit', patterns[text[i]].includes(j)));
   });
-  find('#time').ariaLabel = Number(text.slice(0, 2)) + ' 分 ' + Number(text.slice(2)) + ' 秒';
-  document.title = text.slice(0, 2) + ':' + text.slice(2) + ' 薄荷計時器';
+  find('#time').setAttribute('aria-label', Number(text.slice(0, 2)) + ' ' + t.minutes + ' ' + Number(text.slice(2)) + ' ' + t.seconds);
+  document.title = text.slice(0, 2) + ':' + text.slice(2) + ' · ' + t.timer;
 }
 
 let audio;
@@ -47,19 +90,30 @@ let ringing;
 const tones = new Set();
 let mutedByBrowser = false;
 function prepareAudio() {
-  if (!sound) return;
   try {
     audio ??= new (window.AudioContext || window.webkitAudioContext)();
-    audio.onstatechange = showNotice;
-    audio.resume().catch(showNotice);
+    audio.onstatechange = () => {
+      if (audio.state === 'running') {
+        mutedByBrowser = false;
+        queueAlarm();
+      } else if (queuedAt !== undefined) {
+        silence();
+        queuedAt = undefined;
+      }
+      showNotice();
+    };
+    audio.resume().catch(() => {
+      mutedByBrowser = true;
+      showNotice();
+    });
     mutedByBrowser = false;
   } catch { mutedByBrowser = true; }
 }
 
-function beep(count) {
-  if (!sound || !audio || (count > 1 && audio.state !== 'running')) return;
+function beep(count, preview = false, at = audio?.currentTime) {
+  if (!audio || (!preview && (!sound || audio.state !== 'running'))) return;
   for (let i = 0; i < count; i++) {
-    const start = audio.currentTime + i * .18;
+    const start = at + i * .18;
     const tone = audio.createOscillator();
     const volume = audio.createGain();
     tone.frequency.value = 1046;
@@ -74,13 +128,39 @@ function beep(count) {
   }
 }
 
-function alarm() {
-  clearInterval(ringing);
+function silence() {
   for (const tone of tones) tone.stop();
   tones.clear();
+}
+
+// Queue the first burst on the audio clock before the final UI tick. Recheck
+// the deadline after visibility changes because mobile audio may be suspended.
+let queuedAt;
+function queueAlarm() {
+  if (state.phase !== 'running' || !sound || audioBlocked()) return;
+  const ms = reading(state, Date.now());
+  const remaining = state.up ? MAX_MS - ms : ms;
+  if (remaining > 3000 || remaining <= 0) {
+    if (queuedAt !== undefined) silence();
+    queuedAt = undefined;
+    return;
+  }
+  const at = audio.currentTime + remaining / 1000;
+  if (queuedAt !== undefined && Math.abs(at - queuedAt) < .08) return;
+  if (queuedAt !== undefined) silence();
+  queuedAt = at;
+  beep(3, false, at);
+}
+
+function alarm() {
+  clearInterval(ringing);
+  const onTime = state.phase === 'done' && sound && queuedAt !== undefined &&
+    !audioBlocked() && Math.abs(audio.currentTime - queuedAt) < .6;
+  queuedAt = undefined;
+  if (!onTime) silence();
   if (state.phase !== 'done' || !sound || !audio) return;
   const until = Date.now() + 60000;
-  beep(3);
+  if (!onTime) beep(3);
   ringing = setInterval(() => {
     if (Date.now() >= until) clearInterval(ringing);
     else beep(3);
@@ -112,30 +192,38 @@ async function syncLock() {
   showNotice();
 }
 
+function audioBlocked() {
+  return mutedByBrowser || audio?.state !== 'running';
+}
+
+function needsAudio() {
+  return sound && (state.phase === 'running' || state.phase === 'done') && audioBlocked();
+}
+
 function showNotice() {
-  let note = '';
-  if (state.phase === 'running' || state.phase === 'done') {
-    if (sound && (mutedByBrowser || audio?.state !== 'running')) note = '輕觸啟用聲音';
-    else if (lock) note = '螢幕常亮';
-  } else if (state.phase === 'idle' && duration(state.entry) === MAX_MS && Number(state.entry) > 9959) {
-    note = '上限 99 分 59 秒';
-  }
-  find('#notice').textContent = note;
+  find('#notice').textContent = state.phase === 'idle' && Number(state.entry) > 9959 ? t.limit : '';
+  const blocked = needsAudio();
+  const warning = find('#warning');
+  const message = !sound ? t.muted : blocked ? t.blocked : t.warning;
+  if (warning.lastElementChild.textContent !== message) warning.lastElementChild.textContent = message;
+  warning.classList.toggle('alert', !sound || blocked);
+  if (find('#feedback').textContent) find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
 }
 
 const labels = {
-  idle: ['開始', 'M6 4 20 12 6 20Z'],
-  paused: ['繼續', 'M6 4 20 12 6 20Z'],
-  running: ['暫停', 'M6 4h3v16H6zM15 4h3v16h-3z'],
-  done: ['停止', 'M5 5h14v14H5z']
+  idle: ['start', 'M6 4 20 12 6 20Z'],
+  paused: ['resume', 'M6 4 20 12 6 20Z'],
+  running: ['pause', 'M6 4h3v16H6zM15 4h3v16h-3z'],
+  done: ['stop', 'M5 5h14v14H5z']
 };
 function render() {
   const { phase, up } = state;
   find('.timer').className = 'timer ' + phase + (up ? ' up' : '');
-  find('#start span').textContent = labels[phase][0];
+  find('#start span').textContent = t[labels[phase][0]];
   find('#symbol').setAttribute('d', labels[phase][1]);
-  find('#mode').textContent = phase === 'done' ? (up ? '已達上限' : '時間到')
-    : phase === 'paused' ? '已暫停' : up ? '正計時' : '倒數計時';
+  find('#mode').textContent = phase === 'done' ? (up ? t.limit : t.done)
+    : phase === 'paused' ? t.paused : up ? t.up : t.timer;
+  find('#erase').hidden = phase !== 'idle' || !state.entry;
   find('#sound').setAttribute('aria-pressed', String(sound));
   keys.forEach(key => { key.disabled = phase === 'running'; });
   showNotice();
@@ -147,6 +235,7 @@ function dispatch(action) {
   const next = update(state, action, now);
   if (state !== next) {
     state = next;
+    if (state.phase === 'done') dialog.close();
     save();
     render();
     syncLock();
@@ -155,36 +244,50 @@ function dispatch(action) {
   showTime(now);
   clearTimeout(timeout);
   if (state.phase === 'running') {
+    queueAlarm();
     const ms = reading(state, now);
     const delay = state.up ? 1000 - ms % 1000 : ms % 1000 || 1000;
-    timeout = setTimeout(() => dispatch('tick'), delay);
+    timeout = setTimeout(() => dispatch('tick'), Math.max(0, now + delay - Date.now()));
   }
 }
 
 keys.forEach(key => key.onclick = () => dispatch(key.textContent));
 find('#start').onclick = () => {
-  prepareAudio();
+  if (sound && ['idle', 'paused'].includes(state.phase)) prepareAudio();
   dispatch('start');
 };
+find('#erase').onclick = () => dispatch('erase');
 find('#clear').onclick = () => dispatch('clear');
 find('#sound').onclick = () => {
   sound = !sound;
   if (sound) prepareAudio();
   alarm();
-  if (sound && state.phase !== 'done') beep(1);
+  if (sound && state.phase !== 'done') beep(1, true);
   save();
   render();
 };
-find('#help').onclick = () => find('dialog').showModal();
-find('.screen').onclick = () => {
-  if (state.phase === 'running' || state.phase === 'done') {
+find('#help').onclick = () => {
+  find('#feedback').textContent = '';
+  dialog.showModal();
+};
+find('#test').onclick = () => {
+  prepareAudio();
+  beep(3, true);
+  find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
+};
+find('#warning').onclick = () => {
+  if (!sound) find('#sound').click();
+  else if (needsAudio()) {
     prepareAudio();
-    alarm();
-  }
+    if (state.phase === 'done') alarm();
+    else beep(1, true);
+    showNotice();
+  } else find('#help').click();
 };
 document.addEventListener('keydown', event => {
-  if (find('dialog').open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (dialog.open || event.target === language || event.ctrlKey || event.metaKey || event.altKey) return;
   if (/^[0-9]$/.test(event.key)) dispatch(event.key);
+  if (event.key === 'Backspace') dispatch('erase');
   if (event.key === 'Escape' || event.key === 'Delete') dispatch('clear');
   if (['Enter', ' '].includes(event.key) && event.target === document.body) {
     event.preventDefault();
@@ -195,12 +298,21 @@ document.addEventListener('keydown', event => {
 function refresh() {
   dispatch('tick');
   syncLock();
-  if (!document.hidden && audio && sound) audio.resume().catch(showNotice);
+  if (!document.hidden && audio && sound && ['running', 'done'].includes(state.phase)) {
+    audio.resume().then(queueAlarm).catch(showNotice);
+  }
 }
 document.addEventListener('visibilitychange', refresh);
 window.addEventListener('pageshow', refresh);
-render();
+translate();
 refresh();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js').catch(error => console.warn('離線快取無法啟用', error));
+  // A new worker has a complete cache. Never interrupt a countdown or alarm.
+  if (navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (state.phase === 'idle' && !dialog.open) location.reload();
+    });
+  }
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+    .catch(error => console.warn('Offline cache unavailable', error));
 }

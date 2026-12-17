@@ -25,6 +25,7 @@ function display(state, now) {
 
 function update(state, action, now) {
   if (action === 'clear') return initial();
+  if (action === 'erase' && state.phase === 'idle') return { ...state, entry: state.entry.slice(0, -1) };
   if (state.phase === 'running') {
     const value = reading(state, now);
     if (value === (state.up ? MAX_MS : 0)) return { ...state, phase: 'done', value };

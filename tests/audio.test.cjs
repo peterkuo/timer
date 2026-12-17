@@ -1,0 +1,89 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+// Exercise the real event handlers against a deterministic audio clock. This
+// checks the requested samples and notices, not the device speaker or volume.
+function page(blocked = false) {
+  let now = 0;
+  const bursts = [];
+  class AudioContext {
+    state = 'running';
+    get currentTime() { return now / 1000; }
+    resume() { return Promise.resolve(); }
+    createOscillator() {
+      const tone = {
+        frequency: {}, connect: v => v,
+        start(time) { this.startAt = time; bursts.push(this); },
+        stop(time) { this.stopAt = time ?? now / 1000; }
+      };
+      return tone;
+    }
+    createGain() {
+      return { connect() {}, gain: { setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} } };
+    }
+  }
+  const nodes = new Map();
+  function find(key) {
+    if (!nodes.has(key)) nodes.set(key, {
+      textContent: '', lastElementChild: {}, options: [], classList: { toggle() {} },
+      add(item) { this.options.push(item); }, setAttribute() {}, close() {}
+    });
+    return nodes.get(key);
+  }
+  const context = vm.createContext({
+    document: { documentElement: {}, querySelector: find, querySelectorAll: () => [], addEventListener() {} },
+    window: { AudioContext: blocked ? undefined : AudioContext, addEventListener() {} },
+    location: { search: '', protocol: 'file:' }, navigator: { languages: ['en'] }, URLSearchParams,
+    Option: class {}, Date: { now: () => now }, setInterval() {}, clearInterval() {}, setTimeout() {}, clearTimeout() {}
+  });
+  for (const file of ['version.js', 'timer.js', 'locales.js', 'app.js']) {
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context);
+  }
+  return { find, bursts, act(action, time) {
+    now = time;
+    if (action.startsWith('#')) find(action).onclick();
+    else context.dispatch(action);
+  }};
+}
+
+test('audio deadline survives late UI ticks and pause cancels the old alarm', () => {
+  const { act, bursts, find } = page();
+  act('2', 0);
+  act('#start', 0);
+  assert.equal(bursts.length, 3);
+  assert.equal(bursts[0].startAt, 2);
+  act('#start', 550);
+  assert.equal(bursts[0].stopAt, .55);
+  act('#start', 5000);
+  assert.equal(bursts[3].startAt, 6.45);
+  act('tick', 6043);
+  act('tick', 6550);
+  assert.equal(find('#mode').textContent, 'Time’s up');
+  assert.equal(bursts.length, 6);
+  act('#clear', 6560);
+  assert.equal(bursts[5].stopAt, 6.56);
+});
+
+test('unavailable audio keeps counting, warns the user and still shows completion', () => {
+  const { act, find } = page(true);
+  act('1', 0);
+  act('#start', 0);
+  assert.match(find('#warning').lastElementChild.textContent, /unavailable/);
+  act('tick', 1500);
+  assert.equal(find('#mode').textContent, 'Time’s up');
+  assert.match(find('#warning').lastElementChild.textContent, /retry/);
+});
+
+test('muting cancels queued audio and shows a visible warning', () => {
+  const { act, bursts, find } = page();
+  act('2', 0);
+  act('#start', 0);
+  act('#sound', 300);
+  assert.match(find('#warning').lastElementChild.textContent, /muted/);
+  assert.equal(bursts[0].stopAt, .3);
+  act('tick', 2200);
+  assert.equal(bursts.length, 3);
+});

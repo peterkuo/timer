@@ -12,9 +12,14 @@ test('offline install covers the page, scripts, styles and home screen icons und
   assert.equal(manifest.display, 'standalone');
   const listeners = {};
   const files = new Set();
-  const cache = { addAll: urls => urls.forEach(url => files.add(url)) };
-  const self = { registration: { scope }, addEventListener: (event, handler) => listeners[event] = handler };
-  vm.runInNewContext(asset('sw.js').toString(), { self, caches: { open: async () => cache } });
+  const cache = { addAll: requests => requests.forEach(request => files.add(request.url)) };
+  const self = { registration: { scope }, skipWaiting() {}, addEventListener: (event, handler) => listeners[event] = handler };
+  const context = vm.createContext({
+    self, caches: { open: async () => cache },
+    Request: class { constructor(url) { this.url = url; } },
+    importScripts: path => vm.runInContext(asset(path).toString(), context)
+  });
+  vm.runInContext(asset('sw.js').toString(), context);
   let installation;
   listeners.install({ waitUntil: task => installation = task });
   await installation;

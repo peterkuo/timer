@@ -1,12 +1,12 @@
 {
-  "name": "薄荷計時器",
-  "short_name": "薄荷計時器",
-  "lang": "zh-Hant",
+  "name": "Timer",
+  "short_name": "Timer",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eeefe9",
-  "theme_color": "#eeefe9",
+  "background_color": "#edece8",
+  "theme_color": "#edece8",
   "icons": [
     { "src": "./icons/mint-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "./icons/mint-512.png", "sizes": "512x512", "type": "image/png" }
