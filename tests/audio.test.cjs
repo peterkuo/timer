@@ -6,7 +6,7 @@ const path = require('node:path');
 
 // Exercise the real event handlers against a deterministic audio clock. This
 // checks the requested samples and notices, not the device speaker or volume.
-function page(blocked = false) {
+function page(blocked = false, portable = false) {
   let now = 0;
   const bursts = [];
   class AudioContext {
@@ -44,9 +44,11 @@ function page(blocked = false) {
     location: { search: '', protocol: 'file:' }, navigator: { languages: ['en'] }, URLSearchParams,
     Option: class {}, Date: { now: () => now }, setInterval() {}, clearInterval() {}, setTimeout() {}, clearTimeout() {}
   });
-  for (const file of ['version.js', 'timer.js', 'locales.js', 'app.js']) {
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context);
-  }
+  const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const scripts = portable
+    ? [...read('webTimer.html').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])
+    : ['version.js', 'timer.js', 'locales.js', 'app.js'].map(read);
+  for (const source of scripts) vm.runInContext(source, context);
   const notice = () => {
     const visible = notices.filter(node => node['aria-hidden'] === 'false');
     assert.equal(visible.length, 1);
@@ -58,6 +60,18 @@ function page(blocked = false) {
     else context.dispatch(action);
   }};
 }
+
+test('standalone file starts without a network or storage and runs the alarm', () => {
+  const { act, find, bursts } = page(false, true);
+  act('2', 0);
+  act('#start', 0);
+  assert.equal(bursts[0].startAt, 2);
+  act('tick', 2020);
+  assert.equal(find('#mode').textContent, 'Time’s up');
+  act('#clear', 2100);
+  act('#start', 2200);
+  assert.equal(find('#mode').textContent, 'Stopwatch');
+});
 
 test('audio deadline survives late UI ticks and pause cancels the old alarm', () => {
   const { act, bursts, find } = page();

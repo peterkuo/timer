@@ -8,7 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Timer">
   <title>Timer · Countdown and Stopwatch</title>
+  <meta name="author" content="TaiOne">
   <meta name="description" content="A simple countdown timer and stopwatch with a large display, alarm sound and offline support. Available in 18 languages.">
+  <!-- web:head -->
   <meta name="google-site-verification" content="sS6SFQzbdphaP0U0rp6P0CCp102t5rl9diOV5Gc1uXQ" />
   <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/webTimer/">
   <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/webTimer/?lang=en">
@@ -38,6 +40,8 @@
   <script defer src="./site.js"></script>
   <script defer src="./timer.js"></script>
   <script defer src="./app.js"></script>
+  <script defer src="./download.js"></script>
+  <!-- /web:head -->
 </head>
 <body>
   <main>
@@ -119,10 +123,20 @@
     <p data-text="details"></p>
     <button id="test" data-text="test"></button>
     <p role="status" id="feedback"></p>
+    <!-- web:install -->
+    <a id="offline" href="./webTimer.html" download="webTimer.html">
+      <span data-text="download">Download offline HTML</span>
+      <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+    </footer>
   </dialog>
 </body>
 </html>

@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { buildOffline } from './offline.mjs';
 
 export function nextVersion(previous) {
   const match = previous?.trim().match(/^const RELEASE = 'v(\d{3,})';$/);
@@ -31,15 +32,17 @@ function publish() {
   const source = "const RELEASE = '" + release + "';";
   const changed = readFileSync('version.js', 'utf8').trim() !== source;
   if (changed) writeFileSync('version.js', source + '\n');
+  buildOffline();
   execFileSync(process.execPath, ['--test'], { stdio: 'inherit' });
-  if (changed) {
-    git('add', '--', 'version.js');
+  const releaseFiles = ['version.js', 'webTimer.html'];
+  if (git('status', '--porcelain', '--', ...releaseFiles)) {
+    git('add', '--', ...releaseFiles);
     git('diff', '--cached', '--check');
     const identity = [];
     const settings = git('config', '--name-only', '--list').split('\n');
     if (!settings.includes('user.name')) identity.push('-c', 'user.name=Codex');
     if (!settings.includes('user.email')) identity.push('-c', 'user.email=codex@webtimer.invalid');
-    git(...identity, 'commit', '-m', 'release: ' + release, '--', 'version.js');
+    git(...identity, 'commit', '-m', 'release: ' + release, '--', ...releaseFiles);
   }
   git('push', '-u', 'origin', 'main');
   const sha = git('rev-parse', 'HEAD');

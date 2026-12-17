@@ -3,7 +3,7 @@ const prefix = 'mint-timer:' + self.registration.scope + ':';
 const version = prefix + RELEASE;
 const files = [
   './', './index.html', './style.css', './timer.js', './app.js', './manifest.webmanifest',
-  './version.js', './locales.js', './site.js',
+  './version.js', './locales.js', './site.js', './download.js', './webTimer.html', './LICENSE',
   './icons/mint-180.png', './icons/mint-192.png', './icons/mint-512.png'
 ];
 

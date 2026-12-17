@@ -12,7 +12,9 @@ test('Typing Studio locales and Bengali have complete UI and help text', () => {
     assert.ok(Object.values(messages[code]).every(value => value.trim().length));
     assert.match(messages[code].installApple, /Safari/);
     assert.match(messages[code].installAndroid, /Chrome/);
-    for (const key of ['warning', 'muted', 'blocked', 'heard', 'how', 'details', 'installApple', 'installAndroid']) {
+    assert.match(messages[code].author, /TaiOne/);
+    assert.match(messages[code].download, /HTML/);
+    for (const key of ['warning', 'muted', 'blocked', 'heard', 'how', 'details', 'installApple', 'installAndroid', 'author', 'download']) {
       if (code !== 'en') assert.notEqual(messages[code][key], messages.en[key]);
     }
   }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -40,7 +40,10 @@ test('two pushes to a temporary local remote yield v001 then v002, a retry does 
   git('commit', '--allow-empty', '-m', 'before versioning');
   git('push', '-u', 'origin', 'main');
   writeFileSync(join(cwd, 'version.js'), "const RELEASE = 'v001';\n");
-  git('add', 'version.js');
+  for (const file of ['index.html', 'style.css', 'locales.js', 'timer.js', 'app.js', 'LICENSE']) {
+    copyFileSync(new URL('../' + file, import.meta.url), join(cwd, file));
+  }
+  git('add', '.');
   git('commit', '-m', 'first');
   publish();
   assert.equal(git('show', 'origin/main:version.js'), "const RELEASE = 'v001';");
@@ -50,5 +53,6 @@ test('two pushes to a temporary local remote yield v001 then v002, a retry does 
   git('commit', '--allow-empty', '-m', 'second');
   publish();
   assert.equal(git('show', 'origin/main:version.js'), "const RELEASE = 'v002';");
+  assert.match(git('show', 'origin/main:webTimer.html'), /const RELEASE = 'v002'/);
   assert.equal(git('rev-parse', 'HEAD'), git('rev-parse', 'origin/main'));
 });

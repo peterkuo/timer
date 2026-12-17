@@ -4,7 +4,13 @@
 
 A full-screen countdown timer and stopwatch designed for iPhone, iPad, Android phones and Android tablets. You can also use it in a desktop browser. No account is required. Timer state, sound and language preferences stay on your device.
 
-The public GitHub Pages site loads [GoatCounter](https://www.goatcounter.com/) for page views when online. The counter uses a fixed page title and path. Timer readings and button presses are excluded. Local previews and offline launches skip analytics.
+The public GitHub Pages site loads [GoatCounter](https://www.goatcounter.com/help/privacy) for page views when online. The counter uses a fixed page title and path. Timer readings and button presses are excluded. Local previews, offline launches and the standalone file skip analytics.
+
+## Save an offline copy
+
+With the timer page focused, press **Ctrl+S** on Windows or Linux, or **⌘S** on Mac. You can also choose **? → Download offline HTML**. Use that link if your browser intercepts the shortcut.
+
+Open `webTimer.html` by itself in a browser with JavaScript enabled. The timer, alarm, 18 languages and MIT license are in the file. No server, companion folder or previous visit is needed. The download contains no personal settings or active countdown. Download it again for newer versions. Some mobile file viewers disable JavaScript, so use the home screen option on those devices.
 
 ## Using the timer
 
@@ -32,19 +38,26 @@ For offline use, open the timer from its home screen icon while online once so i
 
 ## Local development
 
-No build step. With Node.js 22+ and Git, run these commands from the project root in separate terminals.
+The website runs directly from the repository. With Node.js 22+ and Git, run the following from the project root. Rebuild the standalone file after changes to the page, styles, scripts, translations, license or version. Keep the generated `webTimer.html` in Git for Pages.
 
 ```sh
-node tools/preview.mjs
+node tools/offline.mjs
 node --test
+node tools/preview.mjs
 ```
 
 Open [the local preview](http://127.0.0.1:4173/). Pass another port as the final argument to start with a fresh cache. The release test uses temporary, local-only Git repositories.
 
 ## Publishing
 
-GitHub Pages serves the root of `main` with `.nojekyll`. For an authorized release, commit your changes and run `node tools/publish.mjs`. The tool fetches the remote branch, derives the next release from its `version.js`, runs tests, commits the version if needed, pushes and checks the remote commit. Plain `git push` bypasses numbering. Verify [Pages deployment](https://github.com/peterkuo/webTimer/actions) and the displayed version on the live site. If an older version is still open, reopen the app online after the timer stops.
+GitHub Pages serves the root of `main` with `.nojekyll`. For an authorized release, commit your changes and run `node tools/publish.mjs`. The tool fetches the remote branch, derives the next release from its `version.js`, rebuilds the standalone HTML, runs tests, commits changed release files, pushes and checks the remote commit. Plain `git push` bypasses numbering. Verify [Pages deployment](https://github.com/peterkuo/webTimer/actions) and the displayed version on the live site and in a fresh download. If an older version is still open, reopen the app online after the timer stops.
 
 The [sitemap](https://peterkuo.github.io/webTimer/sitemap.xml) lists the automatic entry and all 18 language URLs. Keep it in sync with the alternate links in `index.html` and the translations in `locales.js`.
 
 See [AGENTS.md](AGENTS.md) and the [handoff notes](docs/HANDOFF.md) for the project workflow.
+
+## Author and license
+
+Made by **TaiOne**. TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
+
+Copyright © 2026 TaiOne. Distributed under the [MIT License](LICENSE). Keep the license and copyright notice with copies and substantial portions of the software. See the [source and licensing notes](docs/RIGHTS.md).
