@@ -16,6 +16,12 @@
 2. 用實際檔案與 Git 紀錄確認文件是否仍然正確。保留使用者既有的修改，避免覆蓋、丟棄或誤提交其他工作。
 3. 依當次需求實作。技術選型尚未決定時，請勿把推測寫成既定需求。
 
+## 裝置與公開說明
+
+- iPhone、iPad、Android 手機和 Android 平板同等優先。開發與驗收涵蓋 Safari（iOS、iPadOS）和 Chrome（Android），保留桌面瀏覽器操作。
+- 界面變更要檢查手機與平板的直向、橫向、觸控及安全區。涉及計時、提示音或離線功能時，分別檢查瀏覽器和主畫面啟動，依 [驗收清單](docs/HANDOFF.md#驗證) 記錄實測與待測項目。
+- 發布時核對 GitHub 英文 About、英文 README 和網頁 18 語系使用說明。明列兩個平台及手機、平板，保留加入主畫面的方法與響鈴限制。GitHub About 獨立於 Git，推送不會自動更新。
+
 ## 留下可接手的紀錄
 
 - 按有意義的工作階段建立本機 commit，用簡短訊息說明修改目的。用 Git 歷史追蹤逐次變更。
@@ -33,4 +39,4 @@
 4. **遞增版本並推送**　確認工作區乾淨後從根目錄執行 `node tools/publish.mjs`。不要直接 `git push`，會略過編號。這個指令依 `origin/main` 的版本自動加一，同時更新頁面及離線快取。首次為 `v001`，其後為 `v002`、`v003` 等。沒有新提交就不加號。發布重試前先核對遠端。若有分歧，保留雙方修改，禁止強制推送覆蓋遠端。
 5. **核對與回報**　比較 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main` 的提交雜湊，核對線上 `version.js` 與機身顯示的版本。回報版本號、提交編號、GitHub 連結、分支與驗證結果。若推送失敗或無法核對，明確區分本機存檔與遠端狀態，說明原因和待辦。
 
-使用者已確認發布至公開的 [peterkuo/webTimer](https://github.com/peterkuo/webTimer) 並啟用 GitHub Pages。推送 `main` 後，等待對應提交的 Pages 部署完成，再檢查 [計時器網站](https://peterkuo.github.io/webTimer/) 能否開啟。回報時附上可供 iPhone 使用的網站網址。若網站尚未更新，明確區分 GitHub 推送與網站部署狀態。建立 GitHub Release 或變更儲存庫可見性，依使用者另行指示辦理。
+使用者已確認發布至公開的 [peterkuo/webTimer](https://github.com/peterkuo/webTimer) 並啟用 GitHub Pages。推送 `main` 後，等待對應提交的 Pages 部署完成，再檢查 [計時器網站](https://peterkuo.github.io/webTimer/) 能否開啟。回報時附上 Apple 和 Android 手機、平板共用的網站網址。若網站尚未更新，明確區分 GitHub 推送與網站部署狀態。建立 GitHub Release 或變更儲存庫可見性，依使用者另行指示辦理。

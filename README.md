@@ -2,7 +2,7 @@
 
 **[Open the timer](https://peterkuo.github.io/webTimer/)**
 
-A full-screen countdown timer and stopwatch for phones, tablets and desktops. The timer works without an account, a backend or a network connection after the first load. Timer state, sound and language preferences are saved on your device.
+A full-screen countdown timer and stopwatch designed for iPhone, iPad, Android phones and Android tablets. You can also use it in a desktop browser. No account is required. Timer state, sound and language preferences stay on your device.
 
 The public GitHub Pages site loads [GoatCounter](https://www.goatcounter.com/) for page views when online. The counter uses a fixed page title and path. Timer readings and button presses are excluded. Local previews and offline launches skip analytics.
 
@@ -21,9 +21,14 @@ The globe menu follows your device’s preferred languages unless you select a l
 
 [English](https://peterkuo.github.io/webTimer/?lang=en) · [繁體中文](https://peterkuo.github.io/webTimer/?lang=zh-TW) · [简体中文](https://peterkuo.github.io/webTimer/?lang=zh-CN) · [日本語](https://peterkuo.github.io/webTimer/?lang=ja) · [한국어](https://peterkuo.github.io/webTimer/?lang=ko) · [Español](https://peterkuo.github.io/webTimer/?lang=es) · [Português](https://peterkuo.github.io/webTimer/?lang=pt) · [Français](https://peterkuo.github.io/webTimer/?lang=fr) · [Deutsch](https://peterkuo.github.io/webTimer/?lang=de) · [Italiano](https://peterkuo.github.io/webTimer/?lang=it) · [Русский](https://peterkuo.github.io/webTimer/?lang=ru) · [Türkçe](https://peterkuo.github.io/webTimer/?lang=tr) · [العربية](https://peterkuo.github.io/webTimer/?lang=ar) · [हिन्दी](https://peterkuo.github.io/webTimer/?lang=hi) · [বাংলা](https://peterkuo.github.io/webTimer/?lang=bn) · [Bahasa Indonesia](https://peterkuo.github.io/webTimer/?lang=id) · [Tiếng Việt](https://peterkuo.github.io/webTimer/?lang=vi) · [ไทย](https://peterkuo.github.io/webTimer/?lang=th)
 
-## Add to iPhone
+## Add the timer to your home screen
 
-In Safari, open the [site](https://peterkuo.github.io/webTimer/), choose **Share → Add to Home Screen**, enable **Open as Web App** when available, then choose **Add**. Open the installed app once while online to cache the files. See [Apple’s guide](https://support.apple.com/guide/iphone/iphea86e5236/ios).
+Open [webTimer](https://peterkuo.github.io/webTimer/) in your browser. You can start timing immediately or add an icon for quick access.
+
+- **iPhone and iPad** — In Safari, tap **Share** and choose **Add to Home Screen**. On iPad, you may need to tap **View More** first. Enable **Open as Web App** if available, then tap **Add**. See Apple’s guides for [iPhone](https://support.apple.com/guide/iphone/iphea86e5236/ios) and [iPad](https://support.apple.com/guide/ipad/ipad8f1f7a29/ipados).
+- **Android phones and tablets** — In Chrome, open **⋮** and choose **Install and create shortcut → Install** or **Add to Home screen**, depending on your browser version. Follow the prompts. See [Chrome’s guide for Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en).
+
+For offline use, open the timer from its home screen icon while online once so it can save the files. Keep the timer visible for the alarm, even when launched from the home screen.
 
 ## Local development
 
