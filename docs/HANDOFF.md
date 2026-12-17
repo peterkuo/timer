@@ -11,6 +11,8 @@
 
 ## 程式結構
 
+- [新專案 AGENTS.md 範本](starter/AGENTS.md) 供其他 GitHub Pages 靜態網頁專案複製到根目錄，內含可貼給 AI 的開工指示與交接骨架。此檔不參與網站執行，webTimer 仍依根目錄的協作規則開發和發布。
+
 - `index.html`、`style.css` 管理雙排按鍵與直橫版。網頁原文英文，`locales.js` 收錄 [Typing Studio](https://github.com/peterkuo/typing-studio/tree/main/lang) 的 17 種語系與孟加拉文，共 18 種。支援中文地區與字體標記，阿拉伯文保留時間和鍵盤的由左至右順序。
 - 語言優先順序為有效的網址指定（如 `?lang=zh-TW`）、已儲存的手動選擇、自動偵測。自動模式只看瀏覽器回報的首選語言 `navigator.languages[0]`，清單缺少首項時才讀 `navigator.language`。依使用者要求，首選不支援或無法取得時直接使用英文，不往後尋找其他語言。
 - `timer.js` 保留原始輸入、毫秒快照及起始時間。用裝置時鐘差值校正，倒數向上取整，正計時向下取整。上限 99:59。修改系統時間會影響讀數。
