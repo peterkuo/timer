@@ -157,8 +157,9 @@ function matchLanguage(tag) {
   if (Object.hasOwn(messages, base)) return base;
 }
 
-function detectLanguage(preferences) {
-  return preferences.map(matchLanguage).find(Boolean) || 'en';
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
 }
 
 if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };

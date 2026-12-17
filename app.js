@@ -29,7 +29,7 @@ for (const [code, dict] of Object.entries(messages)) language.add(new Option(dic
 language.value = choice || 'auto';
 
 function translate() {
-  const code = choice || detectLanguage([...(navigator.languages || []), navigator.language]);
+  const code = choice || detectLanguage(navigator.languages, navigator.language);
   t = messages[code];
   document.documentElement.lang = code;
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';

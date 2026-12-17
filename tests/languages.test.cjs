@@ -18,13 +18,20 @@ test('Typing Studio locales and Bengali have complete UI and help text', () => {
   }
 });
 
-test('match first supported preference or fall back to English', () => {
-  assert.equal(detectLanguage(['pl-PL', 'pt-BR', 'es']), 'pt');
+test('an unsupported primary language goes straight to English', () => {
+  assert.equal(detectLanguage(['pl-PL', 'pt-BR', 'es']), 'en');
+  assert.equal(detectLanguage(['nl-NL', 'zh-TW'], 'zh-TW'), 'en');
+  assert.equal(detectLanguage(['und', 'ja']), 'en');
+  assert.equal(detectLanguage([]), 'en');
+  assert.equal(detectLanguage(undefined, 'pl-PL'), 'en');
+});
+
+test('automatic language honors the primary locale and its regional variants', () => {
   assert.equal(detectLanguage(['es-419', 'en-GB']), 'es');
   assert.equal(detectLanguage(['ar-EG']), 'ar');
   assert.equal(detectLanguage(['bn-IN']), 'bn');
-  assert.equal(detectLanguage(['und', 'pl-PL']), 'en');
-  assert.equal(detectLanguage([]), 'en');
+  assert.equal(detectLanguage([], 'pt-BR'), 'pt');
+  assert.equal(detectLanguage(undefined, 'zh-HK'), 'zh-TW');
 });
 
 test('script wins over Chinese region', () => {
