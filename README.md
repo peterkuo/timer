@@ -2,7 +2,9 @@
 
 **[Open the timer](https://peterkuo.github.io/webTimer/)**
 
-A full-screen countdown timer and stopwatch for phones, tablets and desktops. No account, server-side code or external dependencies. The app stores timer state, sound and language preferences on your device.
+A full-screen countdown timer and stopwatch for phones, tablets and desktops. The timer works without an account, a backend or a network connection after the first load. Timer state, sound and language preferences are saved on your device.
+
+The public GitHub Pages site loads [GoatCounter](https://www.goatcounter.com/) for page views when online. The counter uses a fixed page title and path. Timer readings and button presses are excluded. Local previews and offline launches skip analytics.
 
 ## Using the timer
 
@@ -37,5 +39,7 @@ Open [the local preview](http://127.0.0.1:4173/). Pass another port as the final
 ## Publishing
 
 GitHub Pages serves the root of `main` with `.nojekyll`. For an authorized release, commit your changes and run `node tools/publish.mjs`. The tool fetches the remote branch, derives the next release from its `version.js`, runs tests, commits the version if needed, pushes and checks the remote commit. Plain `git push` bypasses numbering. Verify [Pages deployment](https://github.com/peterkuo/webTimer/actions) and the displayed version on the live site. If an older version is still open, reopen the app online after the timer stops.
+
+The [sitemap](https://peterkuo.github.io/webTimer/sitemap.xml) lists the automatic entry and all 18 language URLs. Keep it in sync with the alternate links in `index.html` and the translations in `locales.js`.
 
 See [AGENTS.md](AGENTS.md) and the [handoff notes](docs/HANDOFF.md) for the project workflow.

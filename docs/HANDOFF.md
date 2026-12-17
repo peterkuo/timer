@@ -1,6 +1,6 @@
 # webTimer 接手紀錄
 
-最後更新於 2026-12-17。先讀 [協作規則](../AGENTS.md) 和 [README](../README.md)，以 `git status -sb`、`git log -5 --oneline` 確認現況。
+最後更新於 2026-12-18。先讀 [協作規則](../AGENTS.md) 和 [README](../README.md)，以 `git status -sb`、`git log -5 --oneline` 確認現況。
 
 ## 產品與版本
 
@@ -15,6 +15,12 @@
 - `app.js` 管理 SVG、Web Audio、螢幕常亮和本機儲存。保留舊版 `mint-timer-v1` 以還原計時，語言另存 `webTimer.language`。最後三秒預排第一組音訊，暫停、清除及靜音時取消。靜音與音訊被擋時需顯示可點選的警示。系統音量、靜音開關及實際輸出無法由網頁確認，保留試鈴及前景提醒。
 - 提示列的三種訊息疊放於同一個格子，使用 `visibility: hidden` 保留所需高度。切換鈴聲時應只改變訊息和圖示。回歸測試請在窄視窗比較切換前後液晶區、數字鍵與開始鍵的座標和高度。
 - `version.js` 同時決定頁面版本及 `sw.js` 的快取名稱。新增檔案要同步調整預覽伺服器與快取清單。接管新版時只在閒置且說明關閉時自動重載。開發時可用新連接埠隔離舊快取。
+
+## 網站統計與搜尋
+
+- `site.js` 沿用 Typing Studio 的 GoatCounter 站台 `taione.goatcounter.com`，只在正式 HTTPS 網站且瀏覽器回報連線時載入。固定統計路徑 `/webTimer/` 與標題 `webTimer`，停用事件綁定，避免把倒數時間送入標題。請勿把統計腳本寫入離線快取。
+- `index.html` 沿用 Typing Studio 的 Google 公開驗證標籤。語系網址、`hreflang`、`sitemap.xml` 和 `locales.js` 需保持一致。新增語系請跑 `tests/site.test.cjs`。
+- 首次發布後，核對正式首頁的驗證標籤和 [網站地圖](https://peterkuo.github.io/webTimer/sitemap.xml)，在 [Search Console](https://search.google.com/search-console/) 確認 `https://peterkuo.github.io/webTimer/` 網址前置字元資源的擁有權、提交網站地圖，並在 [GoatCounter](https://taione.goatcounter.com/) 確認訪問紀錄。若 Google 顯示不同標籤，需使用該資源提供的值。尚未確認後台狀態。
 
 ## 驗證
 
