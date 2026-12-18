@@ -1,8 +1,10 @@
 # webTimer 接手紀錄
 
-最後更新於 2026-12-18。先讀 [協作規則](../AGENTS.md) 和 [README](../README.md)，以 `git status -sb`、`git log -5 --oneline` 確認現況。
+最後更新於 2026-12-19。先讀 [協作規則](../AGENTS.md) 和 [README](../README.md)，以 `git status -sb`、`git log -5 --oneline` 確認現況。
 
 ## 產品與版本
+
+- v006 發布範圍包含單檔離線下載、署名、授權和交接文件。發布前已重建 webTimer.html，24 項測試通過。已登記共用 webApps.html，發布後核對兩端版本。沿用現有版本快取機制，與共用庫現行的手動更新方式不同，後續維護須評估舊快取移轉及不中斷計時。
 
 - iPhone、iPad、Android 手機與 Android 平板同等優先。目標是在瀏覽器和主畫面都能計時、離線使用，並保留桌面支援。使用者希望盡量滿版，偏好無印風格，重視易讀和易按。米白機身、灰綠液晶、橘色主鍵。上方只放版本號與功能圖示，說明由問號開啟。
 - GitHub 英文 About 已線上更新，發布時用 `gh repo view peterkuo/webTimer --json description,homepageUrl` 核對。英文 README 與問號內的 18 語系說明分列 Safari（iPhone、iPad）和 Chrome（Android 手機、平板）的主畫面操作，對應 `locales.js` 的 `installApple`、`installAndroid`。

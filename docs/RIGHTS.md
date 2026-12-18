@@ -18,6 +18,10 @@
 | 作者及授權 | 採用 [GitHub MIT 範本](https://api.github.com/licenses/mit)填入年份與署名，可對照 [OSI 原文](https://opensource.org/license/mit)。根目錄保留 LICENSE，下載版的說明可展開全文。MIT 僅適用於有權授權的部分。新增外部內容時另存原授權及適用範圍。 |
 | 網站服務 | GitHub Pages 主機、Google 驗證標籤及 GoatCounter 外部統計不納入單檔。線上版使用固定頁名與路徑，統計由第三方服務提供。檢視 [GoatCounter 隱私說明](https://www.goatcounter.com/help/privacy)與[使用條款](https://www.goatcounter.com/help/terms)，部署地區的隱私告知及同意要求需另核對。 |
 
+## 2026-12-19 發布核對
+
+沿用共用庫的筆名查核紀錄。本次核對同名簡報計時器及公開網路索引，產品用途與程式來源獨立，未取用其他專案識別或素材。名稱查核未涵蓋各國完整註冊案。既有三張 PNG 未變更，新增的單檔不散布 PNG 或外部服務腳本，保留 MIT 全文。
+
 ## 新增素材時
 
 記下來源網址、版本、作者或權利人、取得日期、授權、修改內容、再散布條件及聲明位置。逐一檢查網站和離線包。遇到無法確認的外部素材，先替換、移除或取得許可。[WIPO 的著作權問答](https://www.wipo.int/en/web/copyright/faq-copyright)可作基本查核參考。
