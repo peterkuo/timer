@@ -38,7 +38,7 @@ function page(blocked = false, portable = false) {
   }));
   find('#warning').querySelectorAll = () => notices;
   const context = vm.createContext({
-    document: { documentElement: {}, querySelector: find, addEventListener() {},
+    document: { documentElement: {}, querySelector: find, getElementById: () => null, addEventListener() {},
       querySelectorAll: selector => selector === '[data-text]' ? notices : [] },
     window: { AudioContext: blocked ? undefined : AudioContext, addEventListener() {} },
     location: { search: '', protocol: 'file:' }, navigator: { languages: ['en'] }, URLSearchParams,
@@ -47,7 +47,7 @@ function page(blocked = false, portable = false) {
   const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const scripts = portable
     ? [...read('webTimer.html').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])
-    : ['version.js', 'timer.js', 'locales.js', 'app.js'].map(read);
+    : ['version.js', 'timer.js', 'locales.js', 'home-names.js', 'app.js'].map(read);
   for (const source of scripts) vm.runInContext(source, context);
   const notice = () => {
     const visible = notices.filter(node => node['aria-hidden'] === 'false');

@@ -15,7 +15,7 @@ test('portable HTML is current, licensed and self-contained', () => {
   assert.ok(html.includes(read('version.js').trim()));
   assert.ok(html.includes(read('style.css')));
   assert.match(html, /<meta name="author" content="TaiOne">/);
-  assert.equal([...html.matchAll(/<script>/g)].length, 4);
+  assert.equal([...html.matchAll(/<script>/g)].length, 5);
 });
 
 test('Ctrl+S and Command+S use the same link as touch, leaving other shortcuts alone', () => {

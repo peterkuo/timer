@@ -40,6 +40,8 @@ For offline use, open the timer from its home screen icon while online once so i
 
 ## Local development
 
+The suggested Home Screen name follows the current interface language. Run `node tools/offline.mjs` after editing `tools/directory-names.json` or the base manifest. Keep `home-names.js`, all 18 manifests and the offline HTML together.
+
 The website runs directly from the repository. With Node.js 22+ and Git, run the following from the project root. Rebuild the standalone file after changes to the page, styles, scripts, translations, license or version. Keep the generated `webTimer.html` in Git for Pages.
 
 ```sh

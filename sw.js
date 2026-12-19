@@ -2,7 +2,13 @@
 const prefix = 'mint-timer:' + self.registration.scope + ':';
 const installed = prefix + 'manual';
 const files = [
-  './', './index.html', './style.css', './timer.js', './app.js', './manifest.webmanifest',
+  './', './index.html', './style.css', './timer.js', './app.js', './manifest.webmanifest', './home-names.js',
+  './manifest-zh-TW.webmanifest', './manifest-zh-CN.webmanifest', './manifest-ja.webmanifest',
+  './manifest-ko.webmanifest', './manifest-es.webmanifest', './manifest-pt.webmanifest',
+  './manifest-fr.webmanifest', './manifest-de.webmanifest', './manifest-it.webmanifest',
+  './manifest-ru.webmanifest', './manifest-tr.webmanifest', './manifest-ar.webmanifest',
+  './manifest-hi.webmanifest', './manifest-bn.webmanifest', './manifest-id.webmanifest',
+  './manifest-vi.webmanifest', './manifest-th.webmanifest',
   './version.js', './locales.js', './site.js', './download.js', './webTimer.html', './LICENSE',
   './icons/mint-180.png', './icons/mint-192.png', './icons/mint-512.png'
 ];

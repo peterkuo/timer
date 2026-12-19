@@ -1,0 +1,23 @@
+{
+  "name": "Temporizador",
+  "short_name": "Temporizador",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edece8",
+  "theme_color": "#edece8",
+  "icons": [
+    {
+      "src": "./icons/mint-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/mint-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "dir": "ltr"
+}

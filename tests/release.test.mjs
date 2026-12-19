@@ -40,7 +40,7 @@ test('two pushes to a temporary local remote yield v001 then v002, a retry does 
   git('commit', '--allow-empty', '-m', 'before versioning');
   git('push', '-u', 'origin', 'main');
   writeFileSync(join(cwd, 'version.js'), "const RELEASE = 'v001';\n");
-  for (const file of ['index.html', 'style.css', 'locales.js', 'timer.js', 'app.js', 'LICENSE']) {
+  for (const file of ['index.html', 'style.css', 'locales.js', 'home-names.js', 'timer.js', 'app.js', 'LICENSE']) {
     copyFileSync(new URL('../' + file, import.meta.url), join(cwd, file));
   }
   git('add', '.');

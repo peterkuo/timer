@@ -32,8 +32,8 @@ function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
   t = messages[code];
   document.documentElement.lang = code;
+  updateInstallName(code);
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  document.querySelector('[name="apple-mobile-web-app-title"]').content = t.timer;
   language.options[0].textContent = t.auto;
   for (const name of ['language', 'help', 'sound', 'close', 'erase']) {
     const node = find('#' + name);
@@ -82,7 +82,7 @@ function showTime(now) {
     [...svg.children].forEach((bar, j) => bar.classList.toggle('lit', patterns[text[i]].includes(j)));
   });
   find('#time').setAttribute('aria-label', Number(text.slice(0, 2)) + ' ' + t.minutes + ' ' + Number(text.slice(2)) + ' ' + t.seconds);
-  document.title = text.slice(0, 2) + ':' + text.slice(2) + ' · ' + t.timer;
+  document.title = text.slice(0, 2) + ':' + text.slice(2) + ' · ' + homeNames[document.documentElement.lang];
 }
 
 let audio;
