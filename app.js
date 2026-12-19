@@ -308,13 +308,3 @@ document.addEventListener('visibilitychange', refresh);
 window.addEventListener('pageshow', refresh);
 translate();
 refresh();
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  // A new worker has a complete cache. Never interrupt a countdown or alarm.
-  if (navigator.serviceWorker.controller) {
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (state.phase === 'idle' && !dialog.open) location.reload();
-    });
-  }
-  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-    .catch(error => console.warn('Offline cache unavailable', error));
-}
