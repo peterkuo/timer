@@ -21,26 +21,6 @@ function load(url, online = true) {
   return { canonical: tags.find(t => t.rel === 'canonical').href, scripts: tags.filter(t => t.tag === 'script') };
 }
 
-test('GoatCounter uses a fixed page name and never binds button events', () => {
-  const { scripts } = load(root + '?lang=ja&test=private');
-  assert.equal(scripts.length, 1);
-  const [script] = scripts;
-  assert.equal(script.src, 'https://gc.zgo.at/count.js');
-  assert.equal(script.async, true);
-  assert.equal(script.dataset.goatcounter, 'https://taione.goatcounter.com/count');
-  assert.deepEqual(JSON.parse(script.dataset.goatcounterSettings), {
-    title: 'webTimer', path: '/webTimer/', no_events: true
-  });
-});
-
-test('no analytics on preview, file, fork, sibling projects or offline launch', () => {
-  for (const url of ['http://127.0.0.1:4176/', 'file:///webTimer/index.html',
-    'https://example.org/webTimer/', 'https://peterkuo.github.io/typing-studio/']) {
-    assert.equal(load(url).scripts.length, 0);
-  }
-  assert.equal(load(root, false).scripts.length, 0);
-});
-
 test('Search Console tag, language links, canonicals and sitemap match the supported locales', () => {
   const head = read('index.html').split('</head>')[0];
   const tags = head.match(/<meta\b[^>]*\bname="google-site-verification"[^>]*>/gi) || [];

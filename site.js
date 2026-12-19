@@ -9,20 +9,6 @@
   canonical.rel = 'canonical';
   canonical.href = locale ? root + '?lang=' + locale : root;
   document.head.appendChild(canonical);
-
-  if (location.origin !== 'https://peterkuo.github.io' ||
-      !['/webTimer/', '/webTimer/index.html'].includes(location.pathname) ||
-      navigator.onLine === false) return;
-
-  // Never send the live document title (it contains the user's timer reading).
-  const script = document.createElement('script');
-  script.async = true;
-  script.dataset.goatcounter = 'https://taione.goatcounter.com/count';
-  script.dataset.goatcounterSettings = JSON.stringify({
-    path: '/webTimer/', title: 'webTimer', no_events: true
-  });
-  script.src = 'https://gc.zgo.at/count.js';
-  document.head.appendChild(script);
 })();
 
 const installedMode = navigator.standalone === true ||
@@ -78,3 +64,57 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     }
   };
 }
+
+// Count public page visits only. Keep URL parameters and application data private.
+(() => {
+  const path = '/webTimer/';
+  if (typeof window === 'undefined' || location.origin !== 'https://peterkuo.github.io' ||
+      (location.pathname !== path && location.pathname !== path + 'index.html') ||
+      window.top !== window.self || !navigator.onLine) return;
+
+  function countVisit() {
+    if (document.visibilityState !== 'visible' || document.prerendering) return;
+    document.removeEventListener('visibilitychange', countVisit);
+    if (!navigator.onLine) return;
+    const endpoint = 'https://taione.goatcounter.com/count?p=' + path +
+      '&t=webTimer&rnd=' + Math.random().toString(36).slice(2);
+    fetch(endpoint, {
+      mode: 'no-cors', credentials: 'omit', referrerPolicy: 'origin',
+      cache: 'no-store'
+    }).catch(() => {}); // A blocked counter must not affect the tool.
+  }
+  document.addEventListener('visibilitychange', countVisit);
+  countVisit();
+})();
+// End page count.
+
+(() => {
+  if (typeof window === 'undefined' || location.origin !== 'https://peterkuo.github.io' ||
+      !['/webTimer/', '/webTimer/index.html'].includes(location.pathname)) return;
+  const labels = {
+    en: 'Online page views only', 'zh-TW': '只統計線上頁面瀏覽', 'zh-CN': '仅统计在线页面浏览',
+    ja: 'オンラインのページ閲覧のみ', ko: '온라인 페이지 조회만 집계',
+    es: 'Solo visitas en línea', pt: 'Apenas visitas online', fr: 'Consultations en ligne uniquement',
+    de: 'Nur Online-Seitenaufrufe', it: 'Solo visualizzazioni online', ru: 'Только просмотры онлайн',
+    tr: 'Yalnızca çevrimiçi sayfa görüntülemeleri', ar: 'مشاهدات الصفحة عبر الإنترنت فقط',
+    hi: 'केवल ऑनलाइन पेज व्यू', bn: 'শুধু অনলাইন পৃষ্ঠা দর্শন',
+    id: 'Hanya kunjungan halaman daring', vi: 'Chỉ đếm lượt xem trực tuyến', th: 'นับเฉพาะการเข้าชมหน้าออนไลน์'
+  };
+  function notice() {
+    const status = document.getElementById('updateStatus');
+    if (!status) return;
+    const note = document.createElement('small');
+    note.dir = 'auto';
+    note.style.display = 'block';
+    note.style.overflowWrap = 'anywhere';
+    function translate() {
+      const lang = document.documentElement.lang.replace(/^zh-Hant.*$/, 'zh-TW').replace(/^zh-Hans.*$/, 'zh-CN');
+      note.textContent = (labels[lang] || labels.en) + ' · GoatCounter';
+    }
+    translate();
+    status.after(note);
+    new MutationObserver(translate).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', notice, {once:true});
+  else notice();
+})();

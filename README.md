@@ -6,7 +6,7 @@ Browser tabs check for a newer release each time you open or reload the page. In
 
 A full-screen countdown timer and stopwatch designed for iPhone, iPad, Android phones and Android tablets. You can also use it in a desktop browser. No account is required. Timer state, sound and language preferences stay on your device.
 
-The public GitHub Pages site loads [GoatCounter](https://www.goatcounter.com/help/privacy) for page views when online. The counter uses a fixed page title and path. Timer readings and button presses are excluded. Local previews, offline launches and the standalone file skip analytics.
+The public GitHub Pages site uses [GoatCounter](https://www.goatcounter.com/help/privacy) for page views when online. The counter uses a fixed page title and path. Timer readings and button presses are excluded. Local previews, offline launches and the standalone file skip analytics.
 
 ## Save an offline copy
 
