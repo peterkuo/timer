@@ -167,7 +167,8 @@ locale('th',
 
 const updateLabels = {
   "en": {
-    "updates": "The website and Home Screen app update only when you choose. Download the offline HTML first to keep this version.",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "Use the button above to update this installed app.",
     "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
     "checkUpdate": "Check for updates and install",
     "checking": "Checking…",
@@ -176,7 +177,8 @@ const updateLabels = {
     "updateFailed": "Update failed. Try again when online."
   },
   "zh-TW": {
-    "updates": "網站和主畫面版都由你手動更新。想保留這一版，請在更新前下載離線 HTML。",
+    "browserUpdates": "瀏覽器每次開啟都會自動查版，有新版就更新。",
+    "updates": "安裝版保留目前版本。按上方按鈕才會檢查並安裝新版。",
     "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
     "checkUpdate": "檢查更新並安裝",
     "checking": "檢查中…",
@@ -185,7 +187,8 @@ const updateLabels = {
     "updateFailed": "更新失敗，請確認連線後再試。"
   },
   "zh-CN": {
-    "updates": "网站和主屏幕版都由你手动更新。想保留此版本，请在更新前下载离线 HTML。",
+    "browserUpdates": "浏览器每次打开时自动检查并更新。",
+    "updates": "安装版仅在你按上方按钮时更新。",
     "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
     "checkUpdate": "检查更新并安装",
     "checking": "检查中…",
@@ -194,7 +197,8 @@ const updateLabels = {
     "updateFailed": "更新失败，请检查网络后重试。"
   },
   "ja": {
-    "updates": "ウェブ版とホーム画面のアプリは手動で更新します。今のバージョンを残すには、更新前にオフライン用の HTML をダウンロードしてください。",
+    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
+    "updates": "インストール版は上のボタンで更新します。",
     "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
     "checkUpdate": "更新を確認してインストール",
     "checking": "確認中…",
@@ -203,7 +207,8 @@ const updateLabels = {
     "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
   },
   "ko": {
-    "updates": "웹사이트와 홈 화면 앱은 직접 업데이트합니다. 현재 버전을 보관하려면 업데이트 전에 오프라인 HTML을 다운로드하세요.",
+    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
+    "updates": "설치한 앱은 위 버튼을 눌러 업데이트하세요.",
     "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
     "checkUpdate": "업데이트 확인 및 설치",
     "checking": "확인 중…",
@@ -212,7 +217,8 @@ const updateLabels = {
     "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
   },
   "es": {
-    "updates": "La web y la aplicación de la pantalla de inicio se actualizan manualmente. Para conservar esta versión, descarga el HTML sin conexión antes de actualizar.",
+    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
+    "updates": "Usa el botón de arriba para actualizar la aplicación instalada.",
     "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
     "checkUpdate": "Buscar e instalar actualizaciones",
     "checking": "Buscando…",
@@ -221,7 +227,8 @@ const updateLabels = {
     "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
   },
   "pt": {
-    "updates": "O site e o app na tela inicial são atualizados manualmente. Para guardar esta versão, baixe o HTML offline antes de atualizar.",
+    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
+    "updates": "Use o botão acima para atualizar o app instalado.",
     "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
     "checkUpdate": "Verificar e instalar atualizações",
     "checking": "Verificando…",
@@ -230,7 +237,8 @@ const updateLabels = {
     "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
   },
   "fr": {
-    "updates": "Le site et l’application sur l’écran d’accueil se mettent à jour manuellement. Pour conserver cette version, téléchargez le fichier HTML hors ligne avant la mise à jour.",
+    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
+    "updates": "Utilisez le bouton ci-dessus pour mettre à jour l’application installée.",
     "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
     "checkUpdate": "Rechercher et installer les mises à jour",
     "checking": "Vérification…",
@@ -239,7 +247,8 @@ const updateLabels = {
     "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
   },
   "de": {
-    "updates": "Website und Startbildschirm-App werden manuell aktualisiert. Lade vor dem Update die Offline-HTML-Datei herunter, um diese Version zu behalten.",
+    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
+    "updates": "Die installierte App wird nur über die Schaltfläche oben aktualisiert.",
     "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
     "checkUpdate": "Updates suchen und installieren",
     "checking": "Suche läuft…",
@@ -248,7 +257,8 @@ const updateLabels = {
     "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
   },
   "it": {
-    "updates": "Il sito e l’app sulla schermata Home si aggiornano manualmente. Per conservare questa versione, scarica il file HTML offline prima di aggiornare.",
+    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
+    "updates": "Usa il pulsante sopra per aggiornare l’app installata.",
     "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
     "checkUpdate": "Cerca e installa aggiornamenti",
     "checking": "Verifica in corso…",
@@ -257,7 +267,8 @@ const updateLabels = {
     "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
   },
   "ru": {
-    "updates": "Сайт и приложение на главном экране обновляются вручную. Чтобы сохранить эту версию, скачайте автономный HTML-файл до обновления.",
+    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
+    "updates": "Обновите установленное приложение кнопкой выше.",
     "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
     "checkUpdate": "Проверить и установить обновления",
     "checking": "Проверка…",
@@ -266,7 +277,8 @@ const updateLabels = {
     "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
   },
   "tr": {
-    "updates": "Web sitesi ve ana ekrandaki uygulama elle güncellenir. Bu sürümü saklamak için güncellemeden önce çevrimdışı HTML dosyasını indirin.",
+    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
+    "updates": "Yüklü uygulamayı yukarıdaki düğmeyle güncelleyin.",
     "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
     "checkUpdate": "Güncellemeleri denetle ve yükle",
     "checking": "Kontrol ediliyor…",
@@ -275,7 +287,8 @@ const updateLabels = {
     "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
   },
   "ar": {
-    "updates": "يُحدَّث الموقع وتطبيق الشاشة الرئيسية يدويًا. للاحتفاظ بهذا الإصدار، نزّل ملف HTML للاستخدام دون اتصال قبل التحديث.",
+    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
+    "updates": "لتحديث التطبيق المثبّت، اضغط على الزر أعلاه.",
     "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
     "checkUpdate": "التحقق من التحديثات وتثبيتها",
     "checking": "جارٍ التحقّق…",
@@ -284,7 +297,8 @@ const updateLabels = {
     "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
   },
   "hi": {
-    "updates": "वेबसाइट और होम स्क्रीन ऐप को आप खुद अपडेट करते हैं। यह संस्करण रखने के लिए अपडेट से पहले ऑफ़लाइन HTML डाउनलोड करें।",
+    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
+    "updates": "इंस्टॉल किए गए ऐप को ऊपर के बटन से अपडेट करें।",
     "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
     "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
     "checking": "जाँच जारी है…",
@@ -293,7 +307,8 @@ const updateLabels = {
     "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
   },
   "bn": {
-    "updates": "ওয়েবসাইট ও হোম স্ক্রিনের অ্যাপ নিজে আপডেট করুন। এই সংস্করণটি রাখতে আপডেটের আগে অফলাইন HTML ডাউনলোড করুন।",
+    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
+    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে উপরের বোতাম চাপুন।",
     "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
     "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
     "checking": "যাচাই চলছে…",
@@ -302,7 +317,8 @@ const updateLabels = {
     "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
   },
   "id": {
-    "updates": "Situs dan aplikasi di layar utama diperbarui secara manual. Untuk menyimpan versi ini, unduh HTML offline sebelum memperbarui.",
+    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
+    "updates": "Perbarui aplikasi terinstal dengan tombol di atas.",
     "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
     "checkUpdate": "Periksa dan instal pembaruan",
     "checking": "Memeriksa…",
@@ -311,7 +327,8 @@ const updateLabels = {
     "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
   },
   "vi": {
-    "updates": "Bạn tự cập nhật trang web và ứng dụng trên màn hình chính. Để giữ phiên bản này, hãy tải tệp HTML ngoại tuyến trước khi cập nhật.",
+    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
+    "updates": "Dùng nút phía trên để cập nhật ứng dụng đã cài.",
     "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
     "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
     "checking": "Đang kiểm tra…",
@@ -320,7 +337,8 @@ const updateLabels = {
     "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
   },
   "th": {
-    "updates": "เว็บไซต์และแอปบนหน้าจอโฮมต้องอัปเดตด้วยตนเอง หากต้องการเก็บเวอร์ชันนี้ไว้ ให้ดาวน์โหลดไฟล์ HTML แบบออฟไลน์ก่อนอัปเดต",
+    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
+    "updates": "กดปุ่มด้านบนเพื่ออัปเดตแอปที่ติดตั้ง",
     "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
     "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
     "checking": "กำลังตรวจสอบ…",

@@ -23,6 +23,9 @@ test('offline install covers the page, scripts, styles and home screen icons und
   let installation;
   listeners.install({ waitUntil: task => installation = task });
   await installation;
+  assert.equal(files.size, 0);
+  listeners.message({ data: 'prime-browser', ports: [], waitUntil: task => installation = task });
+  await installation;
   const links = [...asset('index.html').toString().matchAll(/(?:href|src)="(\.\/[^"]+)"/g)].map(m => m[1]);
   for (const url of [...links, manifest.start_url, './index.html', ...manifest.icons.map(i => i.src)]) {
     assert.ok(files.has(url), url);
