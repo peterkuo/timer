@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const asset = name => fs.readFileSync(path.join(__dirname, '..', name));
 
 test('offline install covers the page, scripts, styles and home screen icons under a project path', async () => {
-  const scope = 'https://example.org/webTimer/';
+  const scope = 'https://example.org/timer/';
   const manifest = JSON.parse(asset('manifest.webmanifest'));
   for (const field of ['start_url', 'scope']) assert.equal(new URL(manifest[field], scope).href, scope);
   assert.equal(manifest.display, 'standalone');

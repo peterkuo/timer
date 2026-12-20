@@ -1,6 +1,6 @@
-# webTimer
+# Timer
 
-**[Open the timer](https://peterkuo.github.io/webTimer/)** · [Browse all apps](https://peterkuo.github.io/webApps/)
+**[Open the timer](https://peterkuo.github.io/timer/)** · [Browse all apps](https://peterkuo.github.io/apps/)
 
 Browser tabs check for a newer release each time you open or reload the page. Installed apps keep a separate cached version. Use **? → Check for updates and install** inside the installed app to upgrade it. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
@@ -27,11 +27,11 @@ Open `webTimer.html` by itself in a browser with JavaScript enabled. The timer, 
 
 **Automatic** uses the primary language reported by your browser. If it’s missing or unsupported, the timer opens in English even if another language on your device is supported. Use the globe menu to select a language or return to **Automatic**. A direct language link overrides your saved preference for that visit.
 
-[English](https://peterkuo.github.io/webTimer/?lang=en) · [繁體中文](https://peterkuo.github.io/webTimer/?lang=zh-TW) · [简体中文](https://peterkuo.github.io/webTimer/?lang=zh-CN) · [日本語](https://peterkuo.github.io/webTimer/?lang=ja) · [한국어](https://peterkuo.github.io/webTimer/?lang=ko) · [Español](https://peterkuo.github.io/webTimer/?lang=es) · [Português](https://peterkuo.github.io/webTimer/?lang=pt) · [Français](https://peterkuo.github.io/webTimer/?lang=fr) · [Deutsch](https://peterkuo.github.io/webTimer/?lang=de) · [Italiano](https://peterkuo.github.io/webTimer/?lang=it) · [Русский](https://peterkuo.github.io/webTimer/?lang=ru) · [Türkçe](https://peterkuo.github.io/webTimer/?lang=tr) · [العربية](https://peterkuo.github.io/webTimer/?lang=ar) · [हिन्दी](https://peterkuo.github.io/webTimer/?lang=hi) · [বাংলা](https://peterkuo.github.io/webTimer/?lang=bn) · [Bahasa Indonesia](https://peterkuo.github.io/webTimer/?lang=id) · [Tiếng Việt](https://peterkuo.github.io/webTimer/?lang=vi) · [ไทย](https://peterkuo.github.io/webTimer/?lang=th)
+[English](https://peterkuo.github.io/timer/?lang=en) · [繁體中文](https://peterkuo.github.io/timer/?lang=zh-TW) · [简体中文](https://peterkuo.github.io/timer/?lang=zh-CN) · [日本語](https://peterkuo.github.io/timer/?lang=ja) · [한국어](https://peterkuo.github.io/timer/?lang=ko) · [Español](https://peterkuo.github.io/timer/?lang=es) · [Português](https://peterkuo.github.io/timer/?lang=pt) · [Français](https://peterkuo.github.io/timer/?lang=fr) · [Deutsch](https://peterkuo.github.io/timer/?lang=de) · [Italiano](https://peterkuo.github.io/timer/?lang=it) · [Русский](https://peterkuo.github.io/timer/?lang=ru) · [Türkçe](https://peterkuo.github.io/timer/?lang=tr) · [العربية](https://peterkuo.github.io/timer/?lang=ar) · [हिन्दी](https://peterkuo.github.io/timer/?lang=hi) · [বাংলা](https://peterkuo.github.io/timer/?lang=bn) · [Bahasa Indonesia](https://peterkuo.github.io/timer/?lang=id) · [Tiếng Việt](https://peterkuo.github.io/timer/?lang=vi) · [ไทย](https://peterkuo.github.io/timer/?lang=th)
 
 ## Add the timer to your home screen
 
-Open [webTimer](https://peterkuo.github.io/webTimer/) in your browser. You can start timing immediately or add an icon for quick access.
+Open [timer](https://peterkuo.github.io/timer/) in your browser. You can start timing immediately or add an icon for quick access.
 
 - **iPhone and iPad** — In Safari, tap **Share** and choose **Add to Home Screen**. On iPad, you may need to tap **View More** first. Enable **Open as Web App** if available, then tap **Add**. See Apple’s guides for [iPhone](https://support.apple.com/guide/iphone/iphea86e5236/ios) and [iPad](https://support.apple.com/guide/ipad/ipad8f1f7a29/ipados).
 - **Android phones and tablets** — In Chrome, open **⋮** and choose **Install and create shortcut → Install** or **Add to Home screen**, depending on your browser version. Follow the prompts. See [Chrome’s guide for Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en).
@@ -54,9 +54,9 @@ Open [the local preview](http://127.0.0.1:4173/). Pass another port as the final
 
 ## Publishing
 
-GitHub Pages serves the root of `main` with `.nojekyll`. For an authorized release, commit your changes and run `node tools/publish.mjs`. The tool fetches the remote branch, derives the next release from its `version.js`, rebuilds the standalone HTML, runs tests, commits changed release files, pushes and checks the remote commit. Plain `git push` bypasses numbering. Verify [Pages deployment](https://github.com/peterkuo/webTimer/actions) and the displayed version on the live site and in a fresh download.
+GitHub Pages serves the root of `main` with `.nojekyll`. For an authorized release, commit your changes and run `node tools/publish.mjs`. The tool fetches the remote branch, derives the next release from its `version.js`, rebuilds the standalone HTML, runs tests, commits changed release files, pushes and checks the remote commit. Plain `git push` bypasses numbering. Verify [Pages deployment](https://github.com/peterkuo/timer/actions) and the displayed version on the live site and in a fresh download.
 
-The [sitemap](https://peterkuo.github.io/webTimer/sitemap.xml) lists the automatic entry and all 18 language URLs. Keep it in sync with the alternate links in `index.html` and the translations in `locales.js`.
+The [sitemap](https://peterkuo.github.io/timer/sitemap.xml) lists the automatic entry and all 18 language URLs. Keep it in sync with the alternate links in `index.html` and the translations in `locales.js`.
 
 See [AGENTS.md](AGENTS.md) and the [handoff notes](docs/HANDOFF.md) for the project workflow.
 

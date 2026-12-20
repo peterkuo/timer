@@ -1,10 +1,10 @@
-# webTimer 協作規則
+# timer 協作規則
 
 適用於整個儲存庫。預設使用繁體中文與使用者溝通。
 
 ## 開始工作
 
-1. 本專案沿用 webapp-kit。先讀全域指示指定的共用庫（預設為相鄰的 `../webapp-kit/AGENTS.md`）及其共用章節，再讀 [README.md](README.md) 和 [docs/HANDOFF.md](docs/HANDOFF.md)。共用庫不在本機時用 [可攜範本](docs/starter/AGENTS.md) 備援。此處列出的 webTimer 專屬設定優先。接著檢查工作區。
+1. 本專案沿用 webapp-kit。先讀全域指示指定的共用庫（預設為相鄰的 `../webapp-kit/AGENTS.md`）及其共用章節，再讀 [README.md](README.md) 和 [docs/HANDOFF.md](docs/HANDOFF.md)。共用庫不在本機時用 [可攜範本](docs/starter/AGENTS.md) 備援。此處列出的 timer 專屬設定優先。接著檢查工作區。
 
    ```sh
    git status --short --branch
@@ -25,7 +25,7 @@
 ## 留下可接手的紀錄
 
 - 新的通用偏好當次就更新 webapp-kit 對應章節，分開本機提交，並在本專案記錄同步狀態。專用網址、驗證碼與實作細節只留在本專案。交接或發布前核對本檔及 [可攜範本](docs/starter/AGENTS.md)，移除過時規則。不自動改寫其他產品。
-- TaiOne 是我的個人筆名，僅用於純文字作者署名，不作為品牌。可在 README、問號說明、作者欄位與 MIT 著作權聲明使用，保留「希望大家喜歡這些小工具，也因此多喜歡臺灣一點」的寄語。產品名稱維持 webTimer，不使用「TaiOne Timer」等冠名，不將筆名做成標誌、圖示或醒目字樣。發布前依 docs/RIGHTS.md 核對同名商標風險，勿更改全域 Git 身分。
+- TaiOne 是我的個人筆名，僅用於純文字作者署名，不作為品牌。可在 README、問號說明、作者欄位與 MIT 著作權聲明使用，保留「希望大家喜歡這些小工具，也因此多喜歡臺灣一點」的寄語。產品名稱維持 timer，不使用「TaiOne Timer」等冠名，不將筆名做成標誌、圖示或醒目字樣。發布前依 docs/RIGHTS.md 核對同名商標風險，勿更改全域 Git 身分。
 - 自有程式與文件使用 MIT。保留根目錄 `LICENSE` 和離線檔內的完整授權。更新素材、服務或相依時檢查授權、商標、隱私及再散布條件，記錄於 [來源與授權清單](docs/RIGHTS.md)。有疑點先替換或暫停受影響的發布，不承諾零風險。
 - **必須支援 Ctrl+S、⌘S 和問號內的下載入口**，取得不依賴網路或快取的單一 HTML。用 `node tools/offline.mjs` 產生 `webTimer.html`。這是 Pages 必須提供的靜態交付檔，與來源一起提交。更新 HTML、CSS、語系、程式、版號或授權後要重新產生。分別驗收 `file://` 開啟、主畫面離線和瀏覽器快取。
 
@@ -44,4 +44,4 @@
 4. **遞增版本並推送**　確認工作區乾淨後從根目錄執行 `node tools/publish.mjs`。不要直接 `git push`，會略過編號。這個指令依 `origin/main` 的版本自動加一，同時更新頁面及離線快取。首次為 `v001`，其後為 `v002`、`v003` 等。沒有新提交就不加號。發布重試前先核對遠端。若有分歧，保留雙方修改，禁止強制推送覆蓋遠端。
 5. **核對與回報**　比較 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main` 的提交雜湊，核對線上 `version.js` 與機身顯示的版本。回報版本號、提交編號、GitHub 連結、分支與驗證結果。若推送失敗或無法核對，明確區分本機存檔與遠端狀態，說明原因和待辦。
 
-使用者已確認發布至公開的 [peterkuo/webTimer](https://github.com/peterkuo/webTimer) 並啟用 GitHub Pages。推送 `main` 後，等待對應提交的 Pages 部署完成，再檢查 [計時器網站](https://peterkuo.github.io/webTimer/) 能否開啟。回報時附上 Apple 和 Android 手機、平板共用的網站網址。若網站尚未更新，明確區分 GitHub 推送與網站部署狀態。建立 GitHub Release 或變更儲存庫可見性，依使用者另行指示辦理。
+使用者已確認發布至公開的 [peterkuo/timer](https://github.com/peterkuo/timer) 並啟用 GitHub Pages。推送 `main` 後，等待對應提交的 Pages 部署完成，再檢查 [計時器網站](https://peterkuo.github.io/timer/) 能否開啟。回報時附上 Apple 和 Android 手機、平板共用的網站網址。若網站尚未更新，明確區分 GitHub 推送與網站部署狀態。建立 GitHub Release 或變更儲存庫可見性，依使用者另行指示辦理。

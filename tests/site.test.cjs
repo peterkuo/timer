@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { messages, matchLanguage } = require('../locales.js');
 
-const root = 'https://peterkuo.github.io/webTimer/';
+const root = 'https://peterkuo.github.io/timer/';
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 function load(url, online = true) {

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const read = f => readFileSync(new URL('../'+f, import.meta.url),'utf8');
 
 test('one public GoatCounter visit, isolated from private URLs and offline use', () => {
-  const entry = 'https://peterkuo.github.io/webTimer/';
+  const entry = 'https://peterkuo.github.io/timer/';
   const code = read('site.js').split('// Count public page visits only.')[1].split('// End page count.')[0];
   function simulate(url, online = true, frame = false) {
     const hits = [], handlers = new Set();
@@ -30,13 +30,13 @@ test('one public GoatCounter visit, isolated from private URLs and offline use',
     const [[u,options]] = hits;
     assert.equal(u.origin+u.pathname,'https://taione.goatcounter.com/count');
     assert.deepEqual([...u.searchParams.keys()],['p','t','rnd']);
-    assert.equal(u.searchParams.get('p'),'/webTimer/');
-    assert.equal(u.searchParams.get('t'),'webTimer');
+    assert.equal(u.searchParams.get('p'),'/timer/');
+    assert.equal(u.searchParams.get('t'),'timer');
     assert.equal(options.credentials,'omit');
     assert.equal(options.referrerPolicy,'origin');
   }
-  for (const addr of ['file:///webTimer/index.html','http://localhost/webTimer/',
-    'https://example.org/webTimer/',entry+'other.html',entry+'offline.html',entry+'nested/']) {
+  for (const addr of ['file:///timer/index.html','http://localhost/timer/',
+    'https://example.org/timer/',entry+'other.html',entry+'offline.html',entry+'nested/']) {
     assert.equal(simulate(addr).length,0);
   }
   assert.equal(simulate(entry,false).length,0);

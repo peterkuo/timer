@@ -3,7 +3,7 @@
 // Explicit language URLs are separate search results. The automatic entry
 // stays canonical at the root regardless of the visitor's saved preference.
 (() => {
-  const root = 'https://peterkuo.github.io/webTimer/';
+  const root = 'https://peterkuo.github.io/timer/';
   const locale = matchLanguage(new URLSearchParams(location.search).get('lang'));
   const canonical = document.createElement('link');
   canonical.rel = 'canonical';
@@ -67,7 +67,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
 // Count public page visits only. Keep URL parameters and application data private.
 (() => {
-  const path = '/webTimer/';
+  const path = '/timer/';
   if (typeof window === 'undefined' || location.origin !== 'https://peterkuo.github.io' ||
       (location.pathname !== path && location.pathname !== path + 'index.html') ||
       window.top !== window.self || !navigator.onLine) return;
@@ -77,7 +77,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     document.removeEventListener('visibilitychange', countVisit);
     if (!navigator.onLine) return;
     const endpoint = 'https://taione.goatcounter.com/count?p=' + path +
-      '&t=webTimer&rnd=' + Math.random().toString(36).slice(2);
+      '&t=timer&rnd=' + Math.random().toString(36).slice(2);
     fetch(endpoint, {
       mode: 'no-cors', credentials: 'omit', referrerPolicy: 'origin',
       cache: 'no-store'
@@ -90,7 +90,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
 (() => {
   if (typeof window === 'undefined' || location.origin !== 'https://peterkuo.github.io' ||
-      !['/webTimer/', '/webTimer/index.html'].includes(location.pathname)) return;
+      !['/timer/', '/timer/index.html'].includes(location.pathname)) return;
   const labels = {
     en: 'Online page views only', 'zh-TW': '只統計線上頁面瀏覽', 'zh-CN': '仅统计在线页面浏览',
     ja: 'オンラインのページ閲覧のみ', ko: '온라인 페이지 조회만 집계',

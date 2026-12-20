@@ -19,7 +19,7 @@ test('portable HTML is current, licensed and self-contained', () => {
 });
 
 test('Ctrl+S and Command+S use the same link as touch, leaving other shortcuts alone', () => {
-  assert.match(read('index.html'), /id="offline" href="\.\/webTimer.html" download="webTimer.html"/);
+  assert.match(read('index.html'), /id="offline" href="\.\/webTimer.html" download="timer.html"/);
   let onKey, downloads = 0;
   const document = {
     addEventListener(type, handler) { assert.equal(type, 'keydown'); onKey = handler; },
