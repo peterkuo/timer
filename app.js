@@ -35,7 +35,7 @@ function translate() {
   updateInstallName(code);
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   language.options[0].textContent = t.auto;
-  for (const name of ['language', 'help', 'sound', 'close', 'erase']) {
+  for (const name of ['language', 'help', 'sound', 'close']) {
     const node = find('#' + name);
     node.setAttribute('aria-label', t[name]);
     node.title = t[name];
@@ -225,7 +225,6 @@ function render() {
   find('#symbol').setAttribute('d', labels[phase][1]);
   find('#mode').textContent = phase === 'done' ? (up ? t.limit : t.done)
     : phase === 'paused' ? t.paused : up ? t.up : t.timer;
-  find('#erase').hidden = phase !== 'idle' || !state.entry;
   find('#sound').setAttribute('aria-pressed', String(sound));
   keys.forEach(key => { key.disabled = phase === 'running'; });
   showNotice();
@@ -258,7 +257,6 @@ find('#start').onclick = () => {
   if (sound && ['idle', 'paused'].includes(state.phase)) prepareAudio();
   dispatch('start');
 };
-find('#erase').onclick = () => dispatch('erase');
 find('#clear').onclick = () => dispatch('clear');
 find('#sound').onclick = () => {
   sound = !sound;

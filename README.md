@@ -16,7 +16,7 @@ Open `webTimer.html` by itself in a browser with JavaScript enabled. The timer, 
 
 ## Using the timer
 
-- Enter **130** for 1 minute 30 seconds, then press **Start**. The last two digits represent seconds. Extra seconds carry over when you start, up to 99:59. Use the backspace key on the display to correct a digit.
+- Enter **130** for 1 minute 30 seconds, then press **Start**. The last two digits represent seconds. Extra seconds carry over when you start, up to 99:59. To replace a time, enter all four digits, including leading zeros. A physical keyboard’s Backspace key still removes the last digit.
 - Start from zero to count up. Pause to resume later, or enter a different time. Clear resets the display.
 - At the end, the display turns orange and the alarm repeats for up to one minute. Press Stop to recall the original countdown.
 - Tap **? → Test alarm** to check your device. The speaker button toggles sound. A test tone does not turn on a muted alarm.

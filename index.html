@@ -79,9 +79,6 @@
         <div class="indicators">
           <span id="mode" role="status">Timer</span>
           <span id="notice"></span>
-          <button id="erase" aria-label="Backspace" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13v14H8l-6-7zM11 9l6 6m0-6-6 6"/></svg>
-          </button>
         </div>
         <div id="time" dir="ltr" role="timer" aria-label="00:00">
           <div class="pair" aria-hidden="true"></div>
@@ -128,12 +125,13 @@
     <p role="status" id="feedback"></p>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
     <span id="updateStatus" role="status"></span>
     <a id="offline" href="./webTimer.html" download="webTimer.html">
       <span data-text="download">Download offline HTML</span>
       <small dir="ltr">Ctrl+S · ⌘S</small>
     </a>
-    <p><span data-text="updates"></span> <span data-text="fixedVersion"></span></p>
+    <p data-text="downloadHelp"></p>
     <details id="versions">
       <summary data-text="pastTitle">Version history</summary>
       <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
