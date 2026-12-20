@@ -18,7 +18,7 @@
 
 ## 裝置與公開說明
 
-- iPhone、iPad、Android 手機和 Android 平板同等優先。開發與驗收涵蓋 Safari（iOS、iPadOS）和 Chrome（Android），保留桌面瀏覽器操作。
+- 行動裝置依 iPhone → iPad → Android 手機 → Android 平板的順序設計與驗收。開發與驗收涵蓋 Safari（iOS、iPadOS）和 Chrome（Android），保留桌面瀏覽器操作。
 - 界面變更要檢查手機與平板的直向、橫向、觸控及安全區。涉及計時、提示音或離線功能時，分別檢查瀏覽器和主畫面啟動，依 [驗收清單](docs/HANDOFF.md#驗證) 記錄實測與待測項目。
 - 發布時核對 GitHub 英文 About、英文 README 和網頁 18 語系使用說明。明列兩個平台及手機、平板，保留加入主畫面的方法與響鈴限制。GitHub About 獨立於 Git，推送不會自動更新。
 
