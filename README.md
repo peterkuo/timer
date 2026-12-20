@@ -65,3 +65,7 @@ See [AGENTS.md](AGENTS.md) and the [handoff notes](docs/HANDOFF.md) for the proj
 I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
 
 Copyright © 2026 TaiOne. Distributed under the [MIT License](LICENSE). Keep the license and copyright notice with copies and substantial portions of the software. See the [source and licensing notes](docs/RIGHTS.md).
+
+## Version history
+
+Open Help (?) and expand **Version history** while online to open a previous release in a new tab or download its standalone HTML. The three latest older releases appear first. Saved settings stay separate. Older builds are fixed and do not get updates. For a confirmed release, run `node tools/publish.mjs` on a clean main branch after verifying the previous deployment. The publisher archives that release before incrementing the version. See [handoff](docs/HISTORY.md).

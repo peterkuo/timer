@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edece8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Timer">
+  <title>Timer · Countdown and Stopwatch</title>
+  <meta name="description" content="A simple countdown timer and stopwatch with a large display, alarm sound and offline support. Available in 18 languages.">
+<meta name="robots" content="noindex"><style>:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #33332f;
+  background: #edece8;
+  -webkit-text-size-adjust: 100%;
+  --orange: #cc4b23;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p { margin: 0 }
+main {
+  --x: max(10px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --y: max(12px, env(safe-area-inset-top));
+  --b: max(14px, env(safe-area-inset-bottom));
+  --height: calc(100dvh - var(--y) - var(--b));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--y) var(--x) var(--b);
+  background: linear-gradient(135deg, #f4f3f0 2%, #e9e8e3 57%, #deddd7);
+  -webkit-user-select: none;
+  user-select: none;
+}
+button, select, label {
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+button:focus-visible, .language:focus-within { outline: 3px solid #905124; outline-offset: 3px }
+svg { width: 1.18em; height: 1.18em; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
+.timer {
+  container-type: inline-size;
+  --gap: clamp(12px, 2.6vh, 26px);
+  width: min(100%, 87dvh, 740px);
+  height: min(var(--height), 91dvh, 855px);
+  min-height: 500px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1.32fr) minmax(0, 1fr) minmax(54px, .46fr) auto;
+  grid-template-areas: "header" "screen" "keys" "actions" "warning";
+  padding: 1.1vh clamp(17px, min(5vw, 4.3vh), 40px) 1.3vh;
+  background: linear-gradient(124deg, #fffefa, #f8f7f3 55%, #f1f0eb);
+  border-radius: clamp(26px, 5.2vh, 54px);
+  border: 1px solid #d2d0c9;
+  box-shadow: inset 1px 2px 2px #fff, inset -1px -3px 5px #b9b6aa50,
+    0 3px 0 #d8d6cf, 0 5px 1px #c5c2ba, 0 9px 9px -4px #55493038,
+    4px 22px 38px -14px #51493740;
+}
+header, nav, h1, .indicators, #mode, form { display: flex; align-items: center }
+header { grid-area: header; justify-content: space-between; position: relative; min-height: max(50px, 8.4vh); padding-bottom: .6vh }
+h1 { font: 500 clamp(14px, 3.4cqw, 19px)/1 "SFMono-Regular", Consolas, monospace; letter-spacing: .055em; gap: .52em; color: #575650 }
+h1 svg { width: 1.45em; height: 1.45em }
+.hand { stroke: var(--orange); stroke-width: 2.6 }
+.vents {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 53px;
+  height: 5px;
+  background: radial-gradient(circle, #86837a 1px, #c2bfb6 1.7px, transparent 2px) center / 8px 5px;
+}
+nav { margin-inline-end: -10px; gap: clamp(0px, 1cqw, 10px) }
+nav button, .language, #close, #erase { height: 44px; width: 44px; border-radius: 50%; position: relative; color: #514f49 }
+nav svg, #close svg { width: clamp(21px, 4.2cqw, 25px); height: auto; stroke-width: 1.65 }
+nav button:active, .language:active, #close:active { background: #e2e0da }
+.language select { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; font-size: 16px }
+#sound[aria-pressed=true] .mute, #sound[aria-pressed=false] .waves { display: none }
+#sound[aria-pressed=false] { color: var(--orange) }
+.screen {
+  grid-area: screen;
+  background: linear-gradient(120deg, #dcdfd3, #d3d7c9);
+  border-radius: clamp(14px, 3.4cqw, 24px);
+  color: #282b25;
+  box-shadow: 0 1px 1px #fff, inset 0 0 0 1px #66685857, inset 1px 3px 6px #33352638;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: max(4px, 1.1vh) 5.8% max(10px, 2.1vh);
+}
+.indicators { min-height: clamp(30px, 5.4vh, 56px); gap: .5em; font-size: clamp(12px, 2.6cqw, 16px); font-weight: 600; color: #42463c }
+#mode { margin-inline-end: auto; text-transform: uppercase; letter-spacing: .13em; gap: .65em }
+#mode::before { content: ""; width: .56em; height: .56em; background: currentColor; border-radius: 50% }
+.running #mode::before { background: #d54a15 }
+.paused #mode::before { border-radius: 0; background: linear-gradient(90deg, currentColor 34%, transparent 34% 66%, currentColor 66%); height: .8em }
+#erase { margin-inline-end: -10px; color: inherit; height: 30px }
+#erase::after { content: ""; position: absolute; inset: -7px 0 }
+#erase svg { width: 23px; height: 23px }
+#time {
+  display: grid;
+  grid-template-columns: 1fr 12% 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: clamp(6px, 1.4vh, 16px);
+  padding-top: 1vh;
+  text-align: center;
+}
+.pair { display: flex; align-items: center; justify-content: space-between; height: 100%; min-height: 0 }
+.pair svg { width: 46.4%; height: 100%; max-height: 44cqw; stroke: none; fill: currentColor }
+.pair path { opacity: .043 }
+.pair .lit { opacity: 1 }
+.colon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(9cqw, 6.5vh) }
+.colon::before, .colon::after { content: ""; width: min(3.3cqw, 2.6vh); aspect-ratio: 1; background: currentColor; border-radius: 50% }
+#time span { font-weight: 600; font-size: clamp(12px, 2.55cqw, 16px); letter-spacing: .18em; text-transform: uppercase; color: #52564b }
+#time span:last-child { grid-column: 3 }
+.done .screen { background: #ffd0a4; animation: alarm 1s ease-in-out infinite alternate }
+@keyframes alarm { to { background: #ffb37e } }
+@media (prefers-reduced-motion: reduce) { .done .screen { animation: none } }
+#keys, .actions { display: grid; gap: var(--gap) clamp(9px, 2.7cqw, 21px) }
+#keys { grid-area: keys; grid-template-columns: repeat(5, 1fr); padding-top: calc(var(--gap) * 1.45) }
+.actions { grid-area: actions; grid-template-columns: 2fr 3fr; padding-top: var(--gap) }
+#keys button, .actions button {
+  --edge: #d3d0c8;
+  --face: linear-gradient(#fff, #fbfaf7);
+  --line: #d5d2ca;
+  --light: #fff;
+  border-radius: clamp(12px, 3cqw, 20px);
+  border: 1px solid var(--line);
+  background: var(--face);
+  box-shadow: inset 0 2px 1px var(--light), 0 3px 0 var(--edge), 0 4px 1px #56504755, 0 6px 8px #56492e1a;
+  transition: transform .06s;
+}
+#keys button { font-size: clamp(24px, min(10cqw, 5.5vh), 46px); font-weight: 400; font-variant-numeric: tabular-nums }
+#keys button:disabled { color: #938f87; -webkit-text-fill-color: #938f87; cursor: default; opacity: 1 }
+.actions button { gap: .55em; font-size: clamp(16px, 4cqw, 23px); font-weight: 550 }
+.actions svg { stroke-width: 2 }
+.actions #clear { --face: linear-gradient(#edece7, #e6e4de); --light: #ffffffa8; --edge: #c8c5bc }
+.actions #start {
+  color: white;
+  --line: #ca491d;
+  --edge: #af3d1a;
+  --face: linear-gradient(#e56335, #d95324);
+  --light: #ffffff38;
+}
+#start svg { fill: currentColor; width: 1em; height: 1em }
+#keys button:active:not(:disabled), .actions button:active { transform: translateY(3px); box-shadow: inset 0 2px 4px #56492e22, 0 1px 0 var(--edge) }
+.warning {
+  grid-area: warning;
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  gap: .55em;
+  min-height: 48px;
+  padding: clamp(16px, 2.85vh, 30px) 0 .7vh;
+  color: #68665d;
+  font-size: clamp(12px, 2.6cqw, 15px);
+  line-height: 1.4;
+  text-align: start;
+  text-wrap: pretty;
+}
+/* Reserve the tallest message in the selected language, including hidden states. */
+.warning span { grid-area: 1 / 2 }
+.warning span[aria-hidden="true"] { visibility: hidden }
+.warning span:not([data-text="warning"]) { font-weight: 600 }
+.warning.alert { color: #a43512 }
+dialog { width: min(92vw, 430px); max-height: 86dvh; border: 1px solid #dedbd3; padding: 16px 24px 26px; background: #faf9f6; color: inherit; border-radius: 24px }
+dialog::backdrop { background: #25241f66 }
+form { justify-content: space-between }
+h2 { font-size: 22px }
+h3 { font-size: 17px; margin: 18px 0 0 }
+p { line-height: 1.5; margin-top: 6px; font-size: 15px }
+#test { background: #ece9e1; font-weight: 600; min-height: 44px; width: 100%; border-radius: 12px; margin-top: 14px }
+#feedback { color: #963b19 }
+:lang(ar), :lang(hi), :lang(bn), :lang(th) { letter-spacing: normal !important }
+@container (max-width: 375px) {
+  .vents { display: none }
+  .actions button { font-size: 16px; gap: .35em }
+  .actions button:is(:lang(ru), :lang(vi), :lang(fr)) { font-size: 14px }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .timer { height: min(var(--height), 202vw); min-height: 455px; --gap: clamp(10px, 2.4vh, 5vw) }
+  .warning { font-size: 13px }
+  .actions button { font-weight: 600 }
+}
+@media (orientation: portrait) and (max-height: 500px) {
+  .timer { min-height: 410px }
+  .warning { padding-top: 10px; font-size: 12px }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .timer {
+    height: var(--height);
+    min-height: 276px;
+    width: min(100%, 224dvh);
+    grid-template-areas: "header keys" "screen keys" "screen actions" "warning warning";
+    grid-template-columns: 46% 1fr;
+    grid-template-rows: 48px 1fr 27% auto;
+    padding: 1vh 3vw;
+    column-gap: 3vw;
+    --gap: 3.8vh;
+    border-radius: 24px;
+  }
+  header { min-height: 0; padding: 0 }
+  h1 { font-size: 14px }
+  nav { gap: 0 }
+  .vents { display: none }
+  .screen { padding: 0 6% 3vh; border-radius: 14px }
+  .indicators { min-height: 36px; font-size: 12px }
+  #time { padding-top: 0 }
+  #time span { font-size: 12px }
+  .pair svg { max-height: 20cqw }
+  #keys, .actions { column-gap: 1.25vw }
+  #keys { padding-top: 3vh }
+  #keys button { font-size: min(8vh, 34px); border-radius: 11px }
+  .actions button { font-size: clamp(13px, 2vw, 19px); border-radius: 12px; gap: .32em }
+  .warning { font-size: 12px; padding: 12px 0 4px; min-height: 38px }
+  @media (max-width: 690px) { .actions svg { display: none } }
+}</style></head>
+<body>
+  <main>
+    <article class="timer" aria-label="Timer">
+      <header>
+        <h1 dir="ltr">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="16" r="10.5"/><path d="M11 1.8h6m-3 0V5m8 3 2-2"/>
+            <path class="hand" d="M14 16l4-5"/><circle class="hand" cx="14" cy="16" r="1"/>
+          </svg>
+          <span id="version"></span>
+        </h1>
+        <div class="vents" aria-hidden="true"></div>
+        <nav>
+          <label class="language">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18"/></svg>
+            <select id="language" aria-label="Language"></select>
+          </label>
+          <button id="sound" aria-label="Sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 4 5 9H2v6h3l6 5z"/>
+              <path class="waves" d="M15 9a4.5 4.5 0 0 1 0 6m3-9a8.3 8.3 0 0 1 0 12"/>
+              <path class="mute" d="m16 10 5 5m0-5-5 5"/>
+            </svg>
+          </button>
+          <button id="help" aria-label="Help" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M9.55 9a2.5 2.5 0 1 1 3.7 2.2C12.5 11.7 12 12.2 12 14m0 3h.01"/></svg>
+          </button>
+        </nav>
+      </header>
+      <section class="screen">
+        <div class="indicators">
+          <span id="mode" role="status">Timer</span>
+          <span id="notice"></span>
+          <button id="erase" aria-label="Backspace" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13v14H8l-6-7zM11 9l6 6m0-6-6 6"/></svg>
+          </button>
+        </div>
+        <div id="time" dir="ltr" role="timer" aria-label="00:00">
+          <div class="pair" aria-hidden="true"></div>
+          <div class="colon" aria-hidden="true"></div>
+          <div class="pair" aria-hidden="true"></div>
+          <span data-text="minutes" aria-hidden="true">Min</span>
+          <span data-text="seconds" aria-hidden="true">Sec</span>
+        </div>
+      </section>
+      <div id="keys" dir="ltr" role="group" aria-label="Timer">
+        <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button>
+        <button>6</button><button>7</button><button>8</button><button>9</button><button>0</button>
+      </div>
+      <div class="actions">
+        <button id="clear">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 .8 6"/></svg>
+          <span data-text="clear">Clear</span>
+        </button>
+        <button id="start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" d="M6 4 20 12 6 20Z"/></svg>
+          <span>Start</span>
+        </button>
+      </div>
+      <button class="warning" id="warning" aria-live="polite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.1"/></svg>
+        <span data-text="warning">Locking the screen or switching apps may delay or silence the alarm.</span>
+        <span data-text="muted" aria-hidden="true"></span>
+        <span data-text="blocked" aria-hidden="true"></span>
+      </button>
+    </article>
+    <noscript>Enable JavaScript to run the timer.</noscript>
+  </main>
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </form>
+    <h3 data-text="timer"></h3>
+    <p data-text="how"></p>
+    <h3 data-text="sound"></h3>
+    <p data-text="warning"></p>
+    <p data-text="details"></p>
+    <button id="test" data-text="test"></button>
+    <p role="status" id="feedback"></p>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+  <footer><details><summary>MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></footer></dialog>
+<script>
+const RELEASE = 'v004';
+</script>
+<script>
+'use strict';
+
+// Each row follows the named fields below. A missing field is a build/test failure.
+const fields = [
+  'name language auto help close sound erase test',
+  'timer up minutes seconds clear start pause resume stop paused done limit',
+  'warning muted blocked heard',
+  'how details',
+  'installApple installAndroid'
+];
+const messages = {};
+function locale(code, ...rows) {
+  const dictionary = {};
+  fields.forEach((field, i) => {
+    const names = field.split(' ');
+    const values = rows[i].split('|');
+    if (names.length !== values.length || values.includes('')) throw Error(code + ': ' + field);
+    names.forEach((key, j) => dictionary[key] = values[j]);
+  });
+  messages[code] = dictionary;
+}
+
+locale('en',
+  'English|Language|Automatic|Help|Close|Alarm sound|Backspace|Test alarm',
+  'Timer|Stopwatch|Min|Sec|Clear|Start|Pause|Resume|Stop|Paused|Time’s up|Limit 99:59',
+  'Locking the screen or switching apps may delay or silence the alarm.|Alarm muted. Tap to turn it on.|Audio unavailable. Tap to retry.|No sound? Check silent mode, volume and headphones.',
+  'Enter 130 for 1 min 30 sec. Start at zero to count up. Maximum 99:59. Stop recalls the last countdown.|Keep this page open. Time is recalculated from the device clock. Clock changes can affect accuracy. The browser cannot guarantee an audible alarm. For critical reminders, use the system timer.',
+  'In Safari, tap Share → Add to Home Screen → Add.|In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.');
+
+locale('zh-TW',
+  '繁體中文|語言|自動偵測|使用說明|關閉|提示音|刪除一位|試聽鈴聲',
+  '倒數計時|正計時|分|秒|清除|開始|暫停|繼續|停止|已暫停|時間到|上限 99:59',
+  '鎖定螢幕或切換 App，可能延遲響鈴或沒有聲音。|提示音已關閉，點此開啟。|無法播放聲音，點此重試。|沒聽到聲音？請檢查靜音模式、音量和耳機。',
+  '輸入 130 即為 1 分 30 秒。歸零後按「開始」可正計時，最長 99 分 59 秒。響鈴後按「停止」會帶回原設定。|請保持網頁在前景。計時依裝置時鐘校正，變更系統時間會影響準確度。瀏覽器無法保證一定能聽見鈴聲，重要提醒請使用系統計時器。',
+  '在 Safari 點「分享」→「加入主畫面」→「加入」。|在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。');
+
+locale('zh-CN',
+  '简体中文|语言|自动检测|使用说明|关闭|提示音|删除一位|试听铃声',
+  '倒计时|正计时|分|秒|清除|开始|暂停|继续|停止|已暂停|时间到|上限 99:59',
+  '锁屏或切换应用可能导致响铃延迟或没有声音。|提示音已关闭，点击开启。|无法播放声音，点击重试。|没听到声音？请检查静音模式、音量和耳机。',
+  '输入 130 即为 1 分 30 秒。从零开始可正计时，最长 99 分 59 秒。响铃后按“停止”可恢复原设置。|请保持网页在前台。计时依据设备时钟校正，调整系统时间会影响准确度。浏览器无法保证能听到铃声，重要提醒请用系统计时器。',
+  '在 Safari 中点“分享”→“添加到主屏幕”→“添加”。|在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。');
+
+locale('ja',
+  '日本語|言語|自動|使い方|閉じる|アラーム音|一桁削除|音を試す',
+  'タイマー|ストップウォッチ|分|秒|クリア|開始|一時停止|再開|停止|一時停止中|時間です|上限 99:59',
+  '画面ロックやアプリの切り替えで、アラームが遅れたり鳴らなかったりします。|消音中。タップして音を有効にします。|音を再生できません。タップして再試行。|音が聞こえない場合は消音モード、音量、イヤホンを確認してください。',
+  '130 で1分30秒。ゼロから開始するとカウントアップします。上限は99分59秒。終了後に停止を押すと元の設定に戻ります。|この画面を開いたままにしてください。端末の時計で補正するため、時刻の変更で誤差が生じます。ブラウザでは音が出る保証がないため、大切な用事には端末のタイマーをご利用ください。',
+  'Safari で「共有」→「ホーム画面に追加」→「追加」。|Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。');
+
+locale('ko',
+  '한국어|언어|자동|도움말|닫기|알림음|한 자리 지우기|알림음 테스트',
+  '타이머|스톱워치|분|초|초기화|시작|일시 정지|계속|정지|일시 정지됨|시간 종료|최대 99:59',
+  '화면을 잠그거나 앱을 전환하면 알림이 늦거나 울리지 않을 수 있습니다.|음소거 상태입니다. 탭하여 소리를 켜세요.|소리를 재생할 수 없습니다. 탭하여 다시 시도하세요.|소리가 들리지 않으면 무음 모드, 음량과 이어폰을 확인하세요.',
+  '130을 입력하면 1분 30초입니다. 0에서 시작하면 시간이 늘어납니다. 최대 99분 59초입니다. 종료 후 정지를 누르면 설정이 복원됩니다.|이 화면을 열어 두세요. 기기 시계를 기준으로 계산하므로 시간을 바꾸면 오차가 생깁니다. 브라우저는 알림음을 보장할 수 없으므로 중요한 알림에는 기본 타이머를 사용하세요.',
+  'Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.|Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.');
+
+locale('es',
+  'Español|Idioma|Automático|Ayuda|Cerrar|Sonido de alarma|Borrar una cifra|Probar alarma',
+  'Temporizador|Cronómetro|Min|Seg|Borrar|Iniciar|Pausa|Reanudar|Parar|En pausa|¡Tiempo!|Máx. 99:59',
+  'Al bloquear la pantalla o cambiar de app, la alarma puede retrasarse o no sonar.|Alarma silenciada. Toca para activarla.|Sin audio. Toca para reintentar.|¿No se oye? Revisa el modo silencio, el volumen y los auriculares.',
+  'Teclea 130 para 1 min 30 s. Desde cero, el tiempo cuenta hacia arriba. Máximo 99:59. Al parar la alarma se recupera el tiempo inicial.|Mantén abierta esta página. El cálculo usa el reloj del dispositivo. Cambiar la hora afecta a la precisión. El navegador no garantiza el sonido. Para avisos importantes usa el temporizador del sistema.',
+  'En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.|En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.');
+
+locale('pt',
+  'Português|Idioma|Automático|Ajuda|Fechar|Som do alarme|Apagar um dígito|Testar alarme',
+  'Temporizador|Cronômetro|Min|Seg|Limpar|Iniciar|Pausar|Retomar|Parar|Em pausa|Tempo esgotado|Máx. 99:59',
+  'Bloquear a tela ou trocar de app pode atrasar ou silenciar o alarme.|Alarme sem som. Toque para ativar.|Áudio indisponível. Toque para tentar de novo.|Sem som? Verifique o modo silencioso, o volume e os fones.',
+  'Digite 130 para 1 min 30 s. Comece do zero para contar para cima. Máximo de 99:59. Parar o alarme recupera o tempo inicial.|Mantenha esta página aberta. O cálculo usa o relógio do aparelho. Mudar a hora afeta a precisão. O navegador não garante o som. Para avisos importantes, use o temporizador do sistema.',
+  'No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.|No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.');
+
+locale('fr',
+  'Français|Langue|Automatique|Aide|Fermer|Sonnerie|Effacer un chiffre|Tester la sonnerie',
+  'Minuteur|Chronomètre|Min|Sec|Effacer|Démarrer|Pause|Reprendre|Arrêter|En pause|Temps écoulé|Max. 99:59',
+  'Verrouiller l’écran ou changer d’appli peut retarder ou couper la sonnerie.|Son désactivé. Touchez pour l’activer.|Son indisponible. Touchez pour réessayer.|Aucun son ? Vérifiez le mode silencieux, le volume et les écouteurs.',
+  'Tapez 130 pour 1 min 30 s. À zéro, le chronomètre démarre. Maximum 99:59. Arrêter la sonnerie rappelle la durée initiale.|Gardez cette page ouverte. Le calcul utilise l’horloge de l’appareil. Modifier l’heure fausse la mesure. Le navigateur ne garantit pas la sonnerie. Pour un rappel important, utilisez le minuteur du système.',
+  'Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.|Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.');
+
+locale('de',
+  'Deutsch|Sprache|Automatisch|Hilfe|Schließen|Alarmton|Ziffer löschen|Alarm testen',
+  'Timer|Stoppuhr|Min|Sek|Löschen|Start|Pause|Weiter|Stopp|Pausiert|Zeit abgelaufen|Max. 99:59',
+  'Bei Bildschirmsperre oder App-Wechsel kann der Alarm verspätet sein oder ausbleiben.|Ton aus. Zum Einschalten tippen.|Kein Ton verfügbar. Zum Wiederholen tippen.|Nichts gehört? Lautlosmodus, Lautstärke und Kopfhörer prüfen.',
+  '130 steht für 1 Min. 30 Sek. Bei null startet die Stoppuhr. Maximum 99:59. Nach dem Alarm ruft Stopp die letzte Dauer auf.|Diese Seite geöffnet lassen. Die Zeit wird mit der Geräteuhr berechnet. Änderungen der Uhrzeit verfälschen die Messung. Der Browser garantiert keinen Ton. Für wichtige Termine den Systemtimer verwenden.',
+  'In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.|Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.');
+
+locale('it',
+  'Italiano|Lingua|Automatica|Guida|Chiudi|Suono allarme|Cancella cifra|Prova allarme',
+  'Timer|Cronometro|Min|Sec|Azzera|Avvia|Pausa|Riprendi|Ferma|In pausa|Tempo scaduto|Max 99:59',
+  'Se blocchi lo schermo o cambi app, la suoneria può tardare o non partire.|Audio disattivato. Tocca per attivarlo.|Audio non disponibile. Tocca per riprovare.|Non senti nulla? Controlla la modalità silenziosa, il volume e le cuffie.',
+  'Digita 130 per 1 min 30 s. Parti da zero per usare il cronometro. Massimo 99:59. Fermando la suoneria recuperi il tempo iniziale.|Tieni aperta questa pagina. Il calcolo usa l’orologio del dispositivo. Cambiare l’ora altera la precisione. Il browser non garantisce il suono. Per avvisi importanti usa il timer di sistema.',
+  'In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.|In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.');
+
+locale('ru',
+  'Русский|Язык|Автоматически|Справка|Закрыть|Звук сигнала|Удалить цифру|Проверить звук',
+  'Таймер|Секундомер|Мин|Сек|Сброс|Старт|Пауза|Продолжить|Стоп|На паузе|Время вышло|Макс. 99:59',
+  'При блокировке экрана или смене приложения сигнал может опоздать или не прозвучать.|Звук выключен. Нажмите для включения.|Звук недоступен. Нажмите для повтора.|Нет звука? Проверьте беззвучный режим, громкость и наушники.',
+  'Введите 130 для 1 мин 30 с. Старт с нуля запускает секундомер. Максимум 99:59. После сигнала «Стоп» вернёт исходное время.|Не закрывайте страницу. Отсчёт зависит от часов устройства. Изменение времени влияет на точность. Браузер не гарантирует звук. Для важных напоминаний используйте системный таймер.',
+  'В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».|В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.');
+
+locale('tr',
+  'Türkçe|Dil|Otomatik|Yardım|Kapat|Alarm sesi|Rakam sil|Alarmı dene',
+  'Zamanlayıcı|Kronometre|Dk|Sn|Sıfırla|Başlat|Duraklat|Devam|Durdur|Duraklatıldı|Süre doldu|En fazla 99:59',
+  'Ekranı kilitler veya uygulama değiştirirseniz alarm gecikebilir ya da çalmayabilir.|Ses kapalı. Açmak için dokunun.|Ses kullanılamıyor. Tekrar denemek için dokunun.|Ses yok mu? Sessiz modu, ses düzeyini ve kulaklığı kontrol edin.',
+  '1 dk 30 sn için 130 girin. Sıfırdan başlatınca kronometre çalışır. Üst sınır 99:59. Alarmı durdurunca ilk süre geri gelir.|Sayfayı açık tutun. Süre cihaz saatine göre hesaplanır. Saati değiştirmek doğruluğu etkiler. Tarayıcı sesi garanti edemez. Önemli uyarılar için sistem zamanlayıcısını kullanın.',
+  'Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.|Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.');
+
+locale('ar',
+  'العربية|اللغة|تلقائي|المساعدة|إغلاق|صوت المنبه|حذف رقم|اختبار المنبه',
+  'المؤقت|ساعة الإيقاف|دقائق|ثوانٍ|مسح|بدء|إيقاف مؤقت|متابعة|إيقاف|متوقف مؤقتًا|انتهى الوقت|الحد 99:59',
+  'قد يتأخر التنبيه أو لا يرن عند قفل الشاشة أو تبديل التطبيق.|الصوت مكتوم. اضغط لتشغيله.|الصوت غير متاح. اضغط لإعادة المحاولة.|لم تسمع شيئًا؟ تحقق من الوضع الصامت ومستوى الصوت وسماعات الرأس.',
+  'أدخل 130 لدقيقة و30 ثانية. ابدأ من الصفر للعد التصاعدي. الحد الأقصى 99:59. إيقاف التنبيه يعيد المدة السابقة.|أبقِ الصفحة مفتوحة. يعتمد الحساب على ساعة الجهاز وتغييرها يؤثر على الدقة. لا يضمن المتصفح سماع التنبيه. استخدم مؤقت الجهاز للتذكيرات المهمة.',
+  'في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.|في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.');
+
+locale('hi',
+  'हिन्दी|भाषा|स्वचालित|सहायता|बंद करें|अलार्म की आवाज़|एक अंक हटाएँ|अलार्म जाँचें',
+  'टाइमर|स्टॉपवॉच|मिनट|सेकंड|रीसेट|शुरू करें|रोकें|जारी रखें|बंद करें|रुका हुआ|समय पूरा|सीमा 99:59',
+  'स्क्रीन लॉक करने या ऐप बदलने से अलार्म देर से बज सकता है या नहीं भी बज सकता।|आवाज़ बंद है। चालू करने के लिए टैप करें।|आवाज़ उपलब्ध नहीं है। फिर से कोशिश करने के लिए टैप करें।|आवाज़ नहीं आई? साइलेंट मोड, वॉल्यूम और हेडफ़ोन जाँचें।',
+  '1 मिनट 30 सेकंड के लिए 130 दर्ज करें। शून्य से शुरू करने पर स्टॉपवॉच चलेगी। अधिकतम 99:59। अलार्म बंद करने पर पिछला समय लौट आता है।|पेज खुला रखें। गणना डिवाइस की घड़ी से होती है। समय बदलने पर गिनती गलत हो सकती है। ब्राउज़र में अलार्म बजने की गारंटी नहीं है। ज़रूरी अलार्म के लिए फ़ोन का टाइमर इस्तेमाल करें।',
+  'Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।|Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।');
+
+locale('bn',
+  'বাংলা|ভাষা|স্বয়ংক্রিয়|সহায়তা|বন্ধ করুন|অ্যালার্মের শব্দ|একটি অঙ্ক মুছুন|অ্যালার্ম পরীক্ষা করুন',
+  'টাইমার|স্টপওয়াচ|মিনিট|সেকেন্ড|মুছুন|শুরু|বিরতি|চালিয়ে যান|বন্ধ|বিরতি চলছে|সময় শেষ|সীমা 99:59',
+  'স্ক্রিন লক করলে বা অ্যাপ বদলালে অ্যালার্ম দেরিতে বাজতে পারে বা নাও বাজতে পারে।|শব্দ বন্ধ। চালু করতে ট্যাপ করুন।|শব্দ নেই। আবার চেষ্টা করতে ট্যাপ করুন।|শুনতে পাননি? সাইলেন্ট মোড, ভলিউম ও হেডফোন পরীক্ষা করুন।',
+  '১ মিনিট ৩০ সেকেন্ডের জন্য 130 লিখুন। শূন্য থেকে শুরু করলে স্টপওয়াচ চলবে। সর্বোচ্চ 99:59। অ্যালার্ম থামালে আগের সময় ফিরে আসবে।|পেজটি খোলা রাখুন। হিসাব ডিভাইসের ঘড়ির ওপর নির্ভর করে। ঘড়ি বদলালে সময় ভুল হতে পারে। ব্রাউজারে অ্যালার্ম বাজবেই এমন নিশ্চয়তা নেই। জরুরি কাজে ফোনের টাইমার ব্যবহার করুন।',
+  'Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।|Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।');
+
+locale('id',
+  'Bahasa Indonesia|Bahasa|Otomatis|Bantuan|Tutup|Suara alarm|Hapus angka|Uji alarm',
+  'Timer|Stopwatch|Menit|Detik|Hapus|Mulai|Jeda|Lanjutkan|Stop|Dijeda|Waktu habis|Maks. 99:59',
+  'Saat layar terkunci atau Anda beralih aplikasi, alarm bisa terlambat atau tidak berbunyi.|Alarm dibisukan. Ketuk untuk mengaktifkan.|Audio tidak tersedia. Ketuk untuk mencoba lagi.|Tidak terdengar? Periksa mode senyap, volume, dan headphone.',
+  'Masukkan 130 untuk 1 menit 30 detik. Mulai dari nol untuk menghitung maju. Maksimum 99:59. Hentikan alarm untuk memulihkan durasi awal.|Biarkan halaman ini terbuka. Waktu dihitung menurut jam perangkat. Mengubah jam memengaruhi akurasi. Browser tidak menjamin alarm berbunyi. Gunakan timer sistem untuk pengingat penting.',
+  'Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.|Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.');
+
+locale('vi',
+  'Tiếng Việt|Ngôn ngữ|Tự động|Hướng dẫn|Đóng|Âm báo|Xóa một số|Thử âm báo',
+  'Hẹn giờ|Bấm giờ|Phút|Giây|Xóa|Bắt đầu|Tạm dừng|Tiếp tục|Dừng|Đã tạm dừng|Hết giờ|Tối đa 99:59',
+  'Khóa màn hình hoặc đổi ứng dụng có thể khiến chuông reo trễ hoặc không reo.|Đã tắt âm báo. Chạm để bật.|Không phát được âm thanh. Chạm để thử lại.|Không nghe thấy? Kiểm tra chế độ im lặng, âm lượng và tai nghe.',
+  'Nhập 130 cho 1 phút 30 giây. Bắt đầu từ 0 để đếm lên. Tối đa 99:59. Dừng chuông để lấy lại thời gian đã đặt.|Hãy giữ trang này mở. Thời gian được tính theo đồng hồ thiết bị. Đổi giờ có thể làm sai kết quả. Trình duyệt không đảm bảo chuông sẽ reo. Hãy dùng bộ hẹn giờ của máy cho việc quan trọng.',
+  'Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.|Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.');
+
+locale('th',
+  'ไทย|ภาษา|อัตโนมัติ|วิธีใช้|ปิด|เสียงเตือน|ลบตัวเลข|ทดสอบเสียง',
+  'นับถอยหลัง|จับเวลา|นาที|วินาที|ล้าง|เริ่ม|หยุดพัก|ทำต่อ|หยุด|หยุดชั่วคราว|หมดเวลา|สูงสุด 99:59',
+  'เมื่อล็อกหน้าจอหรือสลับแอป เสียงเตือนอาจดังช้าหรือไม่ดังเลย|ปิดเสียงอยู่ แตะเพื่อเปิดเสียง|เล่นเสียงไม่ได้ แตะเพื่อลองอีกครั้ง|ไม่ได้ยินเสียงใช่ไหม ตรวจสอบโหมดปิดเสียง ระดับเสียง และหูฟัง',
+  'กด 130 เพื่อตั้งเวลา 1 นาที 30 วินาที เริ่มจากศูนย์เพื่อนับขึ้น สูงสุด 99:59 เมื่อหยุดเสียงเตือน เวลาที่ตั้งไว้จะกลับมา|เปิดหน้านี้ค้างไว้ เวลาคำนวณจากนาฬิกาของอุปกรณ์ การปรับนาฬิกาอาจทำให้เวลาคลาดเคลื่อน เบราว์เซอร์ไม่รับประกันว่าเสียงจะดัง หากเป็นเรื่องสำคัญให้ใช้ตัวจับเวลาของระบบ',
+  'ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม|ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ');
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences) {
+  return preferences.map(matchLanguage).find(Boolean) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+// Keep the original keypad entry and a millisecond snapshot at each run boundary.
+const MAX_MS = 5999000;
+
+function initial() {
+  return { phase: 'idle', entry: '', up: false, value: 0, since: 0 };
+}
+
+function duration(entry) {
+  const digits = Number(entry);
+  return Math.min(MAX_MS, (Math.floor(digits / 100) * 60 + digits % 100) * 1000);
+}
+
+function reading(state, now) {
+  if (state.phase !== 'running') return state.value;
+  const elapsed = Math.max(0, now - state.since);
+  return state.up ? Math.min(MAX_MS, state.value + elapsed) : Math.max(0, state.value - elapsed);
+}
+
+function display(state, now) {
+  if (state.phase === 'idle') return state.entry.padStart(4, '0');
+  const ms = reading(state, now);
+  const seconds = state.up ? Math.floor(ms / 1000) : Math.ceil(ms / 1000);
+  return String(Math.floor(seconds / 60) * 100 + seconds % 60).padStart(4, '0');
+}
+
+function update(state, action, now) {
+  if (action === 'clear') return initial();
+  if (action === 'erase' && state.phase === 'idle') return { ...state, entry: state.entry.slice(0, -1) };
+  if (state.phase === 'running') {
+    const value = reading(state, now);
+    if (value === (state.up ? MAX_MS : 0)) return { ...state, phase: 'done', value };
+    if (action === 'start') return { ...state, phase: 'paused', value };
+    return state;
+  }
+  if (/^[0-9]$/.test(action)) {
+    const prefix = state.phase === 'idle' ? state.entry : '';
+    return { ...initial(), entry: (prefix + action).slice(-4) };
+  }
+  if (action !== 'start') return state;
+  if (state.phase === 'done') return { ...initial(), entry: state.entry };
+  if (state.phase === 'paused') return { ...state, phase: 'running', since: now };
+  const value = duration(state.entry);
+  return { ...state, phase: 'running', up: value === 0, value, since: now };
+}
+
+function restore(saved) {
+  if (!saved || !['idle', 'running', 'paused', 'done'].includes(saved.phase)
+      || typeof saved.entry !== 'string' || !/^\d{0,4}$/.test(saved.entry)
+      || typeof saved.up !== 'boolean' || !Number.isSafeInteger(saved.since)
+      || !Number.isInteger(saved.value) || saved.value < 0 || saved.value > MAX_MS) {
+    return initial();
+  }
+  return saved;
+}
+
+if (typeof module !== 'undefined') module.exports = { initial, update, display, restore };
+</script>
+<script>
+'use strict';
+
+const find = selector => document.querySelector(selector);
+const keys = [...document.querySelectorAll('#keys button')];
+const storageKey = 'mint-timer-v1';
+const languageKey = 'webTimer.language';
+const language = find('#language');
+const dialog = find('dialog');
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+let t;
+let state = initial();
+let sound = true;
+try {
+  choice ||= matchLanguage(localStorage.getItem('archive:webTimer:v004:' + languageKey));
+  const saved = JSON.parse(localStorage.getItem('archive:webTimer:v004:' + storageKey));
+  state = restore(saved?.timer);
+  sound = saved?.sound !== false;
+} catch { /* Storage can be unavailable in private browsing. */ }
+
+function save() {
+  try {
+    localStorage.setItem('archive:webTimer:v004:' + storageKey, JSON.stringify({ timer: state, sound }));
+  } catch { /* Continue in memory. */ }
+}
+
+find('#version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, dict] of Object.entries(messages)) language.add(new Option(dict.name, code));
+language.value = choice || 'auto';
+
+function translate() {
+  const code = choice || detectLanguage([...(navigator.languages || []), navigator.language]);
+  t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.querySelector('[name="apple-mobile-web-app-title"]').content = t.timer;
+  language.options[0].textContent = t.auto;
+  for (const name of ['language', 'help', 'sound', 'close', 'erase']) {
+    const node = find('#' + name);
+    node.setAttribute('aria-label', t[name]);
+    node.title = t[name];
+  }
+  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  for (const node of [find('.timer'), find('#keys')]) node.setAttribute('aria-label', t.timer);
+  previous = null;
+  render();
+  showTime(Date.now());
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:webTimer:v004:' + languageKey, choice);
+    else localStorage.removeItem('archive:webTimer:v004:' + languageKey);
+  } catch { /* The selection still works for this session. */ }
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');
+  if (location.protocol !== 'file:') history.replaceState(null, '', url);
+  translate();
+};
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+// Seven segments ordered clockwise from the top, then the middle bar.
+const segments = [
+  'M3 1H53L45 9H11Z', 'M55 2V49L51 53L46 48V11Z',
+  'M55 106V59L51 55L46 60V97Z', 'M3 107H53L45 99H11Z',
+  'M1 106V59L5 55L10 60V97Z', 'M1 2V49L5 53L10 48V11Z',
+  'M6 54L11 49.5H45L50 54L45 58.5H11Z'
+];
+const patterns = ['012345', '12', '01346', '01236', '1256', '02356', '023456', '012', '0123456', '012356'];
+const digit = '<svg viewBox="0 0 56 108" preserveAspectRatio="none">'
+  + segments.map(d => '<path d="' + d + '"/>').join('') + '</svg>';
+document.querySelectorAll('.pair').forEach(pair => { pair.innerHTML = digit.repeat(2); });
+const digits = [...document.querySelectorAll('.pair svg')];
+
+let previous;
+function showTime(now) {
+  const text = display(state, now);
+  if (text === previous) return;
+  previous = text;
+  digits.forEach((svg, i) => {
+    [...svg.children].forEach((bar, j) => bar.classList.toggle('lit', patterns[text[i]].includes(j)));
+  });
+  find('#time').setAttribute('aria-label', Number(text.slice(0, 2)) + ' ' + t.minutes + ' ' + Number(text.slice(2)) + ' ' + t.seconds);
+  document.title = text.slice(0, 2) + ':' + text.slice(2) + ' · ' + t.timer;
+}
+
+let audio;
+let ringing;
+const tones = new Set();
+let mutedByBrowser = false;
+function prepareAudio() {
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    audio.onstatechange = () => {
+      if (audio.state === 'running') {
+        mutedByBrowser = false;
+        queueAlarm();
+      } else if (queuedAt !== undefined) {
+        silence();
+        queuedAt = undefined;
+      }
+      showNotice();
+    };
+    audio.resume().catch(() => {
+      mutedByBrowser = true;
+      showNotice();
+    });
+    mutedByBrowser = false;
+  } catch { mutedByBrowser = true; }
+}
+
+function beep(count, preview = false, at = audio?.currentTime) {
+  if (!audio || (!preview && (!sound || audio.state !== 'running'))) return;
+  for (let i = 0; i < count; i++) {
+    const start = at + i * .18;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.frequency.value = 1046;
+    volume.gain.setValueAtTime(0, start);
+    volume.gain.linearRampToValueAtTime(.23, start + .009);
+    volume.gain.exponentialRampToValueAtTime(.001, start + .145);
+    tone.connect(volume).connect(audio.destination);
+    tones.add(tone);
+    tone.onended = () => tones.delete(tone);
+    tone.start(start);
+    tone.stop(start + .15);
+  }
+}
+
+function silence() {
+  for (const tone of tones) tone.stop();
+  tones.clear();
+}
+
+// Queue the first burst on the audio clock before the final UI tick. Recheck
+// the deadline after visibility changes because mobile audio may be suspended.
+let queuedAt;
+function queueAlarm() {
+  if (state.phase !== 'running' || !sound || audioBlocked()) return;
+  const ms = reading(state, Date.now());
+  const remaining = state.up ? MAX_MS - ms : ms;
+  if (remaining > 3000 || remaining <= 0) {
+    if (queuedAt !== undefined) silence();
+    queuedAt = undefined;
+    return;
+  }
+  const at = audio.currentTime + remaining / 1000;
+  if (queuedAt !== undefined && Math.abs(at - queuedAt) < .08) return;
+  if (queuedAt !== undefined) silence();
+  queuedAt = at;
+  beep(3, false, at);
+}
+
+function alarm() {
+  clearInterval(ringing);
+  const onTime = state.phase === 'done' && sound && queuedAt !== undefined &&
+    !audioBlocked() && Math.abs(audio.currentTime - queuedAt) < .6;
+  queuedAt = undefined;
+  if (!onTime) silence();
+  if (state.phase !== 'done' || !sound || !audio) return;
+  const until = Date.now() + 60000;
+  if (!onTime) beep(3);
+  ringing = setInterval(() => {
+    if (Date.now() >= until) clearInterval(ringing);
+    else beep(3);
+  }, 1200);
+}
+
+let lock;
+let requestingLock = false;
+async function syncLock() {
+  if (state.phase !== 'running' || document.hidden) {
+    const held = lock;
+    lock = null;
+    await held?.release().catch(() => {});
+  } else if (!lock && !requestingLock && navigator.wakeLock) {
+    requestingLock = true;
+    try {
+      const acquired = await navigator.wakeLock.request('screen');
+      if (state.phase !== 'running' || document.hidden) await acquired.release();
+      else {
+        lock = acquired;
+        acquired.addEventListener('release', () => {
+          if (lock === acquired) lock = null;
+          showNotice();
+        });
+      }
+    } catch { /* The OS may decline, e.g. in low power mode. */ }
+    finally { requestingLock = false; }
+  }
+  showNotice();
+}
+
+function audioBlocked() {
+  return mutedByBrowser || audio?.state !== 'running';
+}
+
+function needsAudio() {
+  return sound && (state.phase === 'running' || state.phase === 'done') && audioBlocked();
+}
+
+function showNotice() {
+  find('#notice').textContent = state.phase === 'idle' && Number(state.entry) > 9959 ? t.limit : '';
+  const blocked = needsAudio();
+  const warning = find('#warning');
+  const active = !sound ? 'muted' : blocked ? 'blocked' : 'warning';
+  for (const message of warning.querySelectorAll('[data-text]')) {
+    message.setAttribute('aria-hidden', String(message.dataset.text !== active));
+  }
+  warning.classList.toggle('alert', !sound || blocked);
+  if (find('#feedback').textContent) find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
+}
+
+const labels = {
+  idle: ['start', 'M6 4 20 12 6 20Z'],
+  paused: ['resume', 'M6 4 20 12 6 20Z'],
+  running: ['pause', 'M6 4h3v16H6zM15 4h3v16h-3z'],
+  done: ['stop', 'M5 5h14v14H5z']
+};
+function render() {
+  const { phase, up } = state;
+  find('.timer').className = 'timer ' + phase + (up ? ' up' : '');
+  find('#start span').textContent = t[labels[phase][0]];
+  find('#symbol').setAttribute('d', labels[phase][1]);
+  find('#mode').textContent = phase === 'done' ? (up ? t.limit : t.done)
+    : phase === 'paused' ? t.paused : up ? t.up : t.timer;
+  find('#erase').hidden = phase !== 'idle' || !state.entry;
+  find('#sound').setAttribute('aria-pressed', String(sound));
+  keys.forEach(key => { key.disabled = phase === 'running'; });
+  showNotice();
+}
+
+let timeout;
+function dispatch(action) {
+  const now = Date.now();
+  const next = update(state, action, now);
+  if (state !== next) {
+    state = next;
+    if (state.phase === 'done') dialog.close();
+    save();
+    render();
+    syncLock();
+    alarm();
+  }
+  showTime(now);
+  clearTimeout(timeout);
+  if (state.phase === 'running') {
+    queueAlarm();
+    const ms = reading(state, now);
+    const delay = state.up ? 1000 - ms % 1000 : ms % 1000 || 1000;
+    timeout = setTimeout(() => dispatch('tick'), Math.max(0, now + delay - Date.now()));
+  }
+}
+
+keys.forEach(key => key.onclick = () => dispatch(key.textContent));
+find('#start').onclick = () => {
+  if (sound && ['idle', 'paused'].includes(state.phase)) prepareAudio();
+  dispatch('start');
+};
+find('#erase').onclick = () => dispatch('erase');
+find('#clear').onclick = () => dispatch('clear');
+find('#sound').onclick = () => {
+  sound = !sound;
+  if (sound) prepareAudio();
+  alarm();
+  if (sound && state.phase !== 'done') beep(1, true);
+  save();
+  render();
+};
+find('#help').onclick = () => {
+  find('#feedback').textContent = '';
+  dialog.showModal();
+};
+find('#test').onclick = () => {
+  prepareAudio();
+  beep(3, true);
+  find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
+};
+find('#warning').onclick = () => {
+  if (!sound) find('#sound').click();
+  else if (needsAudio()) {
+    prepareAudio();
+    if (state.phase === 'done') alarm();
+    else beep(1, true);
+    showNotice();
+  } else find('#help').click();
+};
+document.addEventListener('keydown', event => {
+  if (dialog.open || event.target === language || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (/^[0-9]$/.test(event.key)) dispatch(event.key);
+  if (event.key === 'Backspace') dispatch('erase');
+  if (event.key === 'Escape' || event.key === 'Delete') dispatch('clear');
+  if (['Enter', ' '].includes(event.key) && event.target === document.body) {
+    event.preventDefault();
+    if (!event.repeat) find('#start').click();
+  }
+});
+
+function refresh() {
+  dispatch('tick');
+  syncLock();
+  if (!document.hidden && audio && sound && ['running', 'done'].includes(state.phase)) {
+    audio.resume().then(queueAlarm).catch(showNotice);
+  }
+}
+document.addEventListener('visibilitychange', refresh);
+window.addEventListener('pageshow', refresh);
+translate();
+refresh();
+
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'webTimer-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang]?.download || (document.documentElement.lang.startsWith('zh') ? '下載 HTML' : 'Download HTML');
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>

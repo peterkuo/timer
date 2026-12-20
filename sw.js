@@ -9,7 +9,7 @@ const files = [
   './manifest-ru.webmanifest', './manifest-tr.webmanifest', './manifest-ar.webmanifest',
   './manifest-hi.webmanifest', './manifest-bn.webmanifest', './manifest-id.webmanifest',
   './manifest-vi.webmanifest', './manifest-th.webmanifest',
-  './version.js', './locales.js', './site.js', './download.js', './webTimer.html', './LICENSE',
+  './version.js', './locales.js', './site.js', './download.js', './versions.js', './webTimer.html', './LICENSE',
   './icons/mint-180.png', './icons/mint-192.png', './icons/mint-512.png'
 ];
 
