@@ -98,6 +98,31 @@ Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版
 - 跨平台說明更新後，20 項測試全數通過。桌面瀏覽器模擬 360×800、390×844、768×1024、800×1280 及其橫向尺寸。繁中與英文說明都能看到兩個平台的內容，無橫向溢出，手機橫向可在對話框內捲動。其他語系已檢查欄位完整性，尚待母語者校對。
 - 實機待測範圍包括 iPhone 和 iPad 的 Safari、Android 手機和平板的 Chrome。每類裝置都要在瀏覽器及加入主畫面後檢查直橫向、安全區、觸控、試鈴與到時音量、鎖屏與切換 App 後恢復、螢幕常亮、離線冷啟動及快取升級。記錄裝置、系統與瀏覽器版本，區分實機結果與視窗模擬。
 
+## v017 · 48h 規範檢查與修補（2026-12-25）
+
+- **查核依據**：人工比對 `../webapp-kit` 共用規範（`timer` 無 `.webapp-kit` 基準，未重跑 `new.mjs`），同步新建 [docs/KNOWLEDGE.md](KNOWLEDGE.md)。
+- **已修補項目**：
+  - **R042 署名與說明底部連結**：頂部 `<h1>` 顯示 `v017 by TaiOne`（`#version` 僅含版號，`.byline` 獨立於版號欄位；`h1`／`.version-line` 覆寫 `user-select: text` 確保可選取複製）；`<dialog><footer>` 最底新增 18 語系原生連結 `#moreApps` 指向 `https://peterkuo.github.io/webApps/`（`target="_blank" rel="noopener noreferrer"`，附 `aria-label` 說明另開新分頁，觸控高 ≥ 44px、可見焦點框）。
+  - **離線與封存白名單（對應提案 R045）**：`tools/history.mjs` `fixedHTML()` 與 `tests/offline.test.mjs` 精準白名單單一 `#moreApps` 標籤，其餘外部 `href`/`src`/`https://` 維持嚴格阻擋；已重建 `webTimer.html`。
+  - **R037 清單來源識別**：`sw.js` 導覽遇到 `from=webApps` 時優先走 `browser` 快取，`<head>` 注入 `window.__fromWebApps=true` 後移除 `from` 與 `__launch`（保留 `lang` 等參數）；`site.js` 同步辨識並清理 `from=webApps`、隱藏安裝版手動更新鍵，不觸及 `manual` 快取。
+  - **窄容器防重疊**：`style.css` 於 `@container (max-width: 560px)` 隱藏置中 `.vents` 圓點，避免與 `v017 by TaiOne` 重疊。
+- **已送共通規範提案**：`R069`（回條 `#2741`，R037 範本與 `window.__fromWebApps` 傳遞）、`R070`（回條 `#2742`，R042 18 語 `#moreApps` 標準文案納入範本）。
+- **已測項目與結果**：
+  - `node --test`：**31/31 PASS**（含新增 `from=webApps` 與 `#moreApps` 離線白名單斷言）。
+  - Edge 無頭瀏覽器 CDP 煙霧測試：**22/22 PASS**（14 檔 JS 語法、無重複 id 與非法路徑、`0` `console.error`/`pageerror`/失敗請求；`1280×800`、`390×844`、`320×568`、`568×320`、`844×390`、`768×1024` 無水平溢位、主按鍵可見且 `h1`/`.vents`/`nav` 無重疊；靜音切換位移 `0.00px`；取代輸入、上限提示、倒數與 `localStorage` 重整還原；`R042` 多語與 RTL；`R037` 參數清理；`file://` 離線單檔）。
+- **已知限制與實機待測**：
+  - 尚未於 iPhone／iPad Safari、Android 手機／平板 Chrome 實機驗收主畫面加入、頂端安全區、鎖屏／背景響鈴、Wake Lock、離線冷啟動與雙模式更新。
+  - 18 語系新增 `moreApps`／`moreAppsLabel` 文案未經母語者校對；實機 `Ctrl+S`／`⌘S` 下載與空資料夾斷網開啟待手動複驗。
+  - `icons/mint-*.png` 尚缺產生腳本與獨立來源紀錄（見 `docs/RIGHTS.md`）；`tools/publish.mjs` 發布須走 `webapp-kit/tools/publish-app.mjs timer --publish` 以同步雙清單。
+- **下一步（待後續討論）**：
+  - **R053 分享按鈕**：建議歸類為純個人即時工具，置於「？」說明頁頂端。
+  - **R018／R022（稽核參考 `#429`）**：`1280×550 → 1280×551` 橫直版切換跳變與實體廚房計時器對齊。
+  - **R034 說明文字分段與重點粗體**（18 語系 `how`／`warning`／`details` 目前為純文字），以及確認 **R035／R038**（無 Siri 捷徑）標記 `na`。
+
+## v016 · 公開目錄連結
+
+- README 連往既有 `/webApps/` 目錄，已於 `8f2b90d` 發布。
+
 ## v015 · 直接更名
 
 - webTimer 移至 [timer](https://peterkuo.github.io/timer/)，保留 Git 歷史、舊版封存與原有偏好儲存鍵。舊圖示可能需要從新網址重新加入主畫面。後續使用新專案名稱，較早的紀錄沿用當時路徑。

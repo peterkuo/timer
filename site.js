@@ -11,8 +11,16 @@
   document.head.appendChild(canonical);
 })();
 
-const installedMode = navigator.standalone === true ||
-  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches);
+const launchParams = new URLSearchParams(location.search);
+const fromWebApps = (typeof window !== 'undefined' && window.__fromWebApps === true) ||
+  launchParams.get('from') === 'webApps';
+if (launchParams.get('from') === 'webApps' && location.protocol !== 'file:' && typeof history !== 'undefined') {
+  const cleanUrl = new URL(location.href);
+  cleanUrl.searchParams.delete('from');
+  history.replaceState(history.state, '', cleanUrl.href);
+}
+const installedMode = !fromWebApps && (navigator.standalone === true ||
+  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches));
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const button = document.getElementById('update');
   const status = document.getElementById('updateStatus');

@@ -44,7 +44,7 @@ button, select, label {
   align-items: center;
   justify-content: center;
 }
-button:focus-visible, .language:focus-within { outline: 3px solid #905124; outline-offset: 3px }
+button:focus-visible, .language:focus-within, a:focus-visible { outline: 3px solid #905124; outline-offset: 3px }
 svg { width: 1.18em; height: 1.18em; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
 .timer {
   container-type: inline-size;
@@ -65,8 +65,10 @@ svg { width: 1.18em; height: 1.18em; flex: none; fill: none; stroke: currentColo
 }
 header, nav, h1, .indicators, #mode, form { display: flex; align-items: center }
 header { grid-area: header; justify-content: space-between; position: relative; min-height: max(50px, 8.4vh); padding-bottom: .6vh }
-h1 { font: 500 clamp(14px, 3.4cqw, 19px)/1 "SFMono-Regular", Consolas, monospace; letter-spacing: .055em; gap: .52em; color: #575650 }
+h1 { font: 500 clamp(14px, 3.4cqw, 19px)/1 "SFMono-Regular", Consolas, monospace; letter-spacing: .055em; gap: .52em; color: #575650; -webkit-user-select: text; user-select: text; cursor: text }
 h1 svg { width: 1.45em; height: 1.45em }
+.version-line { display: inline-flex; align-items: baseline; gap: .38em; white-space: nowrap; -webkit-user-select: text; user-select: text }
+.byline { color: #6c6a62; font-weight: 400; letter-spacing: .02em }
 .hand { stroke: var(--orange); stroke-width: 2.6 }
 .vents {
   position: absolute;
@@ -189,11 +191,14 @@ p { line-height: 1.5; margin-top: 6px; font-size: 15px }
 #offline small { font-weight: 400 }
 footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid #dedbd3; color: #5f6055 }
 footer p { font-size: 14px }
-footer a, footer summary { display: inline-block; padding: 12px 0; font-size: 13px; color: inherit; text-decoration: underline; cursor: pointer }
+footer a, footer summary { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; font-size: 13px; color: inherit; text-decoration: underline; cursor: pointer }
+#moreApps { display: flex; width: fit-content; max-width: 100%; font-size: 14px; overflow-wrap: anywhere }
 footer pre { font: 13px/1.5 monospace; white-space: pre-wrap; overflow-wrap: anywhere }
 :lang(ar), :lang(hi), :lang(bn), :lang(th) { letter-spacing: normal !important }
-@container (max-width: 375px) {
+@container (max-width: 560px) {
   .vents { display: none }
+}
+@container (max-width: 375px) {
   .actions button { font-size: 16px; gap: .35em }
   .actions button:is(:lang(ru), :lang(vi), :lang(fr)) { font-size: 14px }
 }

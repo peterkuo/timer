@@ -41,6 +41,8 @@ function translate() {
     node.title = t[name];
   }
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  const moreApps = find('#moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsLabel);
   for (const node of [find('.timer'), find('#keys')]) node.setAttribute('aria-label', t.timer);
   previous = null;
   render();

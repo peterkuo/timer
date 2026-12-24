@@ -9,7 +9,9 @@ const read = file => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 test('portable HTML is current, licensed and self-contained', () => {
   const html = read('webTimer.html');
   assert.equal(html, offlineHTML(), 'Run node tools/offline.mjs');
-  assert.doesNotMatch(html, /\b(?:href|src)\s*=|goatcounter|google-site-verification|https?:\/\//i);
+  const moreAppsTag = /<a id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer" data-text="moreApps">See more apps by TaiOne ↗<\/a>/g;
+  assert.equal((html.match(moreAppsTag) || []).length, 1, 'Expected R042 moreApps link in offline HTML');
+  assert.doesNotMatch(html.replace(moreAppsTag, ''), /\b(?:href|src)\s*=|goatcounter|google-site-verification|https?:\/\//i);
   assert.doesNotMatch(read('style.css'), /@import\b|url\(/i);
   assert.ok(html.includes(read('LICENSE').trimEnd()));
   assert.ok(html.includes(read('version.js').trim()));
