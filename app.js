@@ -28,6 +28,25 @@ language.add(new Option('', 'auto'));
 for (const [code, dict] of Object.entries(messages)) language.add(new Option(dict.name, code));
 language.value = choice || 'auto';
 
+function renderRich(container, text) {
+  container.replaceChildren();
+  for (const part of String(text).split('\n')) {
+    const p = document.createElement('p');
+    const chunks = part.split(/\*\*([^*]+)\*\*/g);
+    chunks.forEach((chunk, i) => {
+      if (!chunk) return;
+      if (i % 2 === 1) {
+        const strong = document.createElement('strong');
+        strong.textContent = chunk;
+        p.append(strong);
+      } else {
+        p.append(document.createTextNode(chunk));
+      }
+    });
+    container.append(p);
+  }
+}
+
 function translate() {
   const code = choice || detectLanguage(navigator.languages, navigator.language);
   t = messages[code];
@@ -41,6 +60,9 @@ function translate() {
     node.title = t[name];
   }
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  for (const node of document.querySelectorAll('[data-rich]')) renderRich(node, t[node.dataset.rich]);
+  const shareUrl = find('#shareUrl');
+  if (shareUrl) shareUrl.setAttribute('aria-label', t.share);
   const moreApps = find('#moreApps');
   if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsLabel);
   for (const node of [find('.timer'), find('#keys')]) node.setAttribute('aria-label', t.timer);
@@ -270,8 +292,44 @@ find('#sound').onclick = () => {
 };
 find('#help').onclick = () => {
   find('#feedback').textContent = '';
+  const shareStatus = find('#shareStatus');
+  const shareUrl = find('#shareUrl');
+  if (shareStatus) { shareStatus.textContent = ''; shareStatus.hidden = true; }
+  if (shareUrl) shareUrl.hidden = true;
   dialog.showModal();
 };
+const shareButton = find('#share');
+if (shareButton) {
+  shareButton.onclick = async () => {
+    const more = find('#moreApps');
+    const url = more ? new URL('../timer/', more.href).href : location.origin + location.pathname;
+    const status = find('#shareStatus');
+    const box = find('#shareUrl');
+    status.hidden = true;
+    box.hidden = true;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: homeNames[document.documentElement.lang], url });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+    try {
+      if (!navigator.clipboard?.writeText) throw Error();
+      await navigator.clipboard.writeText(url);
+      status.textContent = t.shareCopied;
+      status.hidden = false;
+    } catch {
+      box.value = url;
+      box.hidden = false;
+      status.textContent = t.shareManual;
+      status.hidden = false;
+      box.focus();
+      box.select();
+    }
+  };
+}
 find('#test').onclick = () => {
   prepareAudio();
   beep(3, true);

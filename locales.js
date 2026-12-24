@@ -662,3 +662,133 @@ for (const [code, labels] of Object.entries({
     "moreAppsLabel": "ดูแอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)"
   }
 })) Object.assign(messages[code], labels);
+
+// Share button in Help (R053) and segmented bold help copy (R034).
+for (const [code, labels] of Object.entries({
+  "en": {
+    "share": "Share this timer",
+    "shareCopied": "Link copied.",
+    "shareManual": "Copy the link below to share.",
+    "how": "Enter **130** for 1 min 30 sec, then press **Start**. Maximum **99:59**.\nStart at zero to **count up**. Press **Stop** after the alarm to recall the last countdown.",
+    "details": "**Keep this page open.** Time is recalculated from the device clock, so clock changes can affect accuracy.\nThe browser cannot guarantee an audible alarm. For critical reminders, use the **system timer**."
+  },
+  "zh-TW": {
+    "share": "分享計時器",
+    "shareCopied": "已複製連結。",
+    "shareManual": "請複製下方連結分享。",
+    "how": "輸入 **130** 即為 1 分 30 秒，再按 **開始**；最長 **99 分 59 秒**。\n歸零後按 **開始** 可**正計時**；響鈴後按 **停止** 會帶回原設定。",
+    "details": "**請保持網頁在前景。**計時依裝置時鐘校正，變更系統時間會影響準確度。\n瀏覽器無法保證一定能聽見鈴聲，重要提醒請使用**系統計時器**。"
+  },
+  "zh-CN": {
+    "share": "分享计时器",
+    "shareCopied": "已复制链接。",
+    "shareManual": "请复制下方链接分享。",
+    "how": "输入 **130** 即为 1 分 30 秒，再按 **开始**；最长 **99 分 59 秒**。\n从零按 **开始** 可**正计时**；响铃后按 **停止** 可恢复原设置。",
+    "details": "**请保持网页在前台。**计时依据设备时钟校正，调整系统时间会影响准确度。\n浏览器无法保证能听到铃声，重要提醒请使用**系统计时器**。"
+  },
+  "ja": {
+    "share": "このタイマーを共有",
+    "shareCopied": "リンクをコピーしました。",
+    "shareManual": "下のリンクをコピーして共有してください。",
+    "how": "**130** で1分30秒を入力し、**開始**を押します。上限は **99分59秒** です。\nゼロから**開始**すると**カウントアップ**します。終了後に**停止**を押すと元の設定に戻ります。",
+    "details": "**この画面を開いたままにしてください。**端末の時計で補正するため、時刻の変更で誤差が生じます。\nブラウザでは音が出る保証がないため、大切な用事には**端末のタイマー**をご利用ください。"
+  },
+  "ko": {
+    "share": "타이머 공유",
+    "shareCopied": "링크를 복사했습니다.",
+    "shareManual": "아래 링크를 복사해 공유하세요.",
+    "how": "**130**을 입력해 1분 30초를 맞춘 뒤 **시작**을 누르세요. 최대 **99분 59초**입니다.\n0에서 **시작**하면 **스톱워치**로 작동합니다. 종료 후 **정지**를 누르면 이전 설정이 복원됩니다.",
+    "details": "**이 화면을 열어 두세요.** 기기 시계를 기준으로 계산하므로 시간을 바꾸면 오차가 생깁니다.\n브라우저는 알림음을 보장할 수 없으므로 중요한 알림에는 **기본 타이머**를 사용하세요."
+  },
+  "es": {
+    "share": "Compartir este temporizador",
+    "shareCopied": "Enlace copiado.",
+    "shareManual": "Copia el siguiente enlace para compartir.",
+    "how": "Teclea **130** para 1 min 30 s y pulsa **Iniciar**. Máximo **99:59**.\nDesde cero, el tiempo **cuenta hacia arriba**. Al **parar** la alarma se recupera el tiempo inicial.",
+    "details": "**Mantén abierta esta página.** El cálculo usa el reloj del dispositivo y cambiar la hora afecta a la precisión.\nEl navegador no garantiza el sonido. Para avisos importantes usa el **temporizador del sistema**."
+  },
+  "pt": {
+    "share": "Compartilhar este temporizador",
+    "shareCopied": "Link copiado.",
+    "shareManual": "Copie o link abaixo para compartilhar.",
+    "how": "Digite **130** para 1 min 30 s e toque em **Iniciar**. Máximo de **99:59**.\nComece do zero para **contar para cima**. **Parar** o alarme recupera o tempo inicial.",
+    "details": "**Mantenha esta página aberta.** O cálculo usa o relógio do aparelho e mudar a hora afeta a precisão.\nO navegador não garante o som. Para avisos importantes, use o **temporizador do sistema**."
+  },
+  "fr": {
+    "share": "Partager ce minuteur",
+    "shareCopied": "Lien copié.",
+    "shareManual": "Copiez le lien ci-dessous pour partager.",
+    "how": "Tapez **130** pour 1 min 30 s puis appuyez sur **Démarrer**. Maximum **99:59**.\nÀ zéro, le **chronomètre** démarre. **Arrêter** la sonnerie rappelle la durée initiale.",
+    "details": "**Gardez cette page ouverte.** Le calcul utilise l’horloge de l’appareil et modifier l’heure fausse la mesure.\nLe navigateur ne garantit pas la sonnerie. Pour un rappel important, utilisez le **minuteur du système**."
+  },
+  "de": {
+    "share": "Timer teilen",
+    "shareCopied": "Link kopiert.",
+    "shareManual": "Link unten zum Teilen kopieren.",
+    "how": "**130** steht für 1 Min. 30 Sek., dann **Start** drücken. Maximum **99:59**.\nBei null startet die **Stoppuhr**. Nach dem Alarm ruft **Stopp** die letzte Dauer auf.",
+    "details": "**Diese Seite geöffnet lassen.** Die Zeit wird mit der Geräteuhr berechnet; Änderungen der Uhrzeit verfälschen die Messung.\nDer Browser garantiert keinen Ton. Für wichtige Termine den **Systemtimer** verwenden."
+  },
+  "it": {
+    "share": "Condividi questo timer",
+    "shareCopied": "Link copiato.",
+    "shareManual": "Copia il link qui sotto per condividere.",
+    "how": "Digita **130** per 1 min 30 s e premi **Avvia**. Massimo **99:59**.\nParti da zero per usare il **cronometro**. **Fermando** la suoneria recuperi il tempo iniziale.",
+    "details": "**Tieni aperta questa pagina.** Il calcolo usa l’orologio del dispositivo e cambiare l’ora altera la precisione.\nIl browser non garantisce il suono. Per avvisi importanti usa il **timer di sistema**."
+  },
+  "ru": {
+    "share": "Поделиться таймером",
+    "shareCopied": "Ссылка скопирована.",
+    "shareManual": "Скопируйте ссылку ниже, чтобы поделиться.",
+    "how": "Введите **130** для 1 мин 30 с и нажмите **Старт**. Максимум **99:59**.\nСтарт с нуля запускает **секундомер**. После сигнала **Стоп** вернёт исходное время.",
+    "details": "**Не закрывайте страницу.** Отсчёт зависит от часов устройства; изменение времени влияет на точность.\nБраузер не гарантирует звук. Для важных напоминаний используйте **системный таймер**."
+  },
+  "tr": {
+    "share": "Bu zamanlayıcıyı paylaş",
+    "shareCopied": "Bağlantı kopyalandı.",
+    "shareManual": "Paylaşmak için aşağıdaki bağlantıyı kopyalayın.",
+    "how": "1 dk 30 sn için **130** girin ve **Başlat**’a basın. Üst sınır **99:59**.\nSıfırdan başlatınca **kronometre** çalışır. Alarmı **durdurunca** ilk süre geri gelir.",
+    "details": "**Sayfayı açık tutun.** Süre cihaz saatine göre hesaplanır; saati değiştirmek doğruluğu etkiler.\nTarayıcı sesi garanti edemez. Önemli uyarılar için **sistem zamanlayıcısını** kullanın."
+  },
+  "ar": {
+    "share": "مشاركة المؤقت",
+    "shareCopied": "تم نسخ الرابط.",
+    "shareManual": "انسخ الرابط أدناه للمشاركة.",
+    "how": "أدخل **130** لدقيقة و30 ثانية ثم اضغط **بدء**. الحد الأقصى **99:59**.\nابدأ من الصفر **للعد التصاعدي**. **إيقاف** التنبيه يعيد المدة السابقة.",
+    "details": "**أبقِ الصفحة مفتوحة.** يعتمد الحساب على ساعة الجهاز وتغييرها يؤثر على الدقة.\nلا يضمن المتصفح سماع التنبيه. استخدم **مؤقت الجهاز** للتذكيرات المهمة."
+  },
+  "hi": {
+    "share": "यह टाइमर शेयर करें",
+    "shareCopied": "लिंक कॉपी हो गया।",
+    "shareManual": "शेयर करने के लिए नीचे दिया लिंक कॉपी करें।",
+    "how": "1 मिनट 30 सेकंड के लिए **130** दर्ज करें और **शुरू** दबाएँ। अधिकतम **99:59**।\nशून्य से शुरू करने पर **स्टॉपवॉच** चलेगी। अलार्म **बंद** करने पर पिछला समय लौट आता है।",
+    "details": "**पेज खुला रखें।** गणना डिवाइस की घड़ी से होती है और समय बदलने पर गिनती गलत हो सकती है।\nब्राउज़र में अलार्म बजने की गारंटी नहीं है। ज़रूरी अलार्म के लिए **फ़ोन का टाइमर** इस्तेमाल करें।"
+  },
+  "bn": {
+    "share": "এই টাইমারটি শেয়ার করুন",
+    "shareCopied": "লিঙ্ক কপি হয়েছে।",
+    "shareManual": "শেয়ার করতে নিচের লিঙ্কটি কপি করুন।",
+    "how": "১ মিনিট ৩০ সেকেন্ডের জন্য **130** লিখুন এবং **শুরু** চাপুন। সর্বোচ্চ **99:59**।\nশূন্য থেকে শুরু করলে **স্টপওয়াচ** চলবে। অ্যালার্ম **থামালে** আগের সময় ফিরে আসবে।",
+    "details": "**পেজটি খোলা রাখুন।** হিসাব ডিভাইসের ঘড়ির ওপর নির্ভর করে; ঘড়ি বদলালে সময় ভুল হতে পারে।\nব্রাউজারে অ্যালার্ম বাজবেই এমন নিশ্চয়তা নেই। জরুরি কাজে **ফোনের টাইমার** ব্যবহার করুন।"
+  },
+  "id": {
+    "share": "Bagikan pewaktu ini",
+    "shareCopied": "Tautan disalin.",
+    "shareManual": "Salin tautan di bawah untuk berbagi.",
+    "how": "Masukkan **130** untuk 1 menit 30 detik lalu tekan **Mulai**. Maksimum **99:59**.\nMulai dari nol untuk **menghitung maju**. **Hentikan** alarm untuk memulihkan durasi awal.",
+    "details": "**Biarkan halaman ini terbuka.** Waktu dihitung menurut jam perangkat; mengubah jam memengaruhi akurasi.\nBrowser tidak menjamin alarm berbunyi. Gunakan **timer sistem** untuk pengingat penting."
+  },
+  "vi": {
+    "share": "Chia sẻ hẹn giờ này",
+    "shareCopied": "Đã sao chép liên kết.",
+    "shareManual": "Sao chép liên kết bên dưới để chia sẻ.",
+    "how": "Nhập **130** cho 1 phút 30 giây rồi nhấn **Bắt đầu**. Tối đa **99:59**.\nBắt đầu từ 0 để **đếm lên**. **Dừng** chuông để lấy lại thời gian đã đặt.",
+    "details": "**Hãy giữ trang này mở.** Thời gian được tính theo đồng hồ thiết bị; đổi giờ có thể làm sai kết quả.\nTrình duyệt không đảm bảo chuông sẽ reo. Hãy dùng **bộ hẹn giờ của máy** cho việc quan trọng."
+  },
+  "th": {
+    "share": "แชร์ตัวจับเวลานี้",
+    "shareCopied": "คัดลอกลิงก์แล้ว",
+    "shareManual": "คัดลอกลิงก์ด้านล่างเพื่อแชร์",
+    "how": "กด **130** เพื่อตั้งเวลา 1 นาที 30 วินาที แล้วกด **เริ่ม** สูงสุด **99:59**\nเริ่มจากศูนย์เพื่อ**นับขึ้น** เมื่อ**หยุด**เสียงเตือน เวลาที่ตั้งไว้จะกลับมา",
+    "details": "**เปิดหน้านี้ค้างไว้** เวลาคำนวณจากนาฬิกาของอุปกรณ์ การปรับนาฬิกาอาจทำให้เวลาคลาดเคลื่อน\nเบราว์เซอร์ไม่รับประกันว่าเสียงจะดัง หากเป็นเรื่องสำคัญให้ใช้**ตัวจับเวลาของระบบ**"
+  }
+})) Object.assign(messages[code], labels);
