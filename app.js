@@ -4,6 +4,7 @@ const find = selector => document.querySelector(selector);
 const keys = [...document.querySelectorAll('#keys button')];
 const storageKey = 'mint-timer-v1';
 const languageKey = 'webTimer.language';
+const schemaVersion = 1;
 const language = find('#language');
 const dialog = find('dialog');
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
@@ -12,14 +13,20 @@ let state = initial();
 let sound = true;
 try {
   choice ||= matchLanguage(localStorage.getItem(languageKey));
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  state = restore(saved?.timer);
-  sound = saved?.sound !== false;
-} catch { /* Storage can be unavailable in private browsing. */ }
+  const raw = localStorage.getItem(storageKey);
+  if (raw) {
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === 'object' &&
+        (saved.schemaVersion === undefined || saved.schemaVersion === schemaVersion)) {
+      state = restore(saved.timer);
+      sound = saved.sound !== false;
+    }
+  }
+} catch { /* Storage can be unavailable or corrupted in private browsing. */ }
 
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ timer: state, sound }));
+    localStorage.setItem(storageKey, JSON.stringify({ schemaVersion, timer: state, sound }));
   } catch { /* Continue in memory. */ }
 }
 
@@ -153,7 +160,9 @@ function beep(count, preview = false, at = audio?.currentTime) {
 }
 
 function silence() {
-  for (const tone of tones) tone.stop();
+  for (const tone of tones) {
+    try { tone.stop(); } catch { /* Already stopped. */ }
+  }
   tones.clear();
 }
 
@@ -290,12 +299,29 @@ find('#sound').onclick = () => {
   save();
   render();
 };
+let toastTimer;
+function showToast(message) {
+  const toast = find('#toast');
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.classList.toggle('show', true);
+  toastTimer = setTimeout(() => {
+    toast.classList.toggle('show', false);
+  }, 1800);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  const toast = find('#toast');
+  if (toast) toast.classList.toggle('show', false);
+}
 find('#help').onclick = () => {
   find('#feedback').textContent = '';
   const shareStatus = find('#shareStatus');
   const shareUrl = find('#shareUrl');
   if (shareStatus) { shareStatus.textContent = ''; shareStatus.hidden = true; }
   if (shareUrl) shareUrl.hidden = true;
+  hideToast();
   dialog.showModal();
 };
 const shareButton = find('#share');
@@ -318,9 +344,9 @@ if (shareButton) {
     try {
       if (!navigator.clipboard?.writeText) throw Error();
       await navigator.clipboard.writeText(url);
-      status.textContent = t.shareCopied;
-      status.hidden = false;
+      showToast(t.shareCopied);
     } catch {
+      hideToast();
       box.value = url;
       box.hidden = false;
       status.textContent = t.shareManual;
@@ -330,6 +356,30 @@ if (shareButton) {
     }
   };
 }
+let errorShown = false;
+function showError(reason) {
+  if (errorShown || reason?.name === 'AbortError') return;
+  const bar = find('#errorBar');
+  if (!bar) return;
+  errorShown = true;
+  bar.hidden = false;
+}
+window.addEventListener('error', event => {
+  if (event?.error || event?.message) showError(event.error);
+});
+window.addEventListener('unhandledrejection', event => {
+  showError(event?.reason);
+});
+const errorReload = find('#errorReload');
+if (errorReload) errorReload.onclick = () => location.reload();
+const errorReset = find('#errorReset');
+if (errorReset) errorReset.onclick = () => {
+  try {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(languageKey);
+  } catch { /* Continue reloading even when storage is blocked. */ }
+  location.reload();
+};
 find('#test').onclick = () => {
   prepareAudio();
   beep(3, true);
@@ -346,6 +396,12 @@ find('#warning').onclick = () => {
 };
 document.addEventListener('keydown', event => {
   if (dialog.open || event.target === language || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (typeof event.target?.matches === 'function' && event.target.matches('input, textarea, select')) return;
+  if (event.key === '?') {
+    event.preventDefault();
+    find('#help').click();
+    return;
+  }
   if (/^[0-9]$/.test(event.key)) dispatch(event.key);
   if (event.key === 'Backspace') dispatch('erase');
   if (event.key === 'Escape' || event.key === 'Delete') dispatch('clear');

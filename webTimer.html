@@ -9,6 +9,9 @@
   <title>Timer · Countdown and Stopwatch</title>
   <meta name="author" content="TaiOne">
   <meta name="description" content="A simple countdown timer and stopwatch with a large display, alarm sound and offline support. Available in 18 languages.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Timer · Countdown and Stopwatch">
+  <meta property="og:description" content="A simple countdown timer and stopwatch with a large display, alarm sound and offline support. Available in 18 languages.">
   <meta name="apple-mobile-web-app-title" content="Timer">
   <meta name="application-name" content="Timer">
   <meta name="robots" content="noindex">
@@ -21,11 +24,19 @@
   :root { --clear-top: calc(env(safe-area-inset-top, 0px) + clamp(20px, 5.5svh, 52px)) }
 }
 :root {
+  --bg: #edece8;
+  --surface: #f8f7f3;
+  --ink: #33332f;
+  --ink-soft: #5f5e56;
+  --accent: #c04119;
+  --orange: var(--accent);
+  --line: #d2d0c9;
+  --radius: 12px;
+  --tap-min: 44px;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  color: #33332f;
-  background: #edece8;
+  color: var(--ink);
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
-  --orange: #cc4b23;
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -71,9 +82,9 @@ svg { width: 1.18em; height: 1.18em; flex: none; fill: none; stroke: currentColo
   grid-template-rows: auto minmax(0, 1.32fr) minmax(0, 1fr) minmax(54px, .46fr) auto;
   grid-template-areas: "header" "screen" "keys" "actions" "warning";
   padding: 1.1vh clamp(17px, min(5vw, 4.3vh), 40px) 1.3vh;
-  background: linear-gradient(124deg, #fffefa, #f8f7f3 55%, #f1f0eb);
+  background: linear-gradient(124deg, #fffefa, var(--surface) 55%, #f1f0eb);
   border-radius: clamp(26px, 5.2vh, 54px);
-  border: 1px solid #d2d0c9;
+  border: 1px solid var(--line);
   box-shadow: inset 1px 2px 2px #fff, inset -1px -3px 5px #b9b6aa50,
     0 3px 0 #d8d6cf, 0 5px 1px #c5c2ba, 0 9px 9px -4px #55493038,
     4px 22px 38px -14px #51493740;
@@ -94,9 +105,18 @@ h1 svg { width: 1.45em; height: 1.45em }
   background: radial-gradient(circle, #86837a 1px, #c2bfb6 1.7px, transparent 2px) center / 8px 5px;
 }
 nav { margin-inline-end: -10px; gap: clamp(0px, 1cqw, 10px) }
-nav button, .language, #close { height: 44px; width: 44px; border-radius: 50%; position: relative; color: #514f49 }
+nav button, .language, #close { height: var(--tap-min); width: var(--tap-min); border-radius: 50%; position: relative; color: #514f49; transition: background-color .14s ease }
 nav svg, #close svg { width: clamp(21px, 4.2cqw, 25px); height: auto; stroke-width: 1.65 }
 nav button:active, .language:active, #close:active { background: #e2e0da }
+@media (hover: hover) {
+  nav button:hover, .language:hover, #close:hover { background: #ebe9e3 }
+  #keys button:hover:not(:disabled) { --face: linear-gradient(#fff, #f5f3ee) }
+  .actions #clear:hover { --face: linear-gradient(#e7e5df, #dfddd6) }
+  .actions #start:hover { --face: linear-gradient(#cf4a20, #bc3e18) }
+  #share:hover, #test:hover { background: #e3dfd5 }
+  #offline:hover { background: #dae3d5 }
+  #update:hover:not(:disabled) { background: #1a5243 }
+}
 .language select { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; font-size: 16px }
 #sound[aria-pressed=true] .mute, #sound[aria-pressed=false] .waves { display: none }
 #sound[aria-pressed=false] { color: var(--orange) }
@@ -133,7 +153,10 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
 #time span:last-child { grid-column: 3 }
 .done .screen { background: #ffd0a4; animation: alarm 1s ease-in-out infinite alternate }
 @keyframes alarm { to { background: #ffb37e } }
-@media (prefers-reduced-motion: reduce) { .done .screen { animation: none } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  .done .screen { animation: none }
+}
 #keys, .actions { display: grid; gap: var(--gap) clamp(9px, 2.7cqw, 21px) }
 #keys { grid-area: keys; grid-template-columns: repeat(5, 1fr); padding-top: calc(var(--gap) * 1.45) }
 .actions { grid-area: actions; grid-template-columns: 2fr 3fr; padding-top: var(--gap) }
@@ -154,11 +177,11 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
 .actions svg { stroke-width: 2 }
 .actions #clear { --face: linear-gradient(#edece7, #e6e4de); --light: #ffffffa8; --edge: #c8c5bc }
 .actions #start {
-  color: white;
-  --line: #ca491d;
-  --edge: #af3d1a;
-  --face: linear-gradient(#e56335, #d95324);
-  --light: #ffffff38;
+  color: #fff;
+  --line: #b23714;
+  --edge: #972e11;
+  --face: linear-gradient(#c8451c, #b43915);
+  --light: #ffffff2e;
 }
 #start svg { fill: currentColor; width: 1em; height: 1em }
 #keys button:active:not(:disabled), .actions button:active { transform: translateY(3px); box-shadow: inset 0 2px 4px #56492e22, 0 1px 0 var(--edge) }
@@ -180,7 +203,7 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
 .warning span[aria-hidden="true"] { visibility: hidden }
 .warning span:not([data-text="warning"]) { font-weight: 600 }
 .warning.alert { color: #a43512 }
-dialog { width: min(92vw, 430px); max-height: 86dvh; border: 1px solid #dedbd3; padding: 16px 24px 26px; background: #faf9f6; color: inherit; border-radius: 24px }
+dialog { width: min(92vw, 430px); max-height: 86dvh; border: 1px solid #dedbd3; padding: 16px 24px 26px; background: #faf9f6; color: inherit; border-radius: 24px; box-shadow: 0 18px 48px -12px #25241f48; overscroll-behavior: contain }
 dialog::backdrop { background: #25241f66 }
 form { justify-content: space-between }
 h2 { font-size: 22px }
@@ -189,10 +212,11 @@ p { line-height: 1.5; margin-top: 6px; font-size: 15px }
 .help-copy p + p { margin-top: 10px }
 dialog strong { font-weight: 700; color: #262622 }
 .share-box { margin-top: 14px }
-#share { background: #ece9e1; font-weight: 600; min-height: 44px; width: 100%; border-radius: 12px; gap: .5em; padding: 10px 14px }
+#share { background: #ece9e1; font-weight: 600; min-height: var(--tap-min); width: 100%; border-radius: var(--radius); gap: .5em; padding: 10px 14px; transition: background-color .14s ease }
 #shareStatus { margin-top: 6px; font-size: 14px; color: #334332 }
-#shareUrl { width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid #cfccc3; border-radius: 10px; background: #fff; color: inherit; font: 13px/1.4 "SFMono-Regular", Consolas, monospace; -webkit-user-select: all; user-select: all }
-#test { background: #ece9e1; font-weight: 600; min-height: 44px; width: 100%; border-radius: 12px; margin-top: 14px }
+#shareUrl { width: 100%; margin-top: 8px; min-height: var(--tap-min); padding: 10px 12px; border: 1px solid #cfccc3; border-radius: 10px; background: #fff; color: inherit; font: 13px/1.4 "SFMono-Regular", Consolas, monospace; -webkit-user-select: all; user-select: all }
+#shareUrl:focus-visible { outline: 3px solid #905124; outline-offset: 2px }
+#test { background: #ece9e1; font-weight: 600; min-height: var(--tap-min); width: 100%; border-radius: var(--radius); margin-top: 14px; transition: background-color .14s ease }
 #feedback { color: #963b19 }
 #offline {
   display: flex;
@@ -200,19 +224,75 @@ dialog strong { font-weight: 700; color: #262622 }
   justify-content: space-between;
   align-items: center;
   gap: 4px 12px;
+  min-height: var(--tap-min);
   margin-top: 18px;
   padding: 12px 14px;
   background: #e5ebe1;
   color: #334332;
-  border-radius: 12px;
+  border-radius: var(--radius);
   text-decoration: none;
   font-size: 15px;
   font-weight: 600;
+  transition: background-color .14s ease;
 }
 #offline small { font-weight: 400 }
-footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid #dedbd3; color: #5f6055 }
+footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid #dedbd3; color: var(--ink-soft) }
 footer p { font-size: 14px }
-footer a, footer summary { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; font-size: 13px; color: inherit; text-decoration: underline; cursor: pointer }
+footer a, footer summary { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 10px 0; font-size: 13px; color: inherit; text-decoration: underline; cursor: pointer }
+.toast {
+  position: fixed;
+  inset-inline-start: 50%;
+  inset-block-end: max(22px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 10px);
+  max-width: min(88vw, 360px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #2b2c27;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 8px 24px #1f1e1940;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  z-index: 20;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s }
+.error-bar {
+  position: fixed;
+  inset-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  max-width: 520px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border: 1px solid #d7b2a6;
+  border-radius: var(--radius);
+  background: #fcf4f1;
+  color: #5c2210;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px -8px #25241f38;
+  z-index: 100;
+}
+.error-actions { display: flex; flex-wrap: wrap; gap: 8px }
+.error-actions button {
+  min-height: var(--tap-min);
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #ece2dd;
+  color: #4a1b0d;
+  font-weight: 600;
+  font-size: 14px;
+}
+.error-actions #errorReload { background: var(--accent); color: #fff }
 #moreApps { display: flex; width: fit-content; max-width: 100%; font-size: 14px; overflow-wrap: anywhere }
 footer pre { font: 13px/1.5 monospace; white-space: pre-wrap; overflow-wrap: anywhere }
 :lang(ar), :lang(hi), :lang(bn), :lang(th) { letter-spacing: normal !important }
@@ -401,9 +481,17 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
       <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">See more apps by TaiOne ↗</a>
     </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </dialog>
+  <div id="errorBar" class="error-bar" role="alert" hidden>
+    <span data-text="errorNotice">Something went wrong.</span>
+    <span class="error-actions">
+      <button id="errorReload" type="button" data-text="reloadApp">Reload</button>
+      <button id="errorReset" type="button" data-text="resetApp">Reset settings</button>
+    </span>
+  </div>
 <script>
-const RELEASE = 'v018';
+const RELEASE = 'v019';
 </script>
 <script>
 'use strict';
@@ -1200,6 +1288,28 @@ for (const [code, labels] of Object.entries({
     "details": "**เปิดหน้านี้ค้างไว้** เวลาคำนวณจากนาฬิกาของอุปกรณ์ การปรับนาฬิกาอาจทำให้เวลาคลาดเคลื่อน\nเบราว์เซอร์ไม่รับประกันว่าเสียงจะดัง หากเป็นเรื่องสำคัญให้ใช้**ตัวจับเวลาของระบบ**"
   }
 })) Object.assign(messages[code], labels);
+
+// Recovery banner labels for unexpected runtime errors (18 languages).
+for (const [code, labels] of Object.entries({
+  "en": { "errorNotice": "Something went wrong.", "reloadApp": "Reload", "resetApp": "Reset settings" },
+  "zh-TW": { "errorNotice": "發生未預期的錯誤。", "reloadApp": "重新載入", "resetApp": "重設設定" },
+  "zh-CN": { "errorNotice": "发生未预期的错误。", "reloadApp": "重新加载", "resetApp": "重置设置" },
+  "ja": { "errorNotice": "予期しないエラーが発生しました。", "reloadApp": "再読み込み", "resetApp": "設定をリセット" },
+  "ko": { "errorNotice": "예기치 않은 오류가 발생했습니다.", "reloadApp": "새로고침", "resetApp": "설정 초기화" },
+  "es": { "errorNotice": "Se ha producido un error inesperado.", "reloadApp": "Recargar", "resetApp": "Restablecer ajustes" },
+  "pt": { "errorNotice": "Ocorreu um erro inesperado.", "reloadApp": "Recarregar", "resetApp": "Redefinir ajustes" },
+  "fr": { "errorNotice": "Une erreur inattendue est survenue.", "reloadApp": "Recharger", "resetApp": "Réinitialiser" },
+  "de": { "errorNotice": "Ein unerwarteter Fehler ist aufgetreten.", "reloadApp": "Neu laden", "resetApp": "Zurücksetzen" },
+  "it": { "errorNotice": "Si è verificato un errore imprevisto.", "reloadApp": "Ricarica", "resetApp": "Ripristina impostazioni" },
+  "ru": { "errorNotice": "Произошла непредвиденная ошибка.", "reloadApp": "Перезагрузить", "resetApp": "Сбросить настройки" },
+  "tr": { "errorNotice": "Beklenmeyen bir hata oluştu.", "reloadApp": "Yeniden yükle", "resetApp": "Ayarları sıfırla" },
+  "ar": { "errorNotice": "حدث خطأ غير متوقع.", "reloadApp": "إعادة التحميل", "resetApp": "إعادة ضبط الإعدادات" },
+  "hi": { "errorNotice": "एक अप्रत्याशित त्रुटि हुई।", "reloadApp": "फिर से लोड करें", "resetApp": "सेटिंग्स रीसेट करें" },
+  "bn": { "errorNotice": "একটি অপ্রত্যাশিত ত্রুটি হয়েছে।", "reloadApp": "রিলোড করুন", "resetApp": "সেটিংস রিসেট করুন" },
+  "id": { "errorNotice": "Terjadi kesalahan tak terduga.", "reloadApp": "Muat ulang", "resetApp": "Reset pengaturan" },
+  "vi": { "errorNotice": "Đã xảy ra lỗi ngoài ý muốn.", "reloadApp": "Tải lại", "resetApp": "Đặt lại cài đặt" },
+  "th": { "errorNotice": "เกิดข้อผิดพลาดที่ไม่คาดคิด", "reloadApp": "โหลดใหม่", "resetApp": "รีเซ็ตการตั้งค่า" }
+})) Object.assign(messages[code], labels);
 </script>
 <script>
 // Generated by tools/home.mjs from tools/directory-names.json.
@@ -1301,6 +1411,7 @@ const find = selector => document.querySelector(selector);
 const keys = [...document.querySelectorAll('#keys button')];
 const storageKey = 'mint-timer-v1';
 const languageKey = 'webTimer.language';
+const schemaVersion = 1;
 const language = find('#language');
 const dialog = find('dialog');
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
@@ -1309,14 +1420,20 @@ let state = initial();
 let sound = true;
 try {
   choice ||= matchLanguage(localStorage.getItem(languageKey));
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  state = restore(saved?.timer);
-  sound = saved?.sound !== false;
-} catch { /* Storage can be unavailable in private browsing. */ }
+  const raw = localStorage.getItem(storageKey);
+  if (raw) {
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === 'object' &&
+        (saved.schemaVersion === undefined || saved.schemaVersion === schemaVersion)) {
+      state = restore(saved.timer);
+      sound = saved.sound !== false;
+    }
+  }
+} catch { /* Storage can be unavailable or corrupted in private browsing. */ }
 
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ timer: state, sound }));
+    localStorage.setItem(storageKey, JSON.stringify({ schemaVersion, timer: state, sound }));
   } catch { /* Continue in memory. */ }
 }
 
@@ -1450,7 +1567,9 @@ function beep(count, preview = false, at = audio?.currentTime) {
 }
 
 function silence() {
-  for (const tone of tones) tone.stop();
+  for (const tone of tones) {
+    try { tone.stop(); } catch { /* Already stopped. */ }
+  }
   tones.clear();
 }
 
@@ -1587,12 +1706,29 @@ find('#sound').onclick = () => {
   save();
   render();
 };
+let toastTimer;
+function showToast(message) {
+  const toast = find('#toast');
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.classList.toggle('show', true);
+  toastTimer = setTimeout(() => {
+    toast.classList.toggle('show', false);
+  }, 1800);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  const toast = find('#toast');
+  if (toast) toast.classList.toggle('show', false);
+}
 find('#help').onclick = () => {
   find('#feedback').textContent = '';
   const shareStatus = find('#shareStatus');
   const shareUrl = find('#shareUrl');
   if (shareStatus) { shareStatus.textContent = ''; shareStatus.hidden = true; }
   if (shareUrl) shareUrl.hidden = true;
+  hideToast();
   dialog.showModal();
 };
 const shareButton = find('#share');
@@ -1615,9 +1751,9 @@ if (shareButton) {
     try {
       if (!navigator.clipboard?.writeText) throw Error();
       await navigator.clipboard.writeText(url);
-      status.textContent = t.shareCopied;
-      status.hidden = false;
+      showToast(t.shareCopied);
     } catch {
+      hideToast();
       box.value = url;
       box.hidden = false;
       status.textContent = t.shareManual;
@@ -1627,6 +1763,30 @@ if (shareButton) {
     }
   };
 }
+let errorShown = false;
+function showError(reason) {
+  if (errorShown || reason?.name === 'AbortError') return;
+  const bar = find('#errorBar');
+  if (!bar) return;
+  errorShown = true;
+  bar.hidden = false;
+}
+window.addEventListener('error', event => {
+  if (event?.error || event?.message) showError(event.error);
+});
+window.addEventListener('unhandledrejection', event => {
+  showError(event?.reason);
+});
+const errorReload = find('#errorReload');
+if (errorReload) errorReload.onclick = () => location.reload();
+const errorReset = find('#errorReset');
+if (errorReset) errorReset.onclick = () => {
+  try {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(languageKey);
+  } catch { /* Continue reloading even when storage is blocked. */ }
+  location.reload();
+};
 find('#test').onclick = () => {
   prepareAudio();
   beep(3, true);
@@ -1643,6 +1803,12 @@ find('#warning').onclick = () => {
 };
 document.addEventListener('keydown', event => {
   if (dialog.open || event.target === language || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (typeof event.target?.matches === 'function' && event.target.matches('input, textarea, select')) return;
+  if (event.key === '?') {
+    event.preventDefault();
+    find('#help').click();
+    return;
+  }
   if (/^[0-9]$/.test(event.key)) dispatch(event.key);
   if (event.key === 'Backspace') dispatch('erase');
   if (event.key === 'Escape' || event.key === 'Delete') dispatch('clear');

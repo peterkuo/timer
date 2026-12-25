@@ -98,6 +98,19 @@ Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版
 - 跨平台說明更新後，20 項測試全數通過。桌面瀏覽器模擬 360×800、390×844、768×1024、800×1280 及其橫向尺寸。繁中與英文說明都能看到兩個平台的內容，無橫向溢出，手機橫向可在對話框內捲動。其他語系已檢查欄位完整性，尚待母語者校對。
 - 實機待測範圍包括 iPhone 和 iPad 的 Safari、Android 手機和平板的 Chrome。每類裝置都要在瀏覽器及加入主畫面後檢查直橫向、安全區、觸控、試鈴與到時音量、鎖屏與切換 App 後恢復、螢幕常亮、離線冷啟動及快取升級。記錄裝置、系統與瀏覽器版本，區分實機結果與視窗模擬。
 
+## v019 · R2 規範升級、UI 打磨與 CI（2026-12-25）
+
+- **查核與升級依據**：依 `webapp-kit` `d6540e5` 最新規範與 R2 指示全面補齊（保留既有 `v018` R053 分享鈕與 R034 分段加粗說明，未更改 `webApps` 公開清單）。
+- **已完成項目**：
+  - **四層 `docs/KNOWLEDGE.md`**：升級為願景／憲法／真人原話 → 技術真相與決策依據 → 核心決策與踩坑 → 近期收件區（精簡 ≤ 150 行）。
+  - **防禦性前端與穩健性**：`mint-timer-v1` 寫入加入 `schemaVersion: 1` 並支援舊資料無縫遷移與損毀 JSON 安全降級；新增全域 `error` / `unhandledrejection` 低調自救列 `#errorBar`（提供「重新載入／重設設定」，18 語翻譯完整）；`silence()` 補上 `try/catch`；確認零外部執行期 CDN 依賴。
+  - **Design Tokens、WCAG AA 與微互動打磨**：定義 `:root` 共用變數（`--bg`、`--surface`、`--ink`、`--ink-soft`、`--accent`、`--line`、`--radius`、`--tap-min: 44px`）；微調 `#start` 漸層（`#c8451c`→`#b43915`，白字對比 ≥ 4.86:1）與 `--accent: #c04119`（靜音圖示對比 ≥ 4.59:1）達 WCAG AA；補齊全域 `prefers-reduced-motion: reduce`、桌面 `@media (hover: hover)` 微回饋、`dialog` `overscroll-behavior: contain` 與 `#offline`/`#shareUrl` `min-height: 44px`；分享複製改採 `<dialog>` 內 1.8s 自動淡出浮動 `#toast`（不擠動版面）；補齊 `?` 鍵開啟說明（保留 `Esc` 關彈窗／清除與 `Ctrl/⌘+S` 下載）；補齊 `og:type`、`og:title`、`og:description`（另在 `web:head` 補 `og:url` 與 `og:image`，離線單檔維持零外部 URL）。
+  - **GitHub Actions CI**：新增 `.github/workflows/verify.yml`（Node 24 執行 `node --test`，公開 `main` 推送後附加 `continue-on-error` 線上 `version.js` 核對）。
+  - **封存與發布**：以 `node tools/publish.mjs` 封存 `v018` 至 `history/v018.html` 與 `history/index.json`，重建 `webTimer.html` 並發布 `v019` 至 `origin/main`。
+- **已知限制與實機待測**：
+  - 尚未於 iPhone／iPad Safari、Android 手機／平板 Chrome 實機驗收主畫面、安全區、鎖屏響鈴、Wake Lock 與雙模式更新。
+  - 新增 `errorNotice`／`reloadApp`／`resetApp`（18 語）待母語者校對；`webApps` 公開清單由協調者統一批次同步。
+
 ## v018 · R053 分享按鈕與 R034 說明重點加粗（2026-12-25）
 
 - **已實作與決策**：

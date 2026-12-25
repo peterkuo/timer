@@ -6,11 +6,19 @@
   :root { --clear-top: calc(env(safe-area-inset-top, 0px) + clamp(20px, 5.5svh, 52px)) }
 }
 :root {
+  --bg: #edece8;
+  --surface: #f8f7f3;
+  --ink: #33332f;
+  --ink-soft: #5f5e56;
+  --accent: #c04119;
+  --orange: var(--accent);
+  --line: #d2d0c9;
+  --radius: 12px;
+  --tap-min: 44px;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  color: #33332f;
-  background: #edece8;
+  color: var(--ink);
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
-  --orange: #cc4b23;
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -56,9 +64,9 @@ svg { width: 1.18em; height: 1.18em; flex: none; fill: none; stroke: currentColo
   grid-template-rows: auto minmax(0, 1.32fr) minmax(0, 1fr) minmax(54px, .46fr) auto;
   grid-template-areas: "header" "screen" "keys" "actions" "warning";
   padding: 1.1vh clamp(17px, min(5vw, 4.3vh), 40px) 1.3vh;
-  background: linear-gradient(124deg, #fffefa, #f8f7f3 55%, #f1f0eb);
+  background: linear-gradient(124deg, #fffefa, var(--surface) 55%, #f1f0eb);
   border-radius: clamp(26px, 5.2vh, 54px);
-  border: 1px solid #d2d0c9;
+  border: 1px solid var(--line);
   box-shadow: inset 1px 2px 2px #fff, inset -1px -3px 5px #b9b6aa50,
     0 3px 0 #d8d6cf, 0 5px 1px #c5c2ba, 0 9px 9px -4px #55493038,
     4px 22px 38px -14px #51493740;
@@ -79,9 +87,18 @@ h1 svg { width: 1.45em; height: 1.45em }
   background: radial-gradient(circle, #86837a 1px, #c2bfb6 1.7px, transparent 2px) center / 8px 5px;
 }
 nav { margin-inline-end: -10px; gap: clamp(0px, 1cqw, 10px) }
-nav button, .language, #close { height: 44px; width: 44px; border-radius: 50%; position: relative; color: #514f49 }
+nav button, .language, #close { height: var(--tap-min); width: var(--tap-min); border-radius: 50%; position: relative; color: #514f49; transition: background-color .14s ease }
 nav svg, #close svg { width: clamp(21px, 4.2cqw, 25px); height: auto; stroke-width: 1.65 }
 nav button:active, .language:active, #close:active { background: #e2e0da }
+@media (hover: hover) {
+  nav button:hover, .language:hover, #close:hover { background: #ebe9e3 }
+  #keys button:hover:not(:disabled) { --face: linear-gradient(#fff, #f5f3ee) }
+  .actions #clear:hover { --face: linear-gradient(#e7e5df, #dfddd6) }
+  .actions #start:hover { --face: linear-gradient(#cf4a20, #bc3e18) }
+  #share:hover, #test:hover { background: #e3dfd5 }
+  #offline:hover { background: #dae3d5 }
+  #update:hover:not(:disabled) { background: #1a5243 }
+}
 .language select { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; font-size: 16px }
 #sound[aria-pressed=true] .mute, #sound[aria-pressed=false] .waves { display: none }
 #sound[aria-pressed=false] { color: var(--orange) }
@@ -118,7 +135,10 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
 #time span:last-child { grid-column: 3 }
 .done .screen { background: #ffd0a4; animation: alarm 1s ease-in-out infinite alternate }
 @keyframes alarm { to { background: #ffb37e } }
-@media (prefers-reduced-motion: reduce) { .done .screen { animation: none } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  .done .screen { animation: none }
+}
 #keys, .actions { display: grid; gap: var(--gap) clamp(9px, 2.7cqw, 21px) }
 #keys { grid-area: keys; grid-template-columns: repeat(5, 1fr); padding-top: calc(var(--gap) * 1.45) }
 .actions { grid-area: actions; grid-template-columns: 2fr 3fr; padding-top: var(--gap) }
@@ -139,11 +159,11 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
 .actions svg { stroke-width: 2 }
 .actions #clear { --face: linear-gradient(#edece7, #e6e4de); --light: #ffffffa8; --edge: #c8c5bc }
 .actions #start {
-  color: white;
-  --line: #ca491d;
-  --edge: #af3d1a;
-  --face: linear-gradient(#e56335, #d95324);
-  --light: #ffffff38;
+  color: #fff;
+  --line: #b23714;
+  --edge: #972e11;
+  --face: linear-gradient(#c8451c, #b43915);
+  --light: #ffffff2e;
 }
 #start svg { fill: currentColor; width: 1em; height: 1em }
 #keys button:active:not(:disabled), .actions button:active { transform: translateY(3px); box-shadow: inset 0 2px 4px #56492e22, 0 1px 0 var(--edge) }
@@ -165,7 +185,7 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
 .warning span[aria-hidden="true"] { visibility: hidden }
 .warning span:not([data-text="warning"]) { font-weight: 600 }
 .warning.alert { color: #a43512 }
-dialog { width: min(92vw, 430px); max-height: 86dvh; border: 1px solid #dedbd3; padding: 16px 24px 26px; background: #faf9f6; color: inherit; border-radius: 24px }
+dialog { width: min(92vw, 430px); max-height: 86dvh; border: 1px solid #dedbd3; padding: 16px 24px 26px; background: #faf9f6; color: inherit; border-radius: 24px; box-shadow: 0 18px 48px -12px #25241f48; overscroll-behavior: contain }
 dialog::backdrop { background: #25241f66 }
 form { justify-content: space-between }
 h2 { font-size: 22px }
@@ -174,10 +194,11 @@ p { line-height: 1.5; margin-top: 6px; font-size: 15px }
 .help-copy p + p { margin-top: 10px }
 dialog strong { font-weight: 700; color: #262622 }
 .share-box { margin-top: 14px }
-#share { background: #ece9e1; font-weight: 600; min-height: 44px; width: 100%; border-radius: 12px; gap: .5em; padding: 10px 14px }
+#share { background: #ece9e1; font-weight: 600; min-height: var(--tap-min); width: 100%; border-radius: var(--radius); gap: .5em; padding: 10px 14px; transition: background-color .14s ease }
 #shareStatus { margin-top: 6px; font-size: 14px; color: #334332 }
-#shareUrl { width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid #cfccc3; border-radius: 10px; background: #fff; color: inherit; font: 13px/1.4 "SFMono-Regular", Consolas, monospace; -webkit-user-select: all; user-select: all }
-#test { background: #ece9e1; font-weight: 600; min-height: 44px; width: 100%; border-radius: 12px; margin-top: 14px }
+#shareUrl { width: 100%; margin-top: 8px; min-height: var(--tap-min); padding: 10px 12px; border: 1px solid #cfccc3; border-radius: 10px; background: #fff; color: inherit; font: 13px/1.4 "SFMono-Regular", Consolas, monospace; -webkit-user-select: all; user-select: all }
+#shareUrl:focus-visible { outline: 3px solid #905124; outline-offset: 2px }
+#test { background: #ece9e1; font-weight: 600; min-height: var(--tap-min); width: 100%; border-radius: var(--radius); margin-top: 14px; transition: background-color .14s ease }
 #feedback { color: #963b19 }
 #offline {
   display: flex;
@@ -185,19 +206,75 @@ dialog strong { font-weight: 700; color: #262622 }
   justify-content: space-between;
   align-items: center;
   gap: 4px 12px;
+  min-height: var(--tap-min);
   margin-top: 18px;
   padding: 12px 14px;
   background: #e5ebe1;
   color: #334332;
-  border-radius: 12px;
+  border-radius: var(--radius);
   text-decoration: none;
   font-size: 15px;
   font-weight: 600;
+  transition: background-color .14s ease;
 }
 #offline small { font-weight: 400 }
-footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid #dedbd3; color: #5f6055 }
+footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid #dedbd3; color: var(--ink-soft) }
 footer p { font-size: 14px }
-footer a, footer summary { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; font-size: 13px; color: inherit; text-decoration: underline; cursor: pointer }
+footer a, footer summary { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 10px 0; font-size: 13px; color: inherit; text-decoration: underline; cursor: pointer }
+.toast {
+  position: fixed;
+  inset-inline-start: 50%;
+  inset-block-end: max(22px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 10px);
+  max-width: min(88vw, 360px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #2b2c27;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 8px 24px #1f1e1940;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  z-index: 20;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s }
+.error-bar {
+  position: fixed;
+  inset-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  max-width: 520px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border: 1px solid #d7b2a6;
+  border-radius: var(--radius);
+  background: #fcf4f1;
+  color: #5c2210;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px -8px #25241f38;
+  z-index: 100;
+}
+.error-actions { display: flex; flex-wrap: wrap; gap: 8px }
+.error-actions button {
+  min-height: var(--tap-min);
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #ece2dd;
+  color: #4a1b0d;
+  font-weight: 600;
+  font-size: 14px;
+}
+.error-actions #errorReload { background: var(--accent); color: #fff }
 #moreApps { display: flex; width: fit-content; max-width: 100%; font-size: 14px; overflow-wrap: anywhere }
 footer pre { font: 13px/1.5 monospace; white-space: pre-wrap; overflow-wrap: anywhere }
 :lang(ar), :lang(hi), :lang(bn), :lang(th) { letter-spacing: normal !important }

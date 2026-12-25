@@ -1,0 +1,36 @@
+name: Verify Web App
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run static, locale, offline, archive and release tests
+        run: node --test
+      - name: Post-deploy Pages check (public main push)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+        continue-on-error: true
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          EXPECTED="$(tr -d '\r\n' < version.js)"
+          URL="https://${OWNER}.github.io/${REPO}/"
+          for i in 1 2 3 4 5 6; do
+            sleep 15
+            LIVE="$(curl -fsSL "${URL}version.js" | tr -d '\r\n' || true)"
+            if [ "$LIVE" = "$EXPECTED" ]; then
+              curl -fsSI "$URL" > /dev/null
+              echo "Live version verified: $LIVE"
+              exit 0
+            fi
+          done
+          echo "::warning::Live version did not match $EXPECTED yet (last seen: $LIVE)"

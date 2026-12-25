@@ -792,3 +792,25 @@ for (const [code, labels] of Object.entries({
     "details": "**เปิดหน้านี้ค้างไว้** เวลาคำนวณจากนาฬิกาของอุปกรณ์ การปรับนาฬิกาอาจทำให้เวลาคลาดเคลื่อน\nเบราว์เซอร์ไม่รับประกันว่าเสียงจะดัง หากเป็นเรื่องสำคัญให้ใช้**ตัวจับเวลาของระบบ**"
   }
 })) Object.assign(messages[code], labels);
+
+// Recovery banner labels for unexpected runtime errors (18 languages).
+for (const [code, labels] of Object.entries({
+  "en": { "errorNotice": "Something went wrong.", "reloadApp": "Reload", "resetApp": "Reset settings" },
+  "zh-TW": { "errorNotice": "發生未預期的錯誤。", "reloadApp": "重新載入", "resetApp": "重設設定" },
+  "zh-CN": { "errorNotice": "发生未预期的错误。", "reloadApp": "重新加载", "resetApp": "重置设置" },
+  "ja": { "errorNotice": "予期しないエラーが発生しました。", "reloadApp": "再読み込み", "resetApp": "設定をリセット" },
+  "ko": { "errorNotice": "예기치 않은 오류가 발생했습니다.", "reloadApp": "새로고침", "resetApp": "설정 초기화" },
+  "es": { "errorNotice": "Se ha producido un error inesperado.", "reloadApp": "Recargar", "resetApp": "Restablecer ajustes" },
+  "pt": { "errorNotice": "Ocorreu um erro inesperado.", "reloadApp": "Recarregar", "resetApp": "Redefinir ajustes" },
+  "fr": { "errorNotice": "Une erreur inattendue est survenue.", "reloadApp": "Recharger", "resetApp": "Réinitialiser" },
+  "de": { "errorNotice": "Ein unerwarteter Fehler ist aufgetreten.", "reloadApp": "Neu laden", "resetApp": "Zurücksetzen" },
+  "it": { "errorNotice": "Si è verificato un errore imprevisto.", "reloadApp": "Ricarica", "resetApp": "Ripristina impostazioni" },
+  "ru": { "errorNotice": "Произошла непредвиденная ошибка.", "reloadApp": "Перезагрузить", "resetApp": "Сбросить настройки" },
+  "tr": { "errorNotice": "Beklenmeyen bir hata oluştu.", "reloadApp": "Yeniden yükle", "resetApp": "Ayarları sıfırla" },
+  "ar": { "errorNotice": "حدث خطأ غير متوقع.", "reloadApp": "إعادة التحميل", "resetApp": "إعادة ضبط الإعدادات" },
+  "hi": { "errorNotice": "एक अप्रत्याशित त्रुटि हुई।", "reloadApp": "फिर से लोड करें", "resetApp": "सेटिंग्स रीसेट करें" },
+  "bn": { "errorNotice": "একটি অপ্রত্যাশিত ত্রুটি হয়েছে।", "reloadApp": "রিলোড করুন", "resetApp": "সেটিংস রিসেট করুন" },
+  "id": { "errorNotice": "Terjadi kesalahan tak terduga.", "reloadApp": "Muat ulang", "resetApp": "Reset pengaturan" },
+  "vi": { "errorNotice": "Đã xảy ra lỗi ngoài ý muốn.", "reloadApp": "Tải lại", "resetApp": "Đặt lại cài đặt" },
+  "th": { "errorNotice": "เกิดข้อผิดพลาดที่ไม่คาดคิด", "reloadApp": "โหลดใหม่", "resetApp": "รีเซ็ตการตั้งค่า" }
+})) Object.assign(messages[code], labels);
