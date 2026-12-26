@@ -8,6 +8,7 @@ const schemaVersion = 1;
 const language = find('#language');
 const dialog = find('dialog');
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+const presetParam = (new URLSearchParams(location.search).get('t') || '').trim();
 let t;
 let state = initial();
 let sound = true;
@@ -23,6 +24,9 @@ try {
     }
   }
 } catch { /* Storage can be unavailable or corrupted in private browsing. */ }
+if (state.phase === 'idle' && /^\d{1,4}$/.test(presetParam) && Number(presetParam) > 0) {
+  state = { ...initial(), entry: presetParam.slice(-4) };
+}
 
 function save() {
   try {
@@ -73,6 +77,7 @@ function translate() {
   const moreApps = find('#moreApps');
   if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsLabel);
   for (const node of [find('.timer'), find('#keys')]) node.setAttribute('aria-label', t.timer);
+  updateShareLabel();
   previous = null;
   render();
   showTime(Date.now());
@@ -241,7 +246,9 @@ function showNotice() {
   for (const message of warning.querySelectorAll('[data-text]')) {
     message.setAttribute('aria-hidden', String(message.dataset.text !== active));
   }
-  warning.classList.toggle('alert', !sound || blocked);
+  const actionable = !sound || blocked;
+  warning.classList.toggle('alert', actionable);
+  warning.tabIndex = actionable ? 0 : -1;
   if (find('#feedback').textContent) find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
 }
 
@@ -253,7 +260,8 @@ const labels = {
 };
 function render() {
   const { phase, up } = state;
-  find('.timer').className = 'timer ' + phase + (up ? ' up' : '');
+  const shell = find('.timer');
+  shell.className = 'timer ' + phase + (up ? ' up' : '') + (phase === 'idle' && state.entry ? ' can-erase' : '');
   find('#start span').textContent = t[labels[phase][0]];
   find('#symbol').setAttribute('d', labels[phase][1]);
   find('#mode').textContent = phase === 'done' ? (up ? t.limit : t.done)
@@ -285,13 +293,62 @@ function dispatch(action) {
   }
 }
 
-keys.forEach(key => key.onclick = () => dispatch(key.textContent));
-find('#start').onclick = () => {
+function blurPointer(event) {
+  if (event?.detail > 0) event.currentTarget?.blur?.();
+}
+
+let undoState = null;
+let undoTimer;
+function hideUndo() {
+  clearTimeout(undoTimer);
+  undoState = null;
+  const bar = find('#undoBar');
+  if (bar) bar.hidden = true;
+}
+function showUndo(snapshot) {
+  const bar = find('#undoBar');
+  if (!bar) return;
+  clearTimeout(undoTimer);
+  undoState = snapshot;
+  bar.hidden = false;
+  undoTimer = setTimeout(hideUndo, 4000);
+}
+const undoClear = find('#undoClear');
+if (undoClear) {
+  undoClear.onclick = event => {
+    blurPointer(event);
+    if (!undoState) return;
+    state = undoState;
+    hideUndo();
+    save();
+    render();
+    showTime(Date.now());
+    syncLock();
+  };
+}
+
+keys.forEach(key => key.onclick = event => {
+  blurPointer(event);
+  hideUndo();
+  dispatch(key.textContent);
+});
+find('#start').onclick = event => {
+  blurPointer(event);
+  hideUndo();
   if (sound && ['idle', 'paused'].includes(state.phase)) prepareAudio();
   dispatch('start');
 };
-find('#clear').onclick = () => dispatch('clear');
-find('#sound').onclick = () => {
+find('#clear').onclick = event => {
+  blurPointer(event);
+  const snapshot = state.phase === 'running'
+    ? { ...state, phase: 'paused', value: reading(state, Date.now()) }
+    : state.phase === 'paused' ? { ...state } : null;
+  dispatch('clear');
+  if (snapshot) showUndo(snapshot);
+  else hideUndo();
+};
+find('#sound').onclick = event => {
+  blurPointer(event);
   sound = !sound;
   if (sound) prepareAudio();
   alarm();
@@ -299,6 +356,42 @@ find('#sound').onclick = () => {
   save();
   render();
 };
+const timeDisplay = find('#time');
+if (timeDisplay) {
+  let swipeStart = null;
+  let swiped = false;
+  if (typeof timeDisplay.addEventListener === 'function') {
+    timeDisplay.addEventListener('pointerdown', event => {
+      swipeStart = { x: event.clientX, y: event.clientY };
+      swiped = false;
+    });
+    timeDisplay.addEventListener('pointerup', event => {
+      if (!swipeStart) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = Math.abs(event.clientY - swipeStart.y);
+      swipeStart = null;
+      if (dx <= -28 && dy < 40 && state.phase === 'idle' && state.entry) {
+        swiped = true;
+        dispatch('erase');
+      }
+    });
+  }
+  timeDisplay.onclick = () => {
+    if (swiped) { swiped = false; return; }
+    if (state.phase === 'idle' && state.entry) dispatch('erase');
+  };
+}
+function sharePreset() {
+  const digits = state.entry;
+  if (!digits || Number(digits) <= 0) return '';
+  return digits.padStart(4, '0');
+}
+function updateShareLabel() {
+  const label = find('#share span');
+  if (!label || !t) return;
+  const preset = sharePreset();
+  label.textContent = preset ? t.share + ' · ' + preset.slice(0, 2) + ':' + preset.slice(2) : t.share;
+}
 let toastTimer;
 function showToast(message) {
   const toast = find('#toast');
@@ -316,11 +409,13 @@ function hideToast() {
   if (toast) toast.classList.toggle('show', false);
 }
 find('#help').onclick = () => {
+  hideUndo();
   find('#feedback').textContent = '';
   const shareStatus = find('#shareStatus');
   const shareUrl = find('#shareUrl');
   if (shareStatus) { shareStatus.textContent = ''; shareStatus.hidden = true; }
   if (shareUrl) shareUrl.hidden = true;
+  updateShareLabel();
   hideToast();
   dialog.showModal();
 };
@@ -328,7 +423,9 @@ const shareButton = find('#share');
 if (shareButton) {
   shareButton.onclick = async () => {
     const more = find('#moreApps');
-    const url = more ? new URL('../timer/', more.href).href : location.origin + location.pathname;
+    const baseUrl = more ? new URL('../timer/', more.href).href : location.origin + location.pathname;
+    const preset = sharePreset();
+    const url = preset ? baseUrl + '?t=' + preset : baseUrl;
     const status = find('#shareStatus');
     const box = find('#shareUrl');
     status.hidden = true;
@@ -385,14 +482,15 @@ find('#test').onclick = () => {
   beep(3, true);
   find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
 };
-find('#warning').onclick = () => {
+find('#warning').onclick = event => {
+  blurPointer(event);
   if (!sound) find('#sound').click();
   else if (needsAudio()) {
     prepareAudio();
     if (state.phase === 'done') alarm();
     else beep(1, true);
     showNotice();
-  } else find('#help').click();
+  }
 };
 document.addEventListener('keydown', event => {
   if (dialog.open || event.target === language || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -402,10 +500,10 @@ document.addEventListener('keydown', event => {
     find('#help').click();
     return;
   }
-  if (/^[0-9]$/.test(event.key)) dispatch(event.key);
+  if (/^[0-9]$/.test(event.key)) { hideUndo(); dispatch(event.key); }
   if (event.key === 'Backspace') dispatch('erase');
   if (event.key === 'Escape' || event.key === 'Delete') dispatch('clear');
-  if (['Enter', ' '].includes(event.key) && event.target === document.body) {
+  if (['Enter', ' '].includes(event.key) && (event.target === document.body || event.target === timeDisplay)) {
     event.preventDefault();
     if (!event.repeat) find('#start').click();
   }

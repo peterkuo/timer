@@ -62,4 +62,5 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
+- `2026-12-26`｜v020 依 `docs/REVIEW.md` 完成 Top 3 與關鍵 Bug 修繕｜指標點擊按鍵後 `blur()` 修復鼠鍵混用空白鍵誤觸、液晶區 `#time` 輕觸／左滑退格、重整「？」將安裝教學提到前段並將更新／離線／GoatCounter／版本歷史收進 `<details id="moreInfo">`（觸控裝置隱藏 `Ctrl+S · ⌘S`）、`#warning` 正常態不誤開 Help 且 `.alert` 採輕膠囊零位移樣式、支援 `?t=MMSS` 預填與分享、進行中清除提供 4 秒 Undo 膠囊（18 語齊全）。
 - `2026-12-25`｜v019 R2 全面升級與自動發布完成｜補齊四層知識庫、Design Tokens、WCAG AA 對比、Open Graph、`schemaVersion`、全域錯誤逃生列、1.8s 非擠動 Toast、`?` 快捷鍵與 GitHub Actions CI；由 `tools/publish.mjs` 封存 `v018` 至 `history/v018.html` 並發布 `v019`。待後續：實機（iOS/Android）驗收與由協調者統一同步 `webApps` 公開清單。

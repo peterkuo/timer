@@ -814,3 +814,25 @@ for (const [code, labels] of Object.entries({
   "vi": { "errorNotice": "Đã xảy ra lỗi ngoài ý muốn.", "reloadApp": "Tải lại", "resetApp": "Đặt lại cài đặt" },
   "th": { "errorNotice": "เกิดข้อผิดพลาดที่ไม่คาดคิด", "reloadApp": "โหลดใหม่", "resetApp": "รีเซ็ตการตั้งค่า" }
 })) Object.assign(messages[code], labels);
+
+// Collapsible maintenance section in Help and undo toast after clearing an active timer (18 languages).
+for (const [code, labels] of Object.entries({
+  "en": { "moreInfo": "Offline copy, updates & versions", "clearedNotice": "Timer cleared.", "undo": "Undo" },
+  "zh-TW": { "moreInfo": "離線保存、更新與版本紀錄", "clearedNotice": "已清除計時。", "undo": "復原" },
+  "zh-CN": { "moreInfo": "离线保存、更新与版本记录", "clearedNotice": "已清除计时。", "undo": "撤销" },
+  "ja": { "moreInfo": "オフライン保存・更新・履歴", "clearedNotice": "タイマーをクリアしました。", "undo": "元に戻す" },
+  "ko": { "moreInfo": "오프라인 저장, 업데이트 및 버전", "clearedNotice": "타이머를 초기화했습니다.", "undo": "되돌리기" },
+  "es": { "moreInfo": "Copia sin conexión, actualizaciones y versiones", "clearedNotice": "Temporizador borrado.", "undo": "Deshacer" },
+  "pt": { "moreInfo": "Cópia offline, atualizações e versões", "clearedNotice": "Temporizador limpo.", "undo": "Desfazer" },
+  "fr": { "moreInfo": "Copie hors ligne, mises à jour et versions", "clearedNotice": "Minuteur effacé.", "undo": "Annuler" },
+  "de": { "moreInfo": "Offline-Kopie, Updates & Versionen", "clearedNotice": "Timer gelöscht.", "undo": "Rückgängig" },
+  "it": { "moreInfo": "Copia offline, aggiornamenti e versioni", "clearedNotice": "Timer azzerato.", "undo": "Annulla" },
+  "ru": { "moreInfo": "Офлайн-копия, обновления и версии", "clearedNotice": "Таймер сброшен.", "undo": "Отменить" },
+  "tr": { "moreInfo": "Çevrimdışı kopya, güncellemeler ve sürümler", "clearedNotice": "Zamanlayıcı temizlendi.", "undo": "Geri al" },
+  "ar": { "moreInfo": "النسخة دون اتصال والتحديثات والإصدارات", "clearedNotice": "تم مسح المؤقت.", "undo": "تراجع" },
+  "hi": { "moreInfo": "ऑफ़लाइन कॉपी, अपडेट और संस्करण", "clearedNotice": "टाइमर साफ़ हो गया।", "undo": "पूर्ववत करें" },
+  "bn": { "moreInfo": "অফলাইন কপি, আপডেট ও সংস্করণ", "clearedNotice": "টাইমার মুছে ফেলা হয়েছে।", "undo": "পূর্বাবস্থায় ফেরান" },
+  "id": { "moreInfo": "Salinan luring, pembaruan & versi", "clearedNotice": "Pewaktu dibersihkan.", "undo": "Urungkan" },
+  "vi": { "moreInfo": "Bản ngoại tuyến, cập nhật & phiên bản", "clearedNotice": "Đã xóa hẹn giờ.", "undo": "Hoàn tác" },
+  "th": { "moreInfo": "สำเนาออฟไลน์ อัปเดต และเวอร์ชัน", "clearedNotice": "ล้างตัวจับเวลาแล้ว", "undo": "เลิกทำ" }
+})) Object.assign(messages[code], labels);

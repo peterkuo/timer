@@ -1,5 +1,14 @@
 # webTimer 接手紀錄
 
+## v020 · 依 docs/REVIEW.md 完成 Top 3 與關鍵 Bug 修繕（2026-12-26）
+
+- **修繕項目**：
+  1. **鼠鍵混用焦點陷阱修復＋液晶區退格（`app.js`、`style.css`）**：指標點擊 `#keys button`、`#clear`、`#sound`、`#start`、`#warning` 後自動 `blur()`（保留鍵盤 Tab 導覽焦點），解決滑鼠輸入數字後按 `Space`／`Enter` 誤觸原按鈕的問題；新增點擊／左滑液晶區 `#time` 退回一碼（不新增畫面按鈕，與 v013 四碼覆寫相容）。
+  2. **重整「？」說明頁資訊架構（`index.html`、`site.js`、`style.css`、`locales.js`）**：將 iPhone／iPad 與 Android 加入主畫面教學提至「試鈴」正下方；將 `#update`、GoatCounter 統計聲明、`#offline` 與 `<details id="versions">` 收進折疊區 `<details id="moreInfo">`（安裝版預設展開），並於 `@media (hover: none)` 隱藏無效的 `Ctrl+S · ⌘S`。
+  3. **收斂 `#warning` 視覺層級＋`?t=MMSS` 預填與分享＋清除 Undo（`app.js`、`index.html`、`style.css`、`locales.js`）**：縮減 `#warning` 垂直留白，正常狀態移除誤開 Help 的行為與焦點，僅於 `.alert`（靜音／音訊受阻）呈現可點膠囊樣式（維持三態疊層 0.00px 零位移）；支援 `?t=MMSS` 啟動預填與 `#share` 帶入當前設定時間；進行中／暫停中按下 `#clear` 提供 4 秒浮動 Undo 復原列（R099）；18 語系同步補齊 `moreInfo`、`clearedNotice`、`undo`。
+- **自動化驗證**：`node --test` **33/33 PASS**（含新增 `?t=0500`、點液晶退格、正常 `#warning` 不誤開 dialog、清除 Undo 回歸測試）；`stability-lint timer` 0 error / 0 warn；`stability-smoke timer` 5/5 gates PASS。
+- **發布與目錄同步**：透過 `node tools/publish.mjs` 封存 `v019`、自動遞增為 `v020`、重建 `webTimer.html` 並推送 `origin/main`；公開清單留待總控統一同步。
+
 ## v014 協作紀錄
 
 - 同步原先待存的裝置優先順序、防休眠音訊與更新規則歷史說明。v013 已有更新、下載分組及螢幕按鍵調整，本版未改計時功能。

@@ -44,6 +44,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     hint.textContent = messages[document.documentElement.lang].updates;
   }
   button.hidden = !installedMode;
+  const moreInfo = document.getElementById('moreInfo');
+  if (installedMode && moreInfo) moreInfo.open = true;
   button.onclick = async () => {
     if (button.disabled) return;
     button.disabled = true;

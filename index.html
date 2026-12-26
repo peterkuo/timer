@@ -137,26 +137,29 @@
     <button id="test" data-text="test"></button>
     <p role="status" id="feedback"></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./webTimer.html" download="timer.html">
-      <span data-text="download">Download offline HTML</span>
-      <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
+    <details id="moreInfo">
+      <summary data-text="moreInfo">Offline copy, updates &amp; versions</summary>
+      <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+      <p data-text="browserUpdates"></p>
+      <span id="updateStatus" role="status"></span>
+      <a id="offline" href="./webTimer.html" download="timer.html">
+        <span data-text="download">Download offline HTML</span>
+        <small dir="ltr">Ctrl+S · ⌘S</small>
+      </a>
+      <p data-text="downloadHelp"></p>
+      <details id="versions">
+        <summary data-text="pastTitle">Version history</summary>
+        <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+        <p data-text="pastHint"></p>
+        <p id="versionNotice" role="status" hidden></p>
+        <ul id="pastVersions"></ul>
+        <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      </details>
+    </details>
     <!-- /web:install -->
     <footer>
       <p data-text="author"></p>
@@ -165,6 +168,10 @@
     </footer>
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </dialog>
+  <div id="undoBar" class="undo-toast" role="status" aria-live="polite" hidden>
+    <span data-text="clearedNotice">Timer cleared.</span>
+    <button id="undoClear" type="button" data-text="undo">Undo</button>
+  </div>
   <div id="errorBar" class="error-bar" role="alert" hidden>
     <span data-text="errorNotice">Something went wrong.</span>
     <span class="error-actions">

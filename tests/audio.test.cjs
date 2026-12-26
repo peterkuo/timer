@@ -6,7 +6,7 @@ const path = require('node:path');
 
 // Exercise the real event handlers against a deterministic audio clock. This
 // checks the requested samples and notices, not the device speaker or volume.
-function page(blocked = false, portable = false) {
+function page(blocked = false, portable = false, search = '') {
   let now = 0;
   const bursts = [];
   class AudioContext {
@@ -28,8 +28,8 @@ function page(blocked = false, portable = false) {
   const nodes = new Map();
   function find(key) {
     if (!nodes.has(key)) nodes.set(key, {
-      textContent: '', options: [], classList: { toggle() {} },
-      add(item) { this.options.push(item); }, setAttribute() {}, close() {}
+      textContent: '', options: [], classList: { toggle() {} }, hidden: true,
+      add(item) { this.options.push(item); }, setAttribute() {}, close() {}, showModal() { this.open = true; }
     });
     return nodes.get(key);
   }
@@ -41,7 +41,7 @@ function page(blocked = false, portable = false) {
     document: { documentElement: {}, querySelector: find, getElementById: () => null, addEventListener() {},
       querySelectorAll: selector => selector === '[data-text]' ? notices : [] },
     window: { AudioContext: blocked ? undefined : AudioContext, addEventListener() {} },
-    location: { search: '', protocol: 'file:' }, navigator: { languages: ['en'] }, URLSearchParams,
+    location: { search, protocol: 'file:' }, navigator: { languages: ['en'] }, URLSearchParams,
     Option: class {}, Date: { now: () => now }, setInterval() {}, clearInterval() {}, setTimeout() {}, clearTimeout() {}
   });
   const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
@@ -54,7 +54,7 @@ function page(blocked = false, portable = false) {
     assert.equal(visible.length, 1);
     return visible[0].textContent;
   };
-  return { find, bursts, notice, act(action, time) {
+  return { find, bursts, notice, context, act(action, time) {
     now = time;
     if (action.startsWith('#')) find(action).onclick();
     else context.dispatch(action);
@@ -112,4 +112,27 @@ test('muting cancels queued audio and shows a visible warning', () => {
   assert.equal(bursts.length, 3);
   act('#sound', 2300);
   assert.match(notice(), /Locking/);
+});
+
+test('preset ?t=0500 prefills entry, tapping display erases one digit, and normal warning stays quiet', () => {
+  const { act, find, context } = page(false, false, '?t=0500');
+  assert.match(context.document.title, /^05:00 · /);
+  act('#time', 0);
+  assert.match(context.document.title, /^00:50 · /);
+  act('#warning', 0);
+  assert.notEqual(find('dialog').open, true);
+});
+
+test('clearing a running timer offers undo that restores paused progress', () => {
+  const { act, find, context } = page();
+  act('1', 0);
+  act('0', 0);
+  act('#start', 0);
+  act('#clear', 3000);
+  assert.equal(find('#undoBar').hidden, false);
+  assert.match(context.document.title, /^00:00 · /);
+  act('#undoClear', 3200);
+  assert.equal(find('#undoBar').hidden, true);
+  assert.equal(find('#mode').textContent, 'Paused');
+  assert.match(context.document.title, /^00:07 · /);
 });

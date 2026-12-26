@@ -116,6 +116,10 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
   #share:hover, #test:hover { background: #e3dfd5 }
   #offline:hover { background: #dae3d5 }
   #update:hover:not(:disabled) { background: #1a5243 }
+  .warning.alert:hover { background: #f1dcd3 }
+}
+@media (hover: none) {
+  #offline small { display: none }
 }
 .language select { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; font-size: 16px }
 #sound[aria-pressed=true] .mute, #sound[aria-pressed=false] .waves { display: none }
@@ -151,6 +155,8 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
 .colon::before, .colon::after { content: ""; width: min(3.3cqw, 2.6vh); aspect-ratio: 1; background: currentColor; border-radius: 50% }
 #time span { font-weight: 600; font-size: clamp(12px, 2.55cqw, 16px); letter-spacing: .18em; text-transform: uppercase; color: #52564b }
 #time span:last-child { grid-column: 3 }
+.can-erase #time { cursor: pointer; transition: opacity .1s ease }
+.can-erase #time:active { opacity: .82 }
 .done .screen { background: #ffd0a4; animation: alarm 1s ease-in-out infinite alternate }
 @keyframes alarm { to { background: #ffb37e } }
 @media (prefers-reduced-motion: reduce) {
@@ -190,19 +196,26 @@ nav button:active, .language:active, #close:active { background: #e2e0da }
   display: grid;
   grid-template-columns: auto minmax(0, max-content);
   gap: .55em;
-  min-height: 48px;
-  padding: clamp(16px, 2.85vh, 30px) 0 .7vh;
+  min-height: var(--tap-min);
+  padding: clamp(7px, 1.3vh, 13px) 14px clamp(5px, .9vh, 9px);
+  margin-top: clamp(6px, 1.1vh, 12px);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  justify-self: center;
+  max-width: 100%;
+  cursor: default;
   color: #68665d;
-  font-size: clamp(12px, 2.6cqw, 15px);
-  line-height: 1.4;
+  font-size: clamp(12px, 2.5cqw, 14.5px);
+  line-height: 1.38;
   text-align: start;
   text-wrap: pretty;
+  transition: background-color .14s ease, border-color .14s ease, color .14s ease;
 }
 /* Reserve the tallest message in the selected language, including hidden states. */
 .warning span { grid-area: 1 / 2 }
 .warning span[aria-hidden="true"] { visibility: hidden }
 .warning span:not([data-text="warning"]) { font-weight: 600 }
-.warning.alert { color: #a43512 }
+.warning.alert { color: #9c2f0e; background: #f6e7e0; border-color: #dfb8a9; cursor: pointer }
 dialog { width: min(92vw, 430px); max-height: 86dvh; border: 1px solid #dedbd3; padding: 16px 24px 26px; background: #faf9f6; color: inherit; border-radius: 24px; box-shadow: 0 18px 48px -12px #25241f48; overscroll-behavior: contain }
 dialog::backdrop { background: #25241f66 }
 form { justify-content: space-between }
@@ -236,6 +249,37 @@ dialog strong { font-weight: 700; color: #262622 }
   transition: background-color .14s ease;
 }
 #offline small { font-weight: 400 }
+#moreInfo { margin-top: 18px; border-top: 1px solid #dedbd3; padding-top: 4px }
+#moreInfo > summary { display: list-item; margin: 0; padding-block: 12px; min-height: var(--tap-min); font-size: 15px; font-weight: 600; color: var(--ink-soft); cursor: pointer }
+#moreInfo > summary:focus-visible { outline: 3px solid #905124; outline-offset: 2px; border-radius: 6px }
+#moreInfo[open] { padding-bottom: 4px }
+.undo-toast {
+  position: fixed;
+  inset-inline-start: 50%;
+  inset-block-end: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 380px);
+  padding: 6px 8px 6px 16px;
+  border-radius: 999px;
+  background: #2b2c27;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 28px #1f1e1948;
+  z-index: 30;
+}
+.undo-toast button {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
 footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid #dedbd3; color: var(--ink-soft) }
 footer p { font-size: 14px }
 footer a, footer summary { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 10px 0; font-size: 13px; color: inherit; text-decoration: underline; cursor: pointer }
@@ -338,7 +382,7 @@ footer pre { font: 13px/1.5 monospace; white-space: pre-wrap; overflow-wrap: any
   #keys { padding-top: 3vh }
   #keys button { font-size: min(8vh, 34px); border-radius: 11px }
   .actions button { font-size: clamp(13px, 2vw, 19px); border-radius: 12px; gap: .32em }
-  .warning { font-size: 12px; padding: 12px 0 4px; min-height: 38px }
+  .warning { font-size: 12px; padding: 6px 12px 4px; min-height: 36px; margin-top: 4px }
   @media (max-width: 690px) { .actions svg { display: none } }
 }
 
@@ -483,6 +527,10 @@ SOFTWARE.</pre></details>
     </footer>
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </dialog>
+  <div id="undoBar" class="undo-toast" role="status" aria-live="polite" hidden>
+    <span data-text="clearedNotice">Timer cleared.</span>
+    <button id="undoClear" type="button" data-text="undo">Undo</button>
+  </div>
   <div id="errorBar" class="error-bar" role="alert" hidden>
     <span data-text="errorNotice">Something went wrong.</span>
     <span class="error-actions">
@@ -1310,6 +1358,28 @@ for (const [code, labels] of Object.entries({
   "vi": { "errorNotice": "Đã xảy ra lỗi ngoài ý muốn.", "reloadApp": "Tải lại", "resetApp": "Đặt lại cài đặt" },
   "th": { "errorNotice": "เกิดข้อผิดพลาดที่ไม่คาดคิด", "reloadApp": "โหลดใหม่", "resetApp": "รีเซ็ตการตั้งค่า" }
 })) Object.assign(messages[code], labels);
+
+// Collapsible maintenance section in Help and undo toast after clearing an active timer (18 languages).
+for (const [code, labels] of Object.entries({
+  "en": { "moreInfo": "Offline copy, updates & versions", "clearedNotice": "Timer cleared.", "undo": "Undo" },
+  "zh-TW": { "moreInfo": "離線保存、更新與版本紀錄", "clearedNotice": "已清除計時。", "undo": "復原" },
+  "zh-CN": { "moreInfo": "离线保存、更新与版本记录", "clearedNotice": "已清除计时。", "undo": "撤销" },
+  "ja": { "moreInfo": "オフライン保存・更新・履歴", "clearedNotice": "タイマーをクリアしました。", "undo": "元に戻す" },
+  "ko": { "moreInfo": "오프라인 저장, 업데이트 및 버전", "clearedNotice": "타이머를 초기화했습니다.", "undo": "되돌리기" },
+  "es": { "moreInfo": "Copia sin conexión, actualizaciones y versiones", "clearedNotice": "Temporizador borrado.", "undo": "Deshacer" },
+  "pt": { "moreInfo": "Cópia offline, atualizações e versões", "clearedNotice": "Temporizador limpo.", "undo": "Desfazer" },
+  "fr": { "moreInfo": "Copie hors ligne, mises à jour et versions", "clearedNotice": "Minuteur effacé.", "undo": "Annuler" },
+  "de": { "moreInfo": "Offline-Kopie, Updates & Versionen", "clearedNotice": "Timer gelöscht.", "undo": "Rückgängig" },
+  "it": { "moreInfo": "Copia offline, aggiornamenti e versioni", "clearedNotice": "Timer azzerato.", "undo": "Annulla" },
+  "ru": { "moreInfo": "Офлайн-копия, обновления и версии", "clearedNotice": "Таймер сброшен.", "undo": "Отменить" },
+  "tr": { "moreInfo": "Çevrimdışı kopya, güncellemeler ve sürümler", "clearedNotice": "Zamanlayıcı temizlendi.", "undo": "Geri al" },
+  "ar": { "moreInfo": "النسخة دون اتصال والتحديثات والإصدارات", "clearedNotice": "تم مسح المؤقت.", "undo": "تراجع" },
+  "hi": { "moreInfo": "ऑफ़लाइन कॉपी, अपडेट और संस्करण", "clearedNotice": "टाइमर साफ़ हो गया।", "undo": "पूर्ववत करें" },
+  "bn": { "moreInfo": "অফলাইন কপি, আপডেট ও সংস্করণ", "clearedNotice": "টাইমার মুছে ফেলা হয়েছে।", "undo": "পূর্বাবস্থায় ফেরান" },
+  "id": { "moreInfo": "Salinan luring, pembaruan & versi", "clearedNotice": "Pewaktu dibersihkan.", "undo": "Urungkan" },
+  "vi": { "moreInfo": "Bản ngoại tuyến, cập nhật & phiên bản", "clearedNotice": "Đã xóa hẹn giờ.", "undo": "Hoàn tác" },
+  "th": { "moreInfo": "สำเนาออฟไลน์ อัปเดต และเวอร์ชัน", "clearedNotice": "ล้างตัวจับเวลาแล้ว", "undo": "เลิกทำ" }
+})) Object.assign(messages[code], labels);
 </script>
 <script>
 // Generated by tools/home.mjs from tools/directory-names.json.
@@ -1415,6 +1485,7 @@ const schemaVersion = 1;
 const language = find('#language');
 const dialog = find('dialog');
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+const presetParam = (new URLSearchParams(location.search).get('t') || '').trim();
 let t;
 let state = initial();
 let sound = true;
@@ -1430,6 +1501,9 @@ try {
     }
   }
 } catch { /* Storage can be unavailable or corrupted in private browsing. */ }
+if (state.phase === 'idle' && /^\d{1,4}$/.test(presetParam) && Number(presetParam) > 0) {
+  state = { ...initial(), entry: presetParam.slice(-4) };
+}
 
 function save() {
   try {
@@ -1480,6 +1554,7 @@ function translate() {
   const moreApps = find('#moreApps');
   if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsLabel);
   for (const node of [find('.timer'), find('#keys')]) node.setAttribute('aria-label', t.timer);
+  updateShareLabel();
   previous = null;
   render();
   showTime(Date.now());
@@ -1648,7 +1723,9 @@ function showNotice() {
   for (const message of warning.querySelectorAll('[data-text]')) {
     message.setAttribute('aria-hidden', String(message.dataset.text !== active));
   }
-  warning.classList.toggle('alert', !sound || blocked);
+  const actionable = !sound || blocked;
+  warning.classList.toggle('alert', actionable);
+  warning.tabIndex = actionable ? 0 : -1;
   if (find('#feedback').textContent) find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
 }
 
@@ -1660,7 +1737,8 @@ const labels = {
 };
 function render() {
   const { phase, up } = state;
-  find('.timer').className = 'timer ' + phase + (up ? ' up' : '');
+  const shell = find('.timer');
+  shell.className = 'timer ' + phase + (up ? ' up' : '') + (phase === 'idle' && state.entry ? ' can-erase' : '');
   find('#start span').textContent = t[labels[phase][0]];
   find('#symbol').setAttribute('d', labels[phase][1]);
   find('#mode').textContent = phase === 'done' ? (up ? t.limit : t.done)
@@ -1692,13 +1770,62 @@ function dispatch(action) {
   }
 }
 
-keys.forEach(key => key.onclick = () => dispatch(key.textContent));
-find('#start').onclick = () => {
+function blurPointer(event) {
+  if (event?.detail > 0) event.currentTarget?.blur?.();
+}
+
+let undoState = null;
+let undoTimer;
+function hideUndo() {
+  clearTimeout(undoTimer);
+  undoState = null;
+  const bar = find('#undoBar');
+  if (bar) bar.hidden = true;
+}
+function showUndo(snapshot) {
+  const bar = find('#undoBar');
+  if (!bar) return;
+  clearTimeout(undoTimer);
+  undoState = snapshot;
+  bar.hidden = false;
+  undoTimer = setTimeout(hideUndo, 4000);
+}
+const undoClear = find('#undoClear');
+if (undoClear) {
+  undoClear.onclick = event => {
+    blurPointer(event);
+    if (!undoState) return;
+    state = undoState;
+    hideUndo();
+    save();
+    render();
+    showTime(Date.now());
+    syncLock();
+  };
+}
+
+keys.forEach(key => key.onclick = event => {
+  blurPointer(event);
+  hideUndo();
+  dispatch(key.textContent);
+});
+find('#start').onclick = event => {
+  blurPointer(event);
+  hideUndo();
   if (sound && ['idle', 'paused'].includes(state.phase)) prepareAudio();
   dispatch('start');
 };
-find('#clear').onclick = () => dispatch('clear');
-find('#sound').onclick = () => {
+find('#clear').onclick = event => {
+  blurPointer(event);
+  const snapshot = state.phase === 'running'
+    ? { ...state, phase: 'paused', value: reading(state, Date.now()) }
+    : state.phase === 'paused' ? { ...state } : null;
+  dispatch('clear');
+  if (snapshot) showUndo(snapshot);
+  else hideUndo();
+};
+find('#sound').onclick = event => {
+  blurPointer(event);
   sound = !sound;
   if (sound) prepareAudio();
   alarm();
@@ -1706,6 +1833,42 @@ find('#sound').onclick = () => {
   save();
   render();
 };
+const timeDisplay = find('#time');
+if (timeDisplay) {
+  let swipeStart = null;
+  let swiped = false;
+  if (typeof timeDisplay.addEventListener === 'function') {
+    timeDisplay.addEventListener('pointerdown', event => {
+      swipeStart = { x: event.clientX, y: event.clientY };
+      swiped = false;
+    });
+    timeDisplay.addEventListener('pointerup', event => {
+      if (!swipeStart) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = Math.abs(event.clientY - swipeStart.y);
+      swipeStart = null;
+      if (dx <= -28 && dy < 40 && state.phase === 'idle' && state.entry) {
+        swiped = true;
+        dispatch('erase');
+      }
+    });
+  }
+  timeDisplay.onclick = () => {
+    if (swiped) { swiped = false; return; }
+    if (state.phase === 'idle' && state.entry) dispatch('erase');
+  };
+}
+function sharePreset() {
+  const digits = state.entry;
+  if (!digits || Number(digits) <= 0) return '';
+  return digits.padStart(4, '0');
+}
+function updateShareLabel() {
+  const label = find('#share span');
+  if (!label || !t) return;
+  const preset = sharePreset();
+  label.textContent = preset ? t.share + ' · ' + preset.slice(0, 2) + ':' + preset.slice(2) : t.share;
+}
 let toastTimer;
 function showToast(message) {
   const toast = find('#toast');
@@ -1723,11 +1886,13 @@ function hideToast() {
   if (toast) toast.classList.toggle('show', false);
 }
 find('#help').onclick = () => {
+  hideUndo();
   find('#feedback').textContent = '';
   const shareStatus = find('#shareStatus');
   const shareUrl = find('#shareUrl');
   if (shareStatus) { shareStatus.textContent = ''; shareStatus.hidden = true; }
   if (shareUrl) shareUrl.hidden = true;
+  updateShareLabel();
   hideToast();
   dialog.showModal();
 };
@@ -1735,7 +1900,9 @@ const shareButton = find('#share');
 if (shareButton) {
   shareButton.onclick = async () => {
     const more = find('#moreApps');
-    const url = more ? new URL('../timer/', more.href).href : location.origin + location.pathname;
+    const baseUrl = more ? new URL('../timer/', more.href).href : location.origin + location.pathname;
+    const preset = sharePreset();
+    const url = preset ? baseUrl + '?t=' + preset : baseUrl;
     const status = find('#shareStatus');
     const box = find('#shareUrl');
     status.hidden = true;
@@ -1792,14 +1959,15 @@ find('#test').onclick = () => {
   beep(3, true);
   find('#feedback').textContent = audioBlocked() ? t.blocked : t.heard;
 };
-find('#warning').onclick = () => {
+find('#warning').onclick = event => {
+  blurPointer(event);
   if (!sound) find('#sound').click();
   else if (needsAudio()) {
     prepareAudio();
     if (state.phase === 'done') alarm();
     else beep(1, true);
     showNotice();
-  } else find('#help').click();
+  }
 };
 document.addEventListener('keydown', event => {
   if (dialog.open || event.target === language || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -1809,10 +1977,10 @@ document.addEventListener('keydown', event => {
     find('#help').click();
     return;
   }
-  if (/^[0-9]$/.test(event.key)) dispatch(event.key);
+  if (/^[0-9]$/.test(event.key)) { hideUndo(); dispatch(event.key); }
   if (event.key === 'Backspace') dispatch('erase');
   if (event.key === 'Escape' || event.key === 'Delete') dispatch('clear');
-  if (['Enter', ' '].includes(event.key) && event.target === document.body) {
+  if (['Enter', ' '].includes(event.key) && (event.target === document.body || event.target === timeDisplay)) {
     event.preventDefault();
     if (!event.repeat) find('#start').click();
   }
